@@ -80,6 +80,22 @@ export const SOURCES = {
 		name: 'Gartenjournal – Himbeeren düngen (100–120 g/lfd. m, pH 5,5–6,5)',
 		url: 'https://www.gartenjournal.net/himbeeren-duengen'
 	},
+	UtopiaSchlehe: {
+		name: 'Utopia – Schlehenhecke pflanzen und pflegen (Abstand 1,5–2 m, Ausläufer bis 10 m)',
+		url: 'https://utopia.de/ratgeber/schlehenhecke-so-pflanzt-und-pflegst-du-die-bienenfreundliche-hecke/'
+	},
+	NaturaDBSchlehe: {
+		name: 'NaturaDB – Schlehe (Prunus spinosa), Wuchshöhe und Standort',
+		url: 'https://www.naturadb.de/pflanzen/prunus-spinosa/'
+	},
+	CliniTox: {
+		name: 'CliniTox (Uni Zürich) – Prunus sp., cyanogene Glykoside',
+		url: 'https://www.vetpharm.uzh.ch/GIFTDB/PFLANZEN/0060_tox.htm'
+	},
+	GJSchlehe: {
+		name: 'Gartenjournal – Schlehen ernten nach dem Frost',
+		url: 'https://www.gartenjournal.net/schlehen-ernten'
+	},
 	Praxis: {
 		name: 'Allgemeine Gartenpraxis (noch nicht einzeln belegt)'
 	}

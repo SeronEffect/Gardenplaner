@@ -10,6 +10,7 @@ const COLORS: Record<string, { bg: string; light?: boolean }> = {
 	erdbeere: { bg: '#e36d7d' },
 	himbeere: { bg: '#a84b6e', light: true },
 	sommerhimbeere: { bg: '#c2416b', light: true },
+	schlehe: { bg: '#3f4a7a', light: true },
 	paprika: { bg: '#e9b44c' },
 	chili: { bg: '#b83226', light: true },
 	phacelia: { bg: '#8fa8d9' },
