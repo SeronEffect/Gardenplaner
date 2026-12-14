@@ -77,6 +77,22 @@
 		min-height: 100vh;
 		display: flex;
 		flex-direction: column;
+		isolation: isolate; /* keeps the ::before layer above the body background */
+	}
+	/* Greenhouse at dusk (static/img, 17 KB, 2400 px, precached by the service worker); fixed layer so it doesn't scroll.
+	   Anchored bottom right so the greenhouse stays in view on narrow phones. */
+	.app::before {
+		content: '';
+		position: fixed;
+		inset: 0;
+		z-index: -1;
+		pointer-events: none;
+		background: url('/img/hintergrund-daemmerung.webp') 75% 100% / cover no-repeat var(--bg);
+	}
+	@media print {
+		.app::before {
+			display: none;
+		}
 	}
 	.top {
 		position: sticky;
