@@ -469,14 +469,17 @@ export const SPECIES: SpeciesData[] = [
 		lifespanYears: 10,
 		rowSpacingCm: 200,
 		inRowSpacingCm: 40,
-		careDe: 'Dauerkultur. Im Spätwinter alle Ruten bodennah abschneiden.',
+		toxicityLevel: 'NONE',
+		toxicityDe: 'Alle Pflanzenteile unbedenklich, auch für Haustiere. Die Blätter werden als Tee genutzt.',
+		careDe:
+			'Dauerkultur am Drahtspalier. Im Spätwinter alle Ruten bodennah abschneiden. Im März/April 100–120 g organischen Beerendünger je laufenden Meter streuen, kalk- und chloridarm; nach der Ernte nicht mehr düngen (weiche, frostanfällige Triebe). Boden mit Laub oder Rasenschnitt mulchen.',
 		storageDe: 'Kaum lagerfähig: sofort verbrauchen oder einfrieren.',
 		defaultSourcing: 'SEEDLING',
 		outdoor: true,
 		heightMinCm: 150,
 		heightMaxCm: 200,
 		wikiTitle: 'Himbeere',
-		sourceRef: 'BZfE, Praxis, NaturaDB',
+		sourceRef: 'BZfE, Praxis, NaturaDB, GJHimbeere',
 		routes: [
 			{
 				slug: 'herbst',
@@ -677,6 +680,8 @@ export const COMPANIONS: CompanionData[] = [
 	bad('erdbeere', 'kartoffel'),
 	bad('erdbeere', 'tomate'),
 	bad('erdbeere', 'himbeere'),
+	bad('himbeere', 'kartoffel', 'Praxis'),
+	bad('himbeere', 'tomate', 'Praxis'),
 	good('erdbeere', 'paprika'),
 	good('zwiebel', 'paprika'),
 	// Chili: not listed separately in BUND, takes the Paprika values (same genus)
