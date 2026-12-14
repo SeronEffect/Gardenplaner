@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { goto } from '$app/navigation';
+	import { deserialize } from '$app/forms';
+	import { goto, invalidateAll } from '$app/navigation';
 	import { page } from '$app/state';
 	import GardenMap from '#lib/components/GardenMap.svelte';
 	import { SEASON_STATUS } from '#lib/i18n/de.ts';
@@ -29,6 +30,25 @@
 	const dateIso = $derived(new Date(Date.UTC(year, 0, 1) + day * DAY).toISOString().slice(0, 10));
 	const dateLabel = $derived(new Date(dateIso).toLocaleDateString('de-DE', { day: '2-digit', month: 'long', year: 'numeric', timeZone: 'UTC' }));
 	const visibleRows = $derived(data.plantings.filter((p) => p.startDate <= dateIso && dateIso <= p.endDate));
+
+	/** Saves a bed dragged on the map; returns an error message or null */
+	async function saveBed(id: number, geo: Record<string, number>) {
+		const body = new FormData();
+		body.set('id', String(id));
+		for (const [k, v] of Object.entries(geo)) body.set(k, String(v));
+		try {
+			const res = await fetch('/gartenplan?/beetLage', { method: 'POST', body, headers: { 'x-sveltekit-action': 'true' } });
+			const result = deserialize(await res.text());
+			if (result.type === 'success') {
+				await invalidateAll();
+				return null;
+			}
+			const errors = result.type === 'failure' ? (result.data?.errors as string[] | undefined) : undefined;
+			return errors?.join(' ') ?? 'Speichern fehlgeschlagen.';
+		} catch {
+			return 'Keine Verbindung – nicht gespeichert.';
+		}
+	}
 
 	function changeSeason(e: Event) {
 		const y = (e.currentTarget as HTMLSelectElement).value;
@@ -62,11 +82,11 @@
 			<span class="muted">{visibleRows.length} Reihe(n) belegt</span>
 		</div>
 		{#if data.beds.length}
-			<GardenMap beds={data.beds} rows={visibleRows} {selectedId} hrefFor={(id) => `/gartenplan/beet/${id}${q}`} />
+			<GardenMap beds={data.beds} rows={visibleRows} {selectedId} hrefFor={(id) => `/gartenplan/beet/${id}${q}`} save={saveBed} />
 		{:else}
 			<p class="muted">Noch keine Beete – lege das erste Beet an.</p>
 		{/if}
-		<p class="muted hint">Beet anklicken zum Bearbeiten. Reihen zeigen, was am gewählten Tag im Beet steht.</p>
+		<p class="muted hint">Beet anklicken zum Bearbeiten, mit der Maus verschieben, an der grünen Ecke die Größe ändern. Reihen zeigen, was am gewählten Tag im Beet steht.</p>
 	</section>
 	<section class="panel">
 		{@render children()}

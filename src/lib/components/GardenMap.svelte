@@ -2,6 +2,7 @@
 	import { plantColor } from '../data/colors.ts';
 	import { formatIsoDate } from '../i18n/de.ts';
 	import { rowsInWidth } from '../rules/space.ts';
+	import { boxOf, boxesOverlap, geometryOf, movedBox, resizedBox, type Box } from '../rules/bed-layout.ts';
 
 	interface Bed {
 		id: number;
@@ -32,8 +33,116 @@
 		beds,
 		rows,
 		selectedId = null,
-		hrefFor
-	}: { beds: Bed[]; rows: Row[]; selectedId?: number | null; hrefFor: (bedId: number) => string } = $props();
+		hrefFor,
+		save
+	}: {
+		beds: Bed[];
+		rows: Row[];
+		selectedId?: number | null;
+		hrefFor: (bedId: number) => string;
+		/** Enables editing with mouse and keyboard; resolves to an error message or null */
+		save?: (bedId: number, geo: Pick<Bed, 'xCm' | 'yCm' | 'lengthCm' | 'widthCm'>) => Promise<string | null>;
+	} = $props();
+
+	// ── Editing (desktop: mouse + keyboard; touch only views) ──
+	type Edit = { id: number; from: Box; to: Box };
+	let svg = $state<SVGSVGElement>();
+	let drag = $state<{ id: number; mode: 'move' | 'resize'; p0: DOMPoint; from: Box; box: Box; moved: boolean } | null>(null);
+	/** Box shown until the saved data comes back, so the bed does not jump */
+	let pending = $state<{ id: number; box: Box } | null>(null);
+	let message = $state('');
+	const undo = $state<Edit[]>([]);
+	const redo = $state<Edit[]>([]);
+	let swallowClick = false;
+
+	const shown = (b: Bed): Bed => {
+		const box = drag?.id === b.id ? drag.box : pending?.id === b.id ? pending.box : null;
+		return box ? { ...b, ...geometryOf(b, box) } : b;
+	};
+	const shownBeds = $derived(beds.map(shown));
+	const invalid = (id: number, box: Box) => beds.some((o) => o.id !== id && boxesOverlap(box, boxOf(o)));
+
+	function point(e: PointerEvent) {
+		return new DOMPoint(e.clientX, e.clientY).matrixTransform(svg!.getScreenCTM()!.inverse());
+	}
+
+	async function apply(id: number, box: Box, history: Edit[] | null, from: Box) {
+		const bed = beds.find((b) => b.id === id);
+		if (!bed || !save) return false;
+		if (invalid(id, box)) {
+			message = 'Beete dürfen sich nicht überlappen.';
+			return false;
+		}
+		pending = { id, box };
+		const { xCm, yCm, lengthCm, widthCm } = geometryOf(bed, box);
+		const err = await save(id, { xCm, yCm, lengthCm, widthCm });
+		pending = null;
+		message = err ?? '';
+		if (!err && history) history.push({ id, from, to: box });
+		return !err;
+	}
+
+	function step(from: Edit[], to: Edit[], back: boolean) {
+		const e = from.pop();
+		if (!e) return;
+		apply(e.id, back ? e.from : e.to, null, back ? e.to : e.from).then((ok) => (ok ? to.push(e) : from.push(e)));
+	}
+
+	function onpointerdown(e: PointerEvent) {
+		if (!save || e.pointerType !== 'mouse' || e.button !== 0) return;
+		const el = e.target as Element;
+		const id = Number(el.closest('[data-bed]')?.getAttribute('data-bed'));
+		const bed = beds.find((b) => b.id === id);
+		if (!bed) return;
+		const from = boxOf(bed);
+		drag = { id, mode: el.hasAttribute('data-resize') ? 'resize' : 'move', p0: point(e), from, box: from, moved: false };
+	}
+
+	function onpointermove(e: PointerEvent) {
+		if (!drag) return;
+		const p = point(e);
+		const dx = p.x - drag.p0.x;
+		const dy = p.y - drag.p0.y;
+		if (!drag.moved && Math.hypot(dx, dy) < 15) return;
+		if (!drag.moved) svg!.setPointerCapture(e.pointerId); // only now, so a plain click still opens the bed
+		drag.moved = true;
+		drag.box = drag.mode === 'move' ? movedBox(drag.from, dx, dy) : resizedBox(drag.from, dx, dy);
+	}
+
+	function onpointerup() {
+		const d = drag;
+		drag = null;
+		if (!d?.moved) return;
+		swallowClick = true;
+		if (d.box.x !== d.from.x || d.box.y !== d.from.y || d.box.w !== d.from.w || d.box.h !== d.from.h) {
+			redo.length = 0;
+			apply(d.id, d.box, undo, d.from);
+		}
+	}
+
+	function onclick(e: MouseEvent) {
+		if (swallowClick) e.preventDefault();
+		swallowClick = false;
+	}
+
+	function onkeydown(e: KeyboardEvent) {
+		if (!save) return;
+		const k = e.key;
+		if ((e.ctrlKey || e.metaKey) && (k === 'z' || k === 'y' || k === 'Z')) {
+			e.preventDefault();
+			if (k === 'z') step(undo, redo, true);
+			else step(redo, undo, false);
+			return;
+		}
+		const bed = beds.find((b) => b.id === selectedId);
+		const d = e.shiftKey ? 100 : 10;
+		const delta = { ArrowLeft: [-d, 0], ArrowRight: [d, 0], ArrowUp: [0, -d], ArrowDown: [0, d] }[k];
+		if (!bed || !delta || pending) return;
+		e.preventDefault();
+		const from = boxOf(bed);
+		redo.length = 0;
+		apply(bed.id, movedBox(from, delta[0], delta[1]), undo, from);
+	}
 
 	const PAD = 40;
 	const size = (b: Bed) =>
@@ -76,10 +185,28 @@
 	);
 </script>
 
+{#if save}
+	<div class="tools">
+		<button class="btn" type="button" disabled={!undo.length || !!pending} onclick={() => step(undo, redo, true)}>↶ Rückgängig</button>
+		<button class="btn" type="button" disabled={!redo.length || !!pending} onclick={() => step(redo, undo, false)}>↷ Wiederholen</button>
+		<span class="muted" role="status">{message || (pending ? 'Speichere …' : '')}</span>
+	</div>
+{/if}
+<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 <svg
+	bind:this={svg}
 	viewBox="{bounds.x} {bounds.y} {bounds.w} {bounds.h}"
-	role="img"
-	aria-label="Lageplan des Gartens mit {beds.length} Beeten"
+	role={save ? 'application' : 'img'}
+	aria-label={save
+		? `Lageplan mit ${beds.length} Beeten. Beet anklicken, dann mit den Pfeiltasten um 10 cm verschieben, mit Umschalt um 1 m. Strg+Z macht rückgängig.`
+		: `Lageplan des Gartens mit ${beds.length} Beeten`}
+	class:dragging={drag?.moved}
+	{onpointerdown}
+	{onpointermove}
+	{onpointerup}
+	onpointercancel={() => (drag = null)}
+	{onkeydown}
+	onclickcapture={onclick}
 >
 	<defs>
 		<pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse">
@@ -89,11 +216,12 @@
 	<rect x={bounds.x} y={bounds.y} width={bounds.w} height={bounds.h} fill="url(#grid)" />
 	<text x={bounds.x + 10} y={bounds.y + font * 1.2} font-size={font * 0.8} style="fill: var(--muted)">1 Kästchen = 1 m</text>
 
-	{#each beds as b (b.id)}
+	{#each shownBeds as b (b.id)}
 		{@const s = size(b)}
-		<a href={hrefFor(b.id)} aria-label="Beet {b.name} öffnen">
+		<a href={hrefFor(b.id)} aria-label="Beet {b.name} öffnen" data-bed={b.id} draggable="false">
 			<rect
 				class="bed"
+				class:bad={drag?.id === b.id && drag.moved && invalid(b.id, drag.box)}
 				class:gh={b.type === 'GREENHOUSE'}
 				class:sel={b.id === selectedId}
 				x={b.xCm}
@@ -134,6 +262,16 @@
 				{/if}
 			{/each}
 			<text class="label" x={b.xCm} y={b.yCm + s.h + font * 1.15} font-size={font}>{b.name}</text>
+			{#if drag?.id === b.id && drag.moved}
+				<text class="size" x={b.xCm + s.w} y={b.yCm + s.h + font * 1.15} font-size={font * 0.85} text-anchor="end"
+					>{(s.w / 100).toLocaleString('de-DE')} × {(s.h / 100).toLocaleString('de-DE')} m</text
+				>
+			{/if}
+			{#if save && b.id === selectedId}
+				<rect class="handle" data-resize x={b.xCm + s.w - font * 0.5} y={b.yCm + s.h - font * 0.5} width={font} height={font} rx="3">
+					<title>Ziehen ändert die Größe</title>
+				</rect>
+			{/if}
 		</a>
 	{/each}
 </svg>
@@ -170,5 +308,33 @@
 	.label {
 		font-weight: 700;
 		fill: var(--ink);
+	}
+	.size {
+		fill: var(--muted);
+		font-family: var(--mono);
+	}
+	.bed.bad {
+		stroke: var(--bad-line);
+		stroke-width: 10;
+	}
+	.handle {
+		fill: var(--green);
+		cursor: nwse-resize;
+	}
+	svg.dragging {
+		cursor: grabbing;
+	}
+	.tools {
+		display: flex;
+		gap: 8px;
+		align-items: center;
+		flex-wrap: wrap;
+		margin-bottom: 8px;
+	}
+	@media (pointer: coarse) {
+		.tools,
+		.handle {
+			display: none;
+		}
 	}
 </style>
