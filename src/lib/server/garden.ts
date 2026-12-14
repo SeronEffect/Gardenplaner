@@ -57,6 +57,25 @@ export async function saveBed(id: number | null, input: BedInput) {
 	return id;
 }
 
+/**
+ * New position/size from the garden map. Refused if a row of any season would no longer fit
+ * (rows are measured from the bed's top-left corner, which a resize keeps).
+ */
+export async function placeBed(
+	id: number,
+	geo: { xCm: number; yCm: number; lengthCm: number; widthCm: number }
+): Promise<{ ok: true } | { ok: false; errors: string[] }> {
+	if (!(await getBed(id))) return { ok: false, errors: ['Beet nicht gefunden.'] };
+	const errors = (await plantingsOfBed(id)).flatMap((r) =>
+		checkRow(geo, r, [], { inRowSpacingCm: r.inRowSpacingCm, rowSpacingCm: r.rowSpacingCm })
+			.filter((i) => i.kind === 'OUT_OF_BED' || i.kind === 'TOO_LONG')
+			.map((i) => `${r.speciesDe} ${r.seasonYear}: ${i.messageDe}`)
+	);
+	if (errors.length) return { ok: false, errors };
+	await db.update(t.beds).set(geo).where(eq(t.beds.id, id));
+	return { ok: true };
+}
+
 export async function deleteBed(id: number) {
 	await db.delete(t.beds).where(eq(t.beds.id, id));
 }
