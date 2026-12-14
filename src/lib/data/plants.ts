@@ -345,7 +345,7 @@ export const SPECIES: SpeciesData[] = [
 	},
 	{
 		slug: 'moehre',
-		nameDe: 'Möhre',
+		nameDe: 'Karotte',
 		nameLat: 'Daucus carota subsp. sativus',
 		family: 'doldenbluetler',
 		feedingType: 'MEDIUM',
@@ -363,19 +363,19 @@ export const SPECIES: SpeciesData[] = [
 		routes: [
 			{
 				slug: 'frueh',
-				nameDe: 'Frühe Möhren',
+				nameDe: 'Frühe Karotten',
 				isDefault: true,
 				steps: [
-					step('DIRECT_SOW', 'BED', lf('03-01', '07-15'), 'Möhren säen', 'BZfE', START),
-					step('HARVEST', 'BED', after(90, 105), 'Möhren ernten', 'BZfE', END)
+					step('DIRECT_SOW', 'BED', lf('03-01', '07-15'), 'Karotten säen', 'BZfE', START),
+					step('HARVEST', 'BED', after(90, 105), 'Karotten ernten', 'BZfE', END)
 				]
 			},
 			{
 				slug: 'lager',
-				nameDe: 'Lagermöhren',
+				nameDe: 'Lagerkarotten',
 				steps: [
-					step('DIRECT_SOW', 'BED', lf('05-01', '07-05'), 'Lagermöhren säen', 'BZfE', START),
-					step('HARVEST', 'BED', after(120, 120), 'Lagermöhren ernten', 'BZfE', END)
+					step('DIRECT_SOW', 'BED', lf('05-01', '07-05'), 'Lagerkarotten säen', 'BZfE', START),
+					step('HARVEST', 'BED', after(120, 120), 'Lagerkarotten ernten', 'BZfE', END)
 				]
 			}
 		]
