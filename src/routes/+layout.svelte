@@ -10,6 +10,9 @@
 	const BUILT_PHASE = 6;
 	const bare = $derived(page.url.pathname === '/anmelden');
 
+	// Background glow follows the season (meteorological: Mar–May spring … Dec–Feb winter)
+	const season = ['winter', 'spring', 'summer', 'autumn'][Math.floor(((new Date().getMonth() + 1) % 12) / 3)];
+
 	// First visit: the page was loaded before the service worker took over → let it store this page
 	$effect(() => {
 		if (!('serviceWorker' in navigator) || navigator.serviceWorker.controller) return;
@@ -39,7 +42,7 @@
 {#if bare}
 	{@render children()}
 {:else}
-<div class="app">
+<div class="app" data-season={season}>
 	<header class="top">
 		<a class="brand" href="/">gardenplaner<span aria-hidden="true">_</span></a>
 		<nav aria-label="Hauptnavigation">
@@ -77,6 +80,40 @@
 		min-height: 100vh;
 		display: flex;
 		flex-direction: column;
+		isolation: isolate; /* keeps the ::before layer above the body background */
+		--glow: rgb(181 230 85 / 0.09);
+		--glow-2: rgb(60 120 100 / 0.12);
+	}
+	.app[data-season='summer'] {
+		--glow: rgb(232 190 80 / 0.08);
+	}
+	.app[data-season='autumn'] {
+		--glow: rgb(232 149 79 / 0.08);
+	}
+	.app[data-season='winter'] {
+		--glow: rgb(110 160 230 / 0.08);
+		--glow-2: rgb(90 110 140 / 0.1);
+	}
+	/* Bed-plan grid (1 major field = 1 m on the plan) + seasonal light; fixed layer, pure CSS, so free offline */
+	.app::before {
+		content: '';
+		position: fixed;
+		inset: 0;
+		z-index: -1;
+		pointer-events: none;
+		background:
+			linear-gradient(rgb(181 230 85 / 0.06) 1px, transparent 1px) 0 0 / 120px 120px,
+			linear-gradient(90deg, rgb(181 230 85 / 0.06) 1px, transparent 1px) 0 0 / 120px 120px,
+			linear-gradient(rgb(230 237 231 / 0.022) 1px, transparent 1px) 0 0 / 24px 24px,
+			linear-gradient(90deg, rgb(230 237 231 / 0.022) 1px, transparent 1px) 0 0 / 24px 24px,
+			radial-gradient(60% 45% at 0% 0%, var(--glow), transparent 70%),
+			radial-gradient(60% 50% at 100% 100%, var(--glow-2), transparent 70%),
+			var(--bg);
+	}
+	@media print {
+		.app::before {
+			display: none;
+		}
 	}
 	.top {
 		position: sticky;
