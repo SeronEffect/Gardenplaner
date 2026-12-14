@@ -545,6 +545,49 @@ export const SPECIES: SpeciesData[] = [
 		]
 	},
 	{
+		slug: 'schlehe',
+		nameDe: 'Schlehe',
+		nameLat: 'Prunus spinosa',
+		family: 'rosen',
+		feedingType: 'LIGHT',
+		lifecycle: 'PERENNIAL',
+		lifespanYears: 30,
+		rowSpacingCm: 150,
+		inRowSpacingCm: 150,
+		toxicityLevel: 'CAUTION',
+		toxicityDe:
+			'Fruchtfleisch essbar. Kerne, Blätter und Rinde enthalten Amygdalin/Prunasin (Blausäure) – Kerne nicht zerbeißen, Hunde und Katzen von den Früchten fernhalten.',
+		careDe:
+			'Wildstrauch für Hecken, sehr anspruchslos. Bildet Wurzelausläufer bis 10 m – nur mit Wurzelsperre in Beetnähe pflanzen. Beim Pflanzen Kompost einarbeiten, danach kaum Düngerbedarf. Nach der Blüte auslichten, vorher auf Vogelnester prüfen. Langer Dorn: Handschuhe tragen.',
+		storageDe: 'Erst nach dem ersten Frost ernten oder vorher ein paar Tage einfrieren – dann milder. Zu Saft, Gelee oder Likör verarbeiten; Kerne nicht mitpressen.',
+		defaultSourcing: 'SEEDLING',
+		outdoor: true,
+		heightMinCm: 150,
+		heightMaxCm: 250,
+		wikiTitle: 'Schlehdorn',
+		sourceRef: 'UtopiaSchlehe, NaturaDBSchlehe, CliniTox, GJSchlehe',
+		routes: [
+			{
+				slug: 'herbst',
+				nameDe: 'Pflanzung im Herbst',
+				isDefault: true,
+				steps: [
+					step('PLANT_OUT', 'BED', fixed('10-01', '11-30'), 'Schlehe pflanzen', 'UtopiaSchlehe', START),
+					step('PRUNE', 'BED', fixed('04-15', '05-31'), 'Schlehe nach der Blüte auslichten', 'UtopiaSchlehe'),
+					step('HARVEST', 'BED', fixed('10-15', '12-15'), 'Schlehen nach dem ersten Frost ernten', 'GJSchlehe')
+				]
+			},
+			{
+				slug: 'fruehjahr',
+				nameDe: 'Pflanzung im Frühjahr (Container)',
+				steps: [
+					step('PLANT_OUT', 'BED', fixed('03-01', '04-30'), 'Schlehe pflanzen', 'UtopiaSchlehe', START),
+					step('HARVEST', 'BED', fixed('10-15', '12-15'), 'Schlehen nach dem ersten Frost ernten', 'GJSchlehe')
+				]
+			}
+		]
+	},
+	{
 		slug: 'paprika',
 		nameDe: 'Paprika',
 		nameLat: 'Capsicum annuum',
