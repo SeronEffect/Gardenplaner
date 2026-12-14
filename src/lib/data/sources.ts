@@ -96,6 +96,9 @@ export const SOURCES = {
 		name: 'Gartenjournal – Schlehen ernten nach dem Frost',
 		url: 'https://www.gartenjournal.net/schlehen-ernten'
 	},
+	Mischkultur: {
+		name: 'Mischkultur-Tabelle der Steckbrief-Skill (gartenweiser.de, biogartenbedarf.de, Hornbach)'
+	},
 	Praxis: {
 		name: 'Allgemeine Gartenpraxis (noch nicht einzeln belegt)'
 	}
