@@ -64,6 +64,8 @@ it starts in the garden mode (`/garten`) and shows the last loaded pages offline
 | `pnpm db:generate` | Create a migration after changing `src/lib/server/db/schema.ts` |
 | `pnpm db:studio` | Browse the database |
 | `pnpm images:fetch [--force]` | Look up plant pictures (author + licence are stored for the credit line) |
+| `.\scripts\backup.ps1` | Windows: dump the Docker database to `backups\garden-<date_time>.dump` |
+| `.\scripts\restore.ps1 <file>` | Windows: replace all data with a dump (asks first, makes a safety backup) |
 
 ## Project layout
 
