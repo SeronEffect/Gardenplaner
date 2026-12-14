@@ -461,7 +461,7 @@ export const SPECIES: SpeciesData[] = [
 	},
 	{
 		slug: 'himbeere',
-		nameDe: 'Herbsthimbeere',
+		nameDe: 'Himbeere (Herbst)',
 		nameLat: 'Rubus idaeus',
 		family: 'rosen',
 		feedingType: 'MEDIUM',
@@ -486,24 +486,24 @@ export const SPECIES: SpeciesData[] = [
 				nameDe: 'Pflanzung im Herbst',
 				isDefault: true,
 				steps: [
-					step('PLANT_OUT', 'BED', fixed('10-01', '11-30'), 'Himbeeren pflanzen', 'BZfE', START),
+					step('PLANT_OUT', 'BED', fixed('10-01', '11-30'), 'Himbeeren (Herbst) pflanzen', 'BZfE', START),
 					step('PRUNE', 'BED', fixed('02-01', '03-15'), 'Himbeerruten bodennah abschneiden', 'Praxis'),
-					step('HARVEST', 'BED', fixed('08-01', '11-10'), 'Himbeeren ernten', 'BZfE')
+					step('HARVEST', 'BED', fixed('08-01', '11-10'), 'Himbeeren (Herbst) ernten', 'BZfE')
 				]
 			},
 			{
 				slug: 'fruehjahr',
 				nameDe: 'Pflanzung im Frühjahr',
 				steps: [
-					step('PLANT_OUT', 'BED', fixed('05-01', '06-30'), 'Himbeeren pflanzen', 'BZfE', START),
-					step('HARVEST', 'BED', fixed('08-01', '11-10'), 'Himbeeren ernten', 'BZfE')
+					step('PLANT_OUT', 'BED', fixed('05-01', '06-30'), 'Himbeeren (Herbst) pflanzen', 'BZfE', START),
+					step('HARVEST', 'BED', fixed('08-01', '11-10'), 'Himbeeren (Herbst) ernten', 'BZfE')
 				]
 			}
 		]
 	},
 	{
 		slug: 'sommerhimbeere',
-		nameDe: 'Sommerhimbeere',
+		nameDe: 'Himbeere (Sommer)',
 		nameLat: 'Rubus idaeus',
 		family: 'rosen',
 		feedingType: 'MEDIUM',
@@ -528,8 +528,8 @@ export const SPECIES: SpeciesData[] = [
 				nameDe: 'Pflanzung im Herbst',
 				isDefault: true,
 				steps: [
-					step('PLANT_OUT', 'BED', fixed('10-01', '11-30'), 'Sommerhimbeeren pflanzen', 'BZfE', START),
-					step('HARVEST', 'BED', fixed('06-15', '07-31'), 'Sommerhimbeeren ernten', 'Praxis'),
+					step('PLANT_OUT', 'BED', fixed('10-01', '11-30'), 'Himbeeren (Sommer) pflanzen', 'BZfE', START),
+					step('HARVEST', 'BED', fixed('06-15', '07-31'), 'Himbeeren (Sommer) ernten', 'Praxis'),
 					step('PRUNE', 'BED', fixed('08-01', '08-31'), 'Abgetragene Himbeerruten bodennah abschneiden', 'Praxis')
 				]
 			},
@@ -537,8 +537,8 @@ export const SPECIES: SpeciesData[] = [
 				slug: 'fruehjahr',
 				nameDe: 'Pflanzung im Frühjahr',
 				steps: [
-					step('PLANT_OUT', 'BED', fixed('03-01', '04-30'), 'Sommerhimbeeren pflanzen', 'Praxis', START),
-					step('HARVEST', 'BED', fixed('06-15', '07-31'), 'Sommerhimbeeren ernten', 'Praxis'),
+					step('PLANT_OUT', 'BED', fixed('03-01', '04-30'), 'Himbeeren (Sommer) pflanzen', 'Praxis', START),
+					step('HARVEST', 'BED', fixed('06-15', '07-31'), 'Himbeeren (Sommer) ernten', 'Praxis'),
 					step('PRUNE', 'BED', fixed('08-01', '08-31'), 'Abgetragene Himbeerruten bodennah abschneiden', 'Praxis')
 				]
 			}
