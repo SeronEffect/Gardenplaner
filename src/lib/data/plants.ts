@@ -461,7 +461,7 @@ export const SPECIES: SpeciesData[] = [
 	},
 	{
 		slug: 'himbeere',
-		nameDe: 'Herbsthimbeere',
+		nameDe: 'Himbeere (Herbst)',
 		nameLat: 'Rubus idaeus',
 		family: 'rosen',
 		feedingType: 'MEDIUM',
@@ -469,31 +469,77 @@ export const SPECIES: SpeciesData[] = [
 		lifespanYears: 10,
 		rowSpacingCm: 200,
 		inRowSpacingCm: 40,
-		careDe: 'Dauerkultur. Im Spätwinter alle Ruten bodennah abschneiden.',
+		toxicityLevel: 'NONE',
+		toxicityDe: 'Alle Pflanzenteile unbedenklich, auch für Haustiere. Die Blätter werden als Tee genutzt.',
+		careDe:
+			'Dauerkultur am Drahtspalier. Im Spätwinter alle Ruten bodennah abschneiden. Im März/April 100–120 g organischen Beerendünger je laufenden Meter streuen, kalk- und chloridarm; nach der Ernte nicht mehr düngen (weiche, frostanfällige Triebe). Boden mit Laub oder Rasenschnitt mulchen.',
 		storageDe: 'Kaum lagerfähig: sofort verbrauchen oder einfrieren.',
 		defaultSourcing: 'SEEDLING',
 		outdoor: true,
 		heightMinCm: 150,
 		heightMaxCm: 200,
 		wikiTitle: 'Himbeere',
-		sourceRef: 'BZfE, Praxis, NaturaDB',
+		sourceRef: 'BZfE, Praxis, NaturaDB, GJHimbeere',
 		routes: [
 			{
 				slug: 'herbst',
 				nameDe: 'Pflanzung im Herbst',
 				isDefault: true,
 				steps: [
-					step('PLANT_OUT', 'BED', fixed('10-01', '11-30'), 'Himbeeren pflanzen', 'BZfE', START),
+					step('PLANT_OUT', 'BED', fixed('10-01', '11-30'), 'Himbeeren (Herbst) pflanzen', 'BZfE', START),
 					step('PRUNE', 'BED', fixed('02-01', '03-15'), 'Himbeerruten bodennah abschneiden', 'Praxis'),
-					step('HARVEST', 'BED', fixed('08-01', '11-10'), 'Himbeeren ernten', 'BZfE')
+					step('HARVEST', 'BED', fixed('08-01', '11-10'), 'Himbeeren (Herbst) ernten', 'BZfE')
 				]
 			},
 			{
 				slug: 'fruehjahr',
 				nameDe: 'Pflanzung im Frühjahr',
 				steps: [
-					step('PLANT_OUT', 'BED', fixed('05-01', '06-30'), 'Himbeeren pflanzen', 'BZfE', START),
-					step('HARVEST', 'BED', fixed('08-01', '11-10'), 'Himbeeren ernten', 'BZfE')
+					step('PLANT_OUT', 'BED', fixed('05-01', '06-30'), 'Himbeeren (Herbst) pflanzen', 'BZfE', START),
+					step('HARVEST', 'BED', fixed('08-01', '11-10'), 'Himbeeren (Herbst) ernten', 'BZfE')
+				]
+			}
+		]
+	},
+	{
+		slug: 'sommerhimbeere',
+		nameDe: 'Himbeere (Sommer)',
+		nameLat: 'Rubus idaeus',
+		family: 'rosen',
+		feedingType: 'MEDIUM',
+		lifecycle: 'PERENNIAL',
+		lifespanYears: 10,
+		rowSpacingCm: 200,
+		inRowSpacingCm: 40,
+		toxicityLevel: 'NONE',
+		toxicityDe: 'Alle Pflanzenteile unbedenklich, auch für Haustiere. Die Blätter werden als Tee genutzt.',
+		careDe:
+			'Dauerkultur am Drahtspalier. Trägt an den Vorjahresruten: nach der Ernte nur die abgetragenen Ruten bodennah abschneiden, 8–10 kräftige Jungruten je Meter stehen lassen. Im März/April 100–120 g organischen Beerendünger je laufenden Meter, nach der Ernte eine kleinere zweite Gabe; kalk- und chloridarm. Boden mulchen.',
+		storageDe: 'Kaum lagerfähig: sofort verbrauchen oder einfrieren.',
+		defaultSourcing: 'SEEDLING',
+		outdoor: true,
+		heightMinCm: 150,
+		heightMaxCm: 200,
+		wikiTitle: 'Himbeere',
+		sourceRef: 'BZfE, Praxis, NaturaDB, GJHimbeere',
+		routes: [
+			{
+				slug: 'herbst',
+				nameDe: 'Pflanzung im Herbst',
+				isDefault: true,
+				steps: [
+					step('PLANT_OUT', 'BED', fixed('10-01', '11-30'), 'Himbeeren (Sommer) pflanzen', 'BZfE', START),
+					step('HARVEST', 'BED', fixed('06-15', '07-31'), 'Himbeeren (Sommer) ernten', 'Praxis'),
+					step('PRUNE', 'BED', fixed('08-01', '08-31'), 'Abgetragene Himbeerruten bodennah abschneiden', 'Praxis')
+				]
+			},
+			{
+				slug: 'fruehjahr',
+				nameDe: 'Pflanzung im Frühjahr',
+				steps: [
+					step('PLANT_OUT', 'BED', fixed('03-01', '04-30'), 'Himbeeren (Sommer) pflanzen', 'Praxis', START),
+					step('HARVEST', 'BED', fixed('06-15', '07-31'), 'Himbeeren (Sommer) ernten', 'Praxis'),
+					step('PRUNE', 'BED', fixed('08-01', '08-31'), 'Abgetragene Himbeerruten bodennah abschneiden', 'Praxis')
 				]
 			}
 		]
@@ -677,6 +723,11 @@ export const COMPANIONS: CompanionData[] = [
 	bad('erdbeere', 'kartoffel'),
 	bad('erdbeere', 'tomate'),
 	bad('erdbeere', 'himbeere'),
+	bad('himbeere', 'kartoffel', 'Praxis'),
+	bad('himbeere', 'tomate', 'Praxis'),
+	bad('erdbeere', 'sommerhimbeere'),
+	bad('sommerhimbeere', 'kartoffel', 'Praxis'),
+	bad('sommerhimbeere', 'tomate', 'Praxis'),
 	good('erdbeere', 'paprika'),
 	good('zwiebel', 'paprika'),
 	// Chili: not listed separately in BUND, takes the Paprika values (same genus)

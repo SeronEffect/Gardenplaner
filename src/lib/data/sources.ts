@@ -76,6 +76,10 @@ export const SOURCES = {
 		name: 'NaturaDB – Himbeere (Rubus idaeus), Wuchshöhe',
 		url: 'https://www.naturadb.de/pflanzen/rubus-idaeus/'
 	},
+	GJHimbeere: {
+		name: 'Gartenjournal – Himbeeren düngen (100–120 g/lfd. m, pH 5,5–6,5)',
+		url: 'https://www.gartenjournal.net/himbeeren-duengen'
+	},
 	Praxis: {
 		name: 'Allgemeine Gartenpraxis (noch nicht einzeln belegt)'
 	}
