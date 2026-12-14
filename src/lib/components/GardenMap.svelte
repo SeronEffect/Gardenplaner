@@ -19,6 +19,8 @@
 		bedId: number;
 		offsetCm: number;
 		widthCm: number;
+		startCm: number;
+		lengthCm: number | null;
 		quantityMode: 'FULL_ROW' | 'COUNT';
 		count: number | null;
 		inRowSpacingCm: number | null;
@@ -203,13 +205,15 @@
 
 	/** Rectangle of a row in map coordinates */
 	function rowRect(b: Bed, r: Row) {
+		const rest = b.lengthCm - r.startCm;
 		const len =
-			r.quantityMode === 'COUNT' && r.count && r.inRowSpacingCm
-				? Math.min(r.count * r.inRowSpacingCm, b.lengthCm)
-				: b.lengthCm;
+			r.lengthCm ??
+			(r.quantityMode === 'COUNT' && r.count && r.inRowSpacingCm
+				? Math.min(Math.ceil(r.count / rowsInWidth(r.widthCm, r.rowSpacingCm)) * r.inRowSpacingCm, rest)
+				: rest);
 		return b.rowDirection === 'HORIZONTAL'
-			? { x: b.xCm, y: b.yCm + r.offsetCm, w: len, h: r.widthCm, vertical: false }
-			: { x: b.xCm + r.offsetCm, y: b.yCm, w: r.widthCm, h: len, vertical: true };
+			? { x: b.xCm + r.startCm, y: b.yCm + r.offsetCm, w: len, h: r.widthCm, vertical: false }
+			: { x: b.xCm + r.offsetCm, y: b.yCm + r.startCm, w: r.widthCm, h: len, vertical: true };
 	}
 
 	/** Divider lines between the rows of a multi-row planting (bug-fix-001) */

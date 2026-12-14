@@ -36,6 +36,9 @@
 		routeId: number | null;
 		offsetCm: number;
 		widthCm: number;
+		startCm: number;
+		lengthCm: number | null;
+		ownRowSpacingCm: number | null;
 		quantityMode: 'FULL_ROW' | 'COUNT';
 		count: number | null;
 		startDate: string;
@@ -119,6 +122,13 @@
 	let count = $state<number | null>(init.count);
 	let offsetCm = $state(init.offsetCm);
 	let widthCm = $state(init.widthCm);
+	// svelte-ignore state_referenced_locally
+	let startCm = $state(planting?.startCm ?? 0);
+	// svelte-ignore state_referenced_locally
+	let lengthCm = $state<number | null>(planting?.lengthCm ?? null);
+	/** Own distance between the parallel rows; null = species default */
+	// svelte-ignore state_referenced_locally
+	let ownSpacing = $state<number | null>(planting?.ownRowSpacingCm ?? null);
 	let startDate = $state(init.startDate);
 	let endDate = $state(init.endDate);
 	let sourcing = $state(init.sourcing);
@@ -127,13 +137,15 @@
 
 	const sp = $derived(species.find((s) => s.id === speciesId));
 	// A planting can cover several neighbouring rows (bug-fix-001)
-	const rows = $derived(rowsInWidth(widthCm, sp?.rowSpacingCm));
-	const maxPlants = $derived(plantsInPlanting(bed.lengthCm, widthCm, sp?.rowSpacingCm, sp?.inRowSpacingCm));
+	const spacing = $derived(ownSpacing || sp?.rowSpacingCm);
+	const rows = $derived(rowsInWidth(widthCm, spacing));
+	const maxPlants = $derived(plantsInPlanting(lengthCm || bed.lengthCm - startCm, widthCm, spacing, sp?.inRowSpacingCm));
+	const along = $derived({ startCm: startCm || 0, lengthCm: lengthCm || null, rowSpacingCm: ownSpacing || null });
 	const otherRows = $derived(others.filter((o) => o.id !== planting?.id));
 	const free = $derived(startDate && endDate ? freeWidthAt(bed, offsetCm, startDate, endDate, otherRows) : 0);
 
 	function setRows(n: number) {
-		if (sp?.rowSpacingCm && n >= 1) widthCm = n * sp.rowSpacingCm;
+		if (spacing && n >= 1) widthCm = n * spacing;
 	}
 	function fillRest() {
 		if (free > 0) widthCm = free;
@@ -145,6 +157,7 @@
 		routeId = d.routeId;
 		widthCm = d.widthCm;
 		offsetCm = d.offsetCm;
+		ownSpacing = null;
 		sourcing = d.sourcing;
 		startDate = d.startDate;
 		endDate = d.endDate;
@@ -174,6 +187,7 @@
 						id: planting?.id,
 						offsetCm,
 						widthCm,
+						...along,
 						quantityMode,
 						count,
 						startDate,
@@ -198,9 +212,9 @@
 		startDate && endDate
 			? checkRow(
 					bed,
-					{ id: planting?.id, offsetCm, widthCm, quantityMode, count, startDate, endDate },
+					{ id: planting?.id, offsetCm, widthCm, ...along, quantityMode, count, startDate, endDate },
 					others,
-					{ inRowSpacingCm: sp?.inRowSpacingCm, rowSpacingCm: sp?.rowSpacingCm }
+					{ inRowSpacingCm: sp?.inRowSpacingCm, rowSpacingCm: spacing }
 				)
 			: []
 	);
@@ -232,7 +246,7 @@
 	<fieldset>
 		<legend>Menge</legend>
 		<label class="inline"
-			><input type="radio" name="quantityMode" value="FULL_ROW" bind:group={quantityMode} /> volle Länge{maxPlants
+			><input type="radio" name="quantityMode" value="FULL_ROW" bind:group={quantityMode} /> ganze Reihe{maxPlants
 				? ` (${maxPlants} Pflanzen)`
 				: ''}</label
 		>
@@ -258,9 +272,20 @@
 		</label>
 		<label>Breite gesamt (cm) <input name="widthCm" type="number" min="1" max={bed.widthCm} bind:value={widthCm} /></label>
 	</div>
+	<div class="three">
+		<label>Start längs (cm) <input name="startCm" type="number" min="0" max={bed.lengthCm - 1} bind:value={startCm} /></label>
+		<label
+			>Länge (cm)
+			<input name="lengthCm" type="number" min="1" max={bed.lengthCm} placeholder="bis Beetende" bind:value={lengthCm} />
+		</label>
+		<label
+			>Reihenabstand (cm)
+			<input name="rowSpacingCm" type="number" min="1" max="1000" placeholder={sp?.rowSpacingCm ? String(sp.rowSpacingCm) : ''} bind:value={ownSpacing} />
+		</label>
+	</div>
 	<div class="fill">
 		<span class="muted"
-			>{rows} {rows === 1 ? 'Reihe' : 'Reihen'}{sp?.rowSpacingCm ? ` à ${sp.rowSpacingCm} cm` : ''} · {free} cm frei ab
+			>{rows} {rows === 1 ? 'Reihe' : 'Reihen'}{spacing ? ` à ${spacing} cm` : ''} · {free} cm frei ab
 			{offsetCm} cm</span
 		>
 		<button class="btn" type="button" onclick={fillRest} disabled={free <= 0 || free === widthCm}>Restliche Breite füllen</button>

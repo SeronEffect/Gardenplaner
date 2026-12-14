@@ -1,5 +1,5 @@
 // Crop rotation and neighbours (spec §4.2, §4.3) – pure functions, shared by server and browser.
-import type { RowLike } from './space.ts';
+import { spaceOverlap, type RowLike } from './space.ts';
 import { addDaysIso } from './weeks.ts';
 
 export type Feeding = 'HEAVY' | 'MEDIUM' | 'LIGHT' | 'NONE';
@@ -14,6 +14,8 @@ export interface CropRow extends RowLike {
 	rotationPauseYears: number;
 	feedingType: Feeding;
 	isGreenManure?: boolean;
+	/** Own row spacing of the planting (null = species default) */
+	rowSpacingCm?: number | null;
 }
 
 export interface Companion {
@@ -59,8 +61,6 @@ const EXPECTED_BEFORE: Record<Feeding, Feeding[]> = {
 	NONE: []
 };
 
-const spaceOverlap = (a: RowLike, b: RowLike) =>
-	a.offsetCm < b.offsetCm + b.widthCm && b.offsetCm < a.offsetCm + a.widthCm;
 const timeOverlap = (a: RowLike, b: RowLike) => a.startDate <= b.endDate && b.startDate <= a.endDate;
 const addYears = (iso: string, n: number) => `${Number(iso.slice(0, 4)) + n}${iso.slice(4)}`;
 const days = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 86_400_000);

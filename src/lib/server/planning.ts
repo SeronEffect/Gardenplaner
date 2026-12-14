@@ -13,6 +13,8 @@ export async function cropRowsOfBed(bedId: number) {
 			id: t.plantings.id,
 			offsetCm: t.plantings.offsetCm,
 			widthCm: t.plantings.widthCm,
+			startCm: t.plantings.startCm,
+			lengthCm: t.plantings.lengthCm,
 			quantityMode: t.plantings.quantityMode,
 			count: t.plantings.count,
 			startDate: t.plantings.startDate,

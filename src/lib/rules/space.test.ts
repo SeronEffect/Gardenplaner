@@ -138,3 +138,23 @@ describe('multi-row plantings (bug-fix-001)', () => {
 		expect(checkRow(bed, tooMany, [], { inRowSpacingCm: 30, rowSpacingCm: 60 })[0].messageDe).toContain('maximal 78');
 	});
 });
+
+describe('rows along the bed (drawn rows)', () => {
+	it('rows side by side along the bed do not overlap', () => {
+		const a = row({ startCm: 0, lengthCm: 150 });
+		expect(rowsOverlap(a, row({ startCm: 150, lengthCm: 100 }))).toBe(false);
+		expect(rowsOverlap(a, row({ startCm: 140, lengthCm: 100 }))).toBe(true);
+		// a row without length runs to the bed end
+		expect(rowsOverlap(row({ startCm: 200 }), row({ startCm: 350, lengthCm: 50 }))).toBe(true);
+	});
+
+	it('flags rows past the bed end', () => {
+		expect(checkRow(bed, row({ startCm: 300, lengthCm: 150 }), []).map((i) => i.kind)).toEqual(['OUT_OF_BED']);
+		expect(checkRow(bed, row({ startCm: 300, lengthCm: 100 }), [])).toEqual([]);
+	});
+
+	it('counts plants on the drawn length', () => {
+		const issues = checkRow(bed, row({ startCm: 0, lengthCm: 100, quantityMode: 'COUNT', count: 3 }), [], { inRowSpacingCm: 50 });
+		expect(issues.map((i) => i.kind)).toEqual(['TOO_LONG']);
+	});
+});

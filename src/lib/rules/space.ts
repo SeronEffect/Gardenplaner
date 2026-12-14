@@ -10,6 +10,10 @@ export interface RowLike {
 	id?: number;
 	offsetCm: number;
 	widthCm: number;
+	/** Position along the bed (default 0) */
+	startCm?: number;
+	/** Length along the bed; null/undefined = up to the bed end */
+	lengthCm?: number | null;
 	quantityMode: 'FULL_ROW' | 'COUNT';
 	count?: number | null;
 	/** ISO dates YYYY-MM-DD */
@@ -56,10 +60,21 @@ export interface Spacing {
 
 const rangesOverlap = (a1: number, a2: number, b1: number, b2: number) => a1 < b2 && b1 < a2;
 
-/** Rows overlap if they share space across the bed AND time. */
+/** Start and end along the bed; a row without length runs to the bed end (open end). */
+export const alongRange = (r: RowLike): [number, number] => {
+	const s = r.startCm ?? 0;
+	return [s, r.lengthCm ? s + r.lengthCm : Infinity];
+};
+
+/** Rows share ground: across AND along the bed (time not considered). */
+export const spaceOverlap = (a: RowLike, b: RowLike) =>
+	rangesOverlap(a.offsetCm, a.offsetCm + a.widthCm, b.offsetCm, b.offsetCm + b.widthCm) &&
+	rangesOverlap(...alongRange(a), ...alongRange(b));
+
+/** Rows overlap if they share ground AND time. */
 export function rowsOverlap(a: RowLike, b: RowLike): boolean {
 	return (
-		rangesOverlap(a.offsetCm, a.offsetCm + a.widthCm, b.offsetCm, b.offsetCm + b.widthCm) &&
+		spaceOverlap(a, b) &&
 		a.startDate <= b.endDate &&
 		b.startDate <= a.endDate
 	);
@@ -75,8 +90,11 @@ export function checkRow(
 	const issues: SpaceIssue[] = [];
 	const { inRowSpacingCm, rowSpacingCm } = spacing;
 	const rows = rowsInWidth(row.widthCm, rowSpacingCm);
-	if (row.widthCm <= 0 || row.offsetCm < 0) {
-		issues.push({ kind: 'INVALID', messageDe: 'Position und Breite der Reihe müssen positiv sein.' });
+	const start = row.startCm ?? 0;
+	// Length available for plants: the drawn length, or the rest of the bed
+	const length = row.lengthCm ?? bed.lengthCm - start;
+	if (row.widthCm <= 0 || row.offsetCm < 0 || start < 0 || (row.lengthCm ?? 1) <= 0) {
+		issues.push({ kind: 'INVALID', messageDe: 'Position, Länge und Breite der Reihe müssen positiv sein.' });
 	}
 	if (row.endDate < row.startDate) {
 		issues.push({ kind: 'INVALID', messageDe: 'Das Ende liegt vor dem Beginn.' });
@@ -87,17 +105,23 @@ export function checkRow(
 			messageDe: `Die Reihe ragt über das Beet hinaus (${row.offsetCm + row.widthCm} cm von ${bed.widthCm} cm Breite).`
 		});
 	}
+	if (start + Math.max(row.lengthCm ?? 1, 1) > bed.lengthCm) {
+		issues.push({
+			kind: 'OUT_OF_BED',
+			messageDe: `Die Reihe ragt über das Beetende hinaus (${start + (row.lengthCm ?? 0)} cm von ${bed.lengthCm} cm Länge).`
+		});
+	}
 	if (row.quantityMode === 'COUNT') {
 		if (!row.count || row.count < 1) {
 			issues.push({ kind: 'INVALID', messageDe: 'Bitte eine Anzahl Pflanzen angeben.' });
-		} else if (inRowSpacingCm && row.count > (plantsInPlanting(bed.lengthCm, row.widthCm, rowSpacingCm, inRowSpacingCm) ?? Infinity)) {
-			const max = plantsInPlanting(bed.lengthCm, row.widthCm, rowSpacingCm, inRowSpacingCm);
+		} else if (inRowSpacingCm && row.count > (plantsInPlanting(length, row.widthCm, rowSpacingCm, inRowSpacingCm) ?? Infinity)) {
+			const max = plantsInPlanting(length, row.widthCm, rowSpacingCm, inRowSpacingCm);
 			issues.push({
 				kind: 'TOO_LONG',
 				messageDe:
 					rows > 1
-						? `${row.count} Pflanzen passen nicht in ${rows} Reihen à ${bed.lengthCm} cm (maximal ${max}).`
-						: `${row.count} Pflanzen brauchen ${row.count * inRowSpacingCm} cm, die Reihe ist nur ${bed.lengthCm} cm lang (maximal ${max}).`
+						? `${row.count} Pflanzen passen nicht in ${rows} Reihen à ${length} cm (maximal ${max}).`
+						: `${row.count} Pflanzen brauchen ${row.count * inRowSpacingCm} cm, die Reihe ist nur ${length} cm lang (maximal ${max}).`
 			});
 		}
 	}
