@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { boxOf, boxesOverlap, geometryOf, movedBox, resizedBox } from './bed-layout.ts';
+import { boxOf, boxesOverlap, drawnBox, geometryOf, movedBox, newBedGeometry, resizedBox, rotatedGeometry } from './bed-layout.ts';
 
 const h = { xCm: 100, yCm: 0, lengthCm: 400, widthCm: 120, rowDirection: 'HORIZONTAL' as const };
 const v = { ...h, rowDirection: 'VERTICAL' as const };
@@ -23,5 +23,19 @@ describe('bed layout', () => {
 	it('detects overlap but not touching edges', () => {
 		expect(boxesOverlap({ x: 0, y: 0, w: 100, h: 100 }, { x: 100, y: 0, w: 50, h: 50 })).toBe(false);
 		expect(boxesOverlap({ x: 0, y: 0, w: 100, h: 100 }, { x: 90, y: 90, w: 50, h: 50 })).toBe(true);
+	});
+
+	it('draws a box in any direction on the grid', () => {
+		expect(drawnBox({ x: 304, y: 96 }, { x: 98, y: -20 })).toEqual({ x: 100, y: 0, w: 200, h: 100 });
+	});
+
+	it('new beds run their rows along the longer side', () => {
+		expect(newBedGeometry({ x: 0, y: 0, w: 100, h: 300 })).toMatchObject({ rowDirection: 'VERTICAL', lengthCm: 300, widthCm: 100 });
+		expect(newBedGeometry({ x: 0, y: 0, w: 300, h: 100 })).toMatchObject({ rowDirection: 'HORIZONTAL', lengthCm: 300 });
+	});
+
+	it('rotating keeps the rectangle on the map', () => {
+		expect(boxOf(rotatedGeometry(h))).toEqual(boxOf(h));
+		expect(rotatedGeometry(h).rowDirection).toBe('VERTICAL');
 	});
 });

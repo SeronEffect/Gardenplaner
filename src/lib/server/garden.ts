@@ -4,6 +4,7 @@ import { db } from './db/index.ts';
 import * as t from './db/schema.ts';
 import { getFrost } from './plants.ts';
 import { checkRow, plantingWindow } from '../rules/space.ts';
+import { rotatedGeometry } from '../rules/bed-layout.ts';
 import { planSuccession } from '../rules/succession.ts';
 import type { CropRow } from '../rules/rotation.ts';
 import { assessPlanting, cropRowsOfBed } from './planning.ts';
@@ -73,6 +74,17 @@ export async function placeBed(
 	);
 	if (errors.length) return { ok: false, errors };
 	await db.update(t.beds).set(geo).where(eq(t.beds.id, id));
+	return { ok: true };
+}
+
+/** Turns the rows of an empty bed by 90°; the rectangle on the map stays. */
+export async function rotateBed(id: number): Promise<{ ok: true } | { ok: false; errors: string[] }> {
+	const bed = await getBed(id);
+	if (!bed) return { ok: false, errors: ['Beet nicht gefunden.'] };
+	if ((await plantingsOfBed(id)).length)
+		return { ok: false, errors: ['Die Reihenrichtung lässt sich nur bei einem Beet ohne Reihen drehen (auch frühere Saisons zählen).'] };
+	const { lengthCm, widthCm, rowDirection } = rotatedGeometry(bed);
+	await db.update(t.beds).set({ lengthCm, widthCm, rowDirection }).where(eq(t.beds.id, id));
 	return { ok: true };
 }
 

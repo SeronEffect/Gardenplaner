@@ -2,7 +2,7 @@
 	import { plantColor } from '../data/colors.ts';
 	import { formatIsoDate } from '../i18n/de.ts';
 	import { rowsInWidth } from '../rules/space.ts';
-	import { boxOf, boxesOverlap, geometryOf, movedBox, resizedBox, type Box } from '../rules/bed-layout.ts';
+	import { MIN_BED_CM, boxOf, boxesOverlap, drawnBox, geometryOf, movedBox, resizedBox, type Box } from '../rules/bed-layout.ts';
 
 	interface Bed {
 		id: number;
@@ -34,14 +34,14 @@
 		rows,
 		selectedId = null,
 		hrefFor,
-		save
+		post
 	}: {
 		beds: Bed[];
 		rows: Row[];
 		selectedId?: number | null;
 		hrefFor: (bedId: number) => string;
-		/** Enables editing with mouse and keyboard; resolves to an error message or null */
-		save?: (bedId: number, geo: Pick<Bed, 'xCm' | 'yCm' | 'lengthCm' | 'widthCm'>) => Promise<string | null>;
+		/** Enables editing with mouse and keyboard: calls a form action of /gartenplan, resolves to an error message or null */
+		post?: (action: 'beetLage' | 'beetNeu' | 'beetDrehen', fields: Record<string, number>) => Promise<string | null>;
 	} = $props();
 
 	// ── Editing (desktop: mouse + keyboard; touch only views) ──
@@ -54,6 +54,9 @@
 	const undo = $state<Edit[]>([]);
 	const redo = $state<Edit[]>([]);
 	let swallowClick = false;
+	let drawMode = $state(false);
+	let drawing = $state<{ p0: DOMPoint; box: Box } | null>(null);
+	const selected = $derived(beds.find((b) => b.id === selectedId));
 
 	const shown = (b: Bed): Bed => {
 		const box = drag?.id === b.id ? drag.box : pending?.id === b.id ? pending.box : null;
@@ -68,14 +71,14 @@
 
 	async function apply(id: number, box: Box, history: Edit[] | null, from: Box) {
 		const bed = beds.find((b) => b.id === id);
-		if (!bed || !save) return false;
+		if (!bed || !post) return false;
 		if (invalid(id, box)) {
 			message = 'Beete dürfen sich nicht überlappen.';
 			return false;
 		}
 		pending = { id, box };
 		const { xCm, yCm, lengthCm, widthCm } = geometryOf(bed, box);
-		const err = await save(id, { xCm, yCm, lengthCm, widthCm });
+		const err = await post('beetLage', { id, xCm, yCm, lengthCm, widthCm });
 		pending = null;
 		message = err ?? '';
 		if (!err && history) history.push({ id, from, to: box });
@@ -88,17 +91,35 @@
 		apply(e.id, back ? e.from : e.to, null, back ? e.to : e.from).then((ok) => (ok ? to.push(e) : from.push(e)));
 	}
 
+	/** Single call for actions without undo (new bed, rotate) */
+	async function run(action: 'beetNeu' | 'beetDrehen', fields: Record<string, number>) {
+		if (!post || pending) return;
+		message = 'Speichere …';
+		message = (await post(action, fields)) ?? '';
+	}
+
+	function rotate() {
+		if (selected) run('beetDrehen', { id: selected.id });
+	}
+
 	function onpointerdown(e: PointerEvent) {
-		if (!save || e.pointerType !== 'mouse' || e.button !== 0) return;
+		if (!post || e.pointerType !== 'mouse' || e.button !== 0) return;
 		const el = e.target as Element;
 		const id = Number(el.closest('[data-bed]')?.getAttribute('data-bed'));
 		const bed = beds.find((b) => b.id === id);
+		if (drawMode && !bed) {
+			const p0 = point(e);
+			drawing = { p0, box: drawnBox(p0, p0) };
+			svg!.setPointerCapture(e.pointerId);
+			return;
+		}
 		if (!bed) return;
 		const from = boxOf(bed);
 		drag = { id, mode: el.hasAttribute('data-resize') ? 'resize' : 'move', p0: point(e), from, box: from, moved: false };
 	}
 
 	function onpointermove(e: PointerEvent) {
+		if (drawing) drawing.box = drawnBox(drawing.p0, point(e));
 		if (!drag) return;
 		const p = point(e);
 		const dx = p.x - drag.p0.x;
@@ -110,6 +131,17 @@
 	}
 
 	function onpointerup() {
+		if (drawing) {
+			const { x, y, w, h } = drawing.box;
+			drawing = null;
+			if (w < MIN_BED_CM || h < MIN_BED_CM) message = 'Zu klein: ein Beet braucht mindestens 50 × 50 cm.';
+			else if (invalid(0, { x, y, w, h })) message = 'Beete dürfen sich nicht überlappen.';
+			else {
+				drawMode = false;
+				run('beetNeu', { xCm: x, yCm: y, w, h });
+			}
+			return;
+		}
 		const d = drag;
 		drag = null;
 		if (!d?.moved) return;
@@ -126,8 +158,18 @@
 	}
 
 	function onkeydown(e: KeyboardEvent) {
-		if (!save) return;
+		if (!post) return;
 		const k = e.key;
+		if (k === 'Escape') {
+			drawMode = false;
+			drawing = null;
+			return;
+		}
+		if (e.ctrlKey || e.metaKey || e.altKey ? false : k === 'b' || k === 'r') {
+			if (k === 'b') drawMode = !drawMode;
+			else rotate();
+			return;
+		}
 		if ((e.ctrlKey || e.metaKey) && (k === 'z' || k === 'y' || k === 'Z')) {
 			e.preventDefault();
 			if (k === 'z') step(undo, redo, true);
@@ -154,7 +196,8 @@
 		const ys = beds.flatMap((b) => [b.yCm, b.yCm + size(b).h]);
 		const x = Math.min(...xs) - PAD;
 		const y = Math.min(...ys) - PAD;
-		return { x, y, w: Math.max(...xs) - x + PAD, h: Math.max(...ys) - y + PAD * 2 };
+		const room = post ? 200 : 0; // free space right and below to draw new beds
+		return { x, y, w: Math.max(...xs) - x + PAD + room, h: Math.max(...ys) - y + PAD * 2 + room };
 	});
 	const font = $derived(Math.max(bounds.w, bounds.h * 1.6) / 70);
 
@@ -185,22 +228,26 @@
 	);
 </script>
 
-{#if save}
+{#if post}
 	<div class="tools">
+		<button class="btn" type="button" aria-pressed={drawMode} onclick={() => (drawMode = !drawMode)}>Beet zeichnen</button>
+		<button class="btn" type="button" disabled={!selected || !!pending} onclick={rotate}>Reihenrichtung drehen</button>
 		<button class="btn" type="button" disabled={!undo.length || !!pending} onclick={() => step(undo, redo, true)}>↶ Rückgängig</button>
 		<button class="btn" type="button" disabled={!redo.length || !!pending} onclick={() => step(redo, undo, false)}>↷ Wiederholen</button>
 		<span class="muted" role="status">{message || (pending ? 'Speichere …' : '')}</span>
 	</div>
 {/if}
-<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+<!-- svelte-ignore a11y_no_noninteractive_element_interactions, a11y_no_noninteractive_tabindex -->
 <svg
 	bind:this={svg}
 	viewBox="{bounds.x} {bounds.y} {bounds.w} {bounds.h}"
-	role={save ? 'application' : 'img'}
-	aria-label={save
-		? `Lageplan mit ${beds.length} Beeten. Beet anklicken, dann mit den Pfeiltasten um 10 cm verschieben, mit Umschalt um 1 m. Strg+Z macht rückgängig.`
+	role={post ? 'application' : 'img'}
+	tabindex={post ? 0 : undefined}
+	aria-label={post
+		? `Lageplan mit ${beds.length} Beeten. Beet anklicken, dann mit den Pfeiltasten um 10 cm verschieben, mit Umschalt um 1 m. R dreht die Reihenrichtung, B zeichnet ein neues Beet, Strg+Z macht rückgängig.`
 		: `Lageplan des Gartens mit ${beds.length} Beeten`}
 	class:dragging={drag?.moved}
+	class:drawing={drawMode}
 	{onpointerdown}
 	{onpointermove}
 	{onpointerup}
@@ -262,18 +309,33 @@
 				{/if}
 			{/each}
 			<text class="label" x={b.xCm} y={b.yCm + s.h + font * 1.15} font-size={font}>{b.name}</text>
+			<path
+				class="dir"
+				aria-hidden="true"
+				stroke-width={font / 8}
+				d={b.rowDirection === 'HORIZONTAL'
+					? `M${b.xCm + font * 0.6} ${b.yCm + s.h - font * 0.6}h${font * 2}m${-font / 2} ${-font / 3}l${font / 2} ${font / 3}l${-font / 2} ${font / 3}`
+					: `M${b.xCm + s.w - font * 0.6} ${b.yCm + font * 0.6}v${font * 2}m${-font / 3} ${-font / 2}l${font / 3} ${font / 2}l${font / 3} ${-font / 2}`}
+			><title>Reihen laufen {b.rowDirection === 'HORIZONTAL' ? 'waagerecht' : 'senkrecht'}</title></path>
 			{#if drag?.id === b.id && drag.moved}
 				<text class="size" x={b.xCm + s.w} y={b.yCm + s.h + font * 1.15} font-size={font * 0.85} text-anchor="end"
 					>{(s.w / 100).toLocaleString('de-DE')} × {(s.h / 100).toLocaleString('de-DE')} m</text
 				>
 			{/if}
-			{#if save && b.id === selectedId}
+			{#if post && b.id === selectedId}
 				<rect class="handle" data-resize x={b.xCm + s.w - font * 0.5} y={b.yCm + s.h - font * 0.5} width={font} height={font} rx="3">
 					<title>Ziehen ändert die Größe</title>
 				</rect>
 			{/if}
 		</a>
 	{/each}
+	{#if drawing}
+		{@const d = drawing.box}
+		<rect class="draft" class:bad={d.w < MIN_BED_CM || d.h < MIN_BED_CM || invalid(0, d)} x={d.x} y={d.y} width={d.w} height={d.h} rx="6" />
+		<text class="size" x={d.x + d.w} y={d.y + d.h + font * 1.15} font-size={font * 0.85} text-anchor="end"
+			>{(d.w / 100).toLocaleString('de-DE')} × {(d.h / 100).toLocaleString('de-DE')} m</text
+		>
+	{/if}
 </svg>
 
 <style>
@@ -321,8 +383,31 @@
 		fill: var(--green);
 		cursor: nwse-resize;
 	}
+	svg[role='application'] {
+		user-select: none;
+	}
 	svg.dragging {
 		cursor: grabbing;
+	}
+	svg.drawing {
+		cursor: crosshair;
+	}
+	.draft {
+		fill: var(--good-bg);
+		stroke: var(--green);
+		stroke-width: 6;
+		stroke-dasharray: 16 10;
+	}
+	.draft.bad {
+		stroke: var(--bad-line);
+	}
+	.dir {
+		fill: none;
+		stroke: var(--idle);
+	}
+	.tools [aria-pressed='true'] {
+		background: var(--green);
+		color: var(--on-accent);
 	}
 	.tools {
 		display: flex;

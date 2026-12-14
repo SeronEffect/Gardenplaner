@@ -53,3 +53,22 @@ export const resizedBox = (b: Box, dx: number, dy: number): Box => ({
 });
 
 export const boxesOverlap = (a: Box, b: Box) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+
+/** Rectangle drawn from one pointer position to another, on the grid and not left of / above the origin. */
+export function drawnBox(a: { x: number; y: number }, b: { x: number; y: number }): Box {
+	const [x1, x2] = [a.x, b.x].map((v) => Math.max(0, snap(v))).sort((p, q) => p - q);
+	const [y1, y2] = [a.y, b.y].map((v) => Math.max(0, snap(v))).sort((p, q) => p - q);
+	return { x: x1, y: y1, w: x2 - x1, h: y2 - y1 };
+}
+
+/** New bed from a drawn rectangle: rows run along the longer side. */
+export const newBedGeometry = (box: Box): BedGeometry =>
+	geometryOf({ rowDirection: box.w >= box.h ? 'HORIZONTAL' : 'VERTICAL' } as BedGeometry, box);
+
+/** Same rectangle on the map, rows turned by 90° (length and width swap). */
+export const rotatedGeometry = (b: BedGeometry): BedGeometry => ({
+	...b,
+	lengthCm: b.widthCm,
+	widthCm: b.lengthCm,
+	rowDirection: b.rowDirection === 'HORIZONTAL' ? 'VERTICAL' : 'HORIZONTAL'
+});
