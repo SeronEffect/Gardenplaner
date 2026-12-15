@@ -72,3 +72,45 @@ export const rotatedGeometry = (b: BedGeometry): BedGeometry => ({
 	widthCm: b.lengthCm,
 	rowDirection: b.rowDirection === 'HORIZONTAL' ? 'VERTICAL' : 'HORIZONTAL'
 });
+
+/** A map point in bed coordinates: `a` along the rows, `c` across them, both from the top-left corner. */
+export function toBed(b: BedGeometry, p: { x: number; y: number }) {
+	return b.rowDirection === 'HORIZONTAL' ? { a: p.x - b.xCm, c: p.y - b.yCm } : { a: p.y - b.yCm, c: p.x - b.xCm };
+}
+
+export interface RulerRow {
+	startCm: number;
+	lengthCm: number;
+	offsetCm: number;
+	widthCm: number;
+	rows: number;
+}
+
+/**
+ * Row drawn like a ruler from a start point to the pointer (both in bed coordinates).
+ * Along the bed: length in whole plants (multiples of the in-row spacing), either direction.
+ * Across: every `rowSpacing` of drag adds a parallel row; the first row is centred on the start point.
+ */
+export function rulerRow(
+	bed: { lengthCm: number; widthCm: number },
+	from: { a: number; c: number },
+	to: { a: number; c: number },
+	inRow: number,
+	rowSpacing: number
+): RulerRow {
+	const a0 = Math.min(Math.max(0, snap(from.a)), bed.lengthCm - inRow);
+	const da = to.a - a0;
+	const dc = to.c - from.c;
+	let length = Math.max(inRow, Math.round(Math.abs(da) / inRow) * inRow);
+	let start = da >= 0 ? a0 : a0 + inRow - length; // backwards: the start point stays inside the row
+	if (start < 0) {
+		length += start;
+		start = 0;
+	}
+	length = Math.max(inRow, Math.floor(Math.min(length, bed.lengthCm - start) / inRow) * inRow);
+	const rows = Math.max(1, Math.min(1 + Math.floor(Math.abs(dc) / rowSpacing), Math.floor(bed.widthCm / rowSpacing)));
+	const width = rows * rowSpacing;
+	const first = dc >= 0 ? from.c - rowSpacing / 2 : from.c + rowSpacing / 2 - width;
+	const offset = Math.min(Math.max(0, snap(first, 5)), Math.max(0, bed.widthCm - width));
+	return { startCm: start, lengthCm: length, offsetCm: offset, widthCm: width, rows };
+}

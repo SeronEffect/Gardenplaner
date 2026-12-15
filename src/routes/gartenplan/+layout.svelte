@@ -2,7 +2,8 @@
 	import { deserialize } from '$app/forms';
 	import { goto, invalidateAll } from '$app/navigation';
 	import { page } from '$app/state';
-	import GardenMap from '#lib/components/GardenMap.svelte';
+	import GardenMap, { type RulerSpecies } from '#lib/components/GardenMap.svelte';
+	import { plantingWindow } from '#lib/rules/space.ts';
 	import { SEASON_STATUS } from '#lib/i18n/de.ts';
 	import type { LayoutProps } from './$types';
 
@@ -31,8 +32,8 @@
 	const dateLabel = $derived(new Date(dateIso).toLocaleDateString('de-DE', { day: '2-digit', month: 'long', year: 'numeric', timeZone: 'UTC' }));
 	const visibleRows = $derived(data.plantings.filter((p) => p.startDate <= dateIso && dateIso <= p.endDate));
 
-	/** Runs a map action of /gartenplan; returns an error message or null */
-	async function post(action: string, fields: Record<string, number>) {
+	/** Runs a map action of /gartenplan; resolves to an error message (or null) and the action's data */
+	async function post(action: string, fields: Record<string, string | number>) {
 		const body = new FormData();
 		for (const [k, v] of Object.entries(fields)) body.set(k, String(v));
 		try {
@@ -42,13 +43,44 @@
 			else if (result.type === 'success') await invalidateAll();
 			else {
 				const errors = result.type === 'failure' ? (result.data?.errors as string[] | undefined) : undefined;
-				return errors?.join(' ') ?? 'Speichern fehlgeschlagen.';
+				return { error: errors?.join(' ') ?? 'Speichern fehlgeschlagen.' };
 			}
-			return null;
+			return { error: null, data: result.type === 'success' ? result.data : undefined };
 		} catch {
-			return 'Keine Verbindung – nicht gespeichert.';
+			return { error: 'Keine Verbindung – nicht gespeichert.' };
 		}
 	}
+
+	/** Species for the row ruler: dates and form fields from the default culture route (like the row form) */
+	const rulerSpecies = $derived.by((): RulerSpecies[] => {
+		const season = data.season;
+		if (!season) return [];
+		return data.species.map((s) => {
+			const route = s.routes.find((r) => r.isDefault) ?? s.routes[0];
+			let dates: { startDate: string | null; endDate: string | null } = { startDate: null, endDate: null };
+			try {
+				if (route) dates = plantingWindow(route.steps, data.frost, season.year, s.lifespanYears);
+			} catch {
+				/* route without usable steps: the server reports the missing dates */
+			}
+			return {
+				id: s.id,
+				slug: s.slug,
+				nameDe: s.nameDe,
+				rowSpacingCm: s.rowSpacingCm,
+				inRowSpacingCm: s.inRowSpacingCm,
+				...dates,
+				fields: {
+					seasonId: season.id,
+					speciesId: s.id,
+					routeId: route?.id ?? '',
+					sourcing: s.defaultSourcing,
+					status: 'PLANNED',
+					quantityMode: 'FULL_ROW'
+				}
+			};
+		});
+	});
 
 	function changeSeason(e: Event) {
 		const y = (e.currentTarget as HTMLSelectElement).value;
@@ -84,8 +116,12 @@
 		{#if !data.beds.length}
 			<p class="muted">Noch keine Beete – zeichne das erste Beet auf den Plan oder lege es über „+ Beet“ an.</p>
 		{/if}
-		<GardenMap beds={data.beds} rows={visibleRows} {selectedId} hrefFor={(id) => `/gartenplan/beet/${id}${q}`} {post} />
-		<p class="muted hint">Beet anklicken zum Bearbeiten, mit der Maus verschieben, an der grünen Ecke die Größe ändern. „Beet zeichnen“ (B) und ein Rechteck aufziehen legt ein neues Beet an. Reihen zeigen, was am gewählten Tag im Beet steht.</p>
+		<GardenMap beds={data.beds} rows={visibleRows} {selectedId} hrefFor={(id) => `/gartenplan/beet/${id}${q}`}
+			{post}
+			planned={data.plantings}
+			species={rulerSpecies}
+		/>
+		<p class="muted hint">Beet anklicken zum Bearbeiten, mit der Maus verschieben, an der grünen Ecke die Größe ändern. „Beet zeichnen“ (B) und ein Rechteck aufziehen legt ein neues Beet an. Für eine Reihe oben eine Pflanze wählen, im Beet auf den Startpunkt klicken und ziehen; Reihen lassen sich danach verschieben. Reihen zeigen, was am gewählten Tag im Beet steht.</p>
 	</section>
 	<section class="panel">
 		{@render children()}
