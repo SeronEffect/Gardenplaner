@@ -64,8 +64,8 @@
 					<span class="muted"
 						>{rowsInWidth(r.widthCm, r.rowSpacingCm) > 1 ? `${rowsInWidth(r.widthCm, r.rowSpacingCm)} Reihen · ` : ''}{r.quantityMode === 'COUNT'
 							? `${r.count} Pflanzen`
-							: `volle Länge${plantsInPlanting(bed.lengthCm, r.widthCm, r.rowSpacingCm, r.inRowSpacingCm) ? ` (${plantsInPlanting(bed.lengthCm, r.widthCm, r.rowSpacingCm, r.inRowSpacingCm)} Pflanzen)` : ''}`} · {r.offsetCm}–{r.offsetCm +
-							r.widthCm} cm vom Rand{r.routeDe ? ` · ${r.routeDe}` : ''}</span
+							: `${r.lengthCm || r.startCm ? formatMetres(r.lengthCm ?? bed.lengthCm - r.startCm) : 'volle Länge'}${plantsInPlanting(r.lengthCm ?? bed.lengthCm - r.startCm, r.widthCm, r.rowSpacingCm, r.inRowSpacingCm) ? ` (${plantsInPlanting(r.lengthCm ?? bed.lengthCm - r.startCm, r.widthCm, r.rowSpacingCm, r.inRowSpacingCm)} Pflanzen)` : ''}`} · {r.offsetCm}–{r.offsetCm +
+							r.widthCm} cm vom Rand{r.startCm ? `, ab ${r.startCm} cm` : ''}{r.routeDe ? ` · ${r.routeDe}` : ''}</span
 					>
 					<span class="muted">{setLabel(r)}{formatIsoDate(r.startDate)} – {formatIsoDate(r.endDate)} · {PLANTING_STATUS[r.status]}</span>
 					{#if r.notesDe}<span class="muted">{r.notesDe}</span>{/if}

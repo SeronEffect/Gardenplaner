@@ -1,5 +1,5 @@
 // Garden data: beds, seasons, plantings (phase 2).
-import { and, asc, desc, eq, gt, gte, inArray, lte } from 'drizzle-orm';
+import { and, asc, desc, eq, gt, gte, inArray, lte, sql } from 'drizzle-orm';
 import { db } from './db/index.ts';
 import * as t from './db/schema.ts';
 import { getFrost } from './plants.ts';
@@ -101,6 +101,10 @@ const plantingColumns = {
 	routeId: t.plantings.routeId,
 	offsetCm: t.plantings.offsetCm,
 	widthCm: t.plantings.widthCm,
+	startCm: t.plantings.startCm,
+	lengthCm: t.plantings.lengthCm,
+	/** Own value of this planting (form) */
+	ownRowSpacingCm: t.plantings.rowSpacingCm,
 	quantityMode: t.plantings.quantityMode,
 	count: t.plantings.count,
 	startDate: t.plantings.startDate,
@@ -112,7 +116,8 @@ const plantingColumns = {
 	speciesSlug: t.species.slug,
 	speciesDe: t.species.nameDe,
 	inRowSpacingCm: t.species.inRowSpacingCm,
-	rowSpacingCm: t.species.rowSpacingCm,
+	/** Effective row spacing: the planting's own, else the species default */
+	rowSpacingCm: sql<number | null>`coalesce(${t.plantings.rowSpacingCm}, ${t.species.rowSpacingCm})`,
 	familyId: t.species.familyId,
 	familyDe: t.families.nameDe,
 	rotationPauseYears: t.families.rotationPauseYears,
@@ -201,6 +206,10 @@ export interface PlantingInput {
 	routeId: number | null;
 	offsetCm: number;
 	widthCm: number;
+	/** Along the bed; left out = whole length with species row spacing */
+	startCm?: number;
+	lengthCm?: number | null;
+	rowSpacingCm?: number | null;
 	quantityMode: 'FULL_ROW' | 'COUNT';
 	count: number | null;
 	startDate: string | null;
@@ -260,7 +269,7 @@ const asCropRow = (input: PlantingInput, ctx: Ctx, id: number | null, startDate:
 async function blockers(row: CropRow, ctx: Ctx, others: CropRow[]): Promise<Problem[]> {
 	const space = checkRow(ctx.bed, row, others, {
 		inRowSpacingCm: ctx.sp.species.inRowSpacingCm,
-		rowSpacingCm: ctx.sp.species.rowSpacingCm
+		rowSpacingCm: row.rowSpacingCm ?? ctx.sp.species.rowSpacingCm
 	});
 	const { issues } = await assessPlanting(ctx.bed, row, ctx.season.status === 'HISTORY', others);
 	return [...space, ...issues.filter((i) => i.level === 'block')];

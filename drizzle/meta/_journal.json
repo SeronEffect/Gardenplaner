@@ -43,6 +43,13 @@
       "when": 1794340196173,
       "tag": "0005_p6_password",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797291109313,
+      "tag": "0006_rows_along",
+      "breakpoints": true
     }
   ]
 }

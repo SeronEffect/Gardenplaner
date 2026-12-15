@@ -229,6 +229,12 @@ export const plantings = pgTable('plantings', {
 	offsetCm: integer('offset_cm').notNull(),
 	/** Space the row takes across the bed (default: species row spacing) */
 	widthCm: integer('width_cm').notNull(),
+	/** Position along the bed where the row starts (drawn rows; 0 = bed start) */
+	startCm: integer('start_cm').notNull().default(0),
+	/** Length along the bed; null = up to the bed end */
+	lengthCm: integer('length_cm'),
+	/** Distance between the parallel rows of this planting; null = species default */
+	rowSpacingCm: smallint('row_spacing_cm'),
 	quantityMode: quantityMode('quantity_mode').notNull().default('FULL_ROW'),
 	count: integer('count'),
 	/** Time the row is taken in the bed (ISO date) */
