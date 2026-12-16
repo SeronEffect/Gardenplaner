@@ -1,6 +1,6 @@
 # Gardenplaner – Funktions-Spezifikation (Frontend)
 
-Stand: 15.12.2026 · Basis: `main` + offener PR #21 (Reihen-Lineal, markiert mit **[PR #21]**).
+Stand: 16.12.2026 · Basis: `main` (inkl. Reihen-Lineal aus PR #21).
 Beschreibt nur, was der Nutzer sieht und tun kann. Keine Backend-Logik (DB, Server, Regeln intern).
 
 ---
@@ -111,7 +111,7 @@ Regeln, die der Nutzer sieht:
 - Mindestgröße 50 × 50 cm („Zu klein …“).
 - Statuszeile: „Speichere …“, Fehler, „Keine Verbindung – nicht gespeichert.“
 
-**[PR #21] Reihen-Lineal:**
+**Reihen-Lineal:**
 - Auswahl „Reihe aufziehen: – Pflanze wählen –“ über der Karte, optional eigener **Reihenabstand** (5–300 cm, Standard aus Pflanze).
 - Im Beet Startpunkt klicken und ziehen: Reihe läuft nur entlang der Beetrichtung, Länge rastet auf ganze Pflanzen ein; quer ziehen = mehrere parallele Reihen. Live-Label: Länge · Pflanzen · Reihen.
 - Beim Loslassen wird die Reihe angelegt, Termine aus dem Standard-Anbauweg (kein Dialog). Meldung „Tomate gesetzt: 3 m (6 Pflanzen), im Beet … – …“.
