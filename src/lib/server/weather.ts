@@ -18,8 +18,10 @@ async function forecastLows(lat: number, lon: number): Promise<DayLow[]> {
 	const key = `${lat},${lon}`;
 	if (cache?.key === key && Date.now() - cache.at < TTL) return cache.days;
 	if (Date.now() - failedAt < 10 * 60_000) throw new Error('Vorhersage kurz zuvor nicht erreichbar');
+	// OPEN_METEO_URL: stub server in tests (docker-compose.e2e.yml, *.int.test.ts)
+	const base = process.env.OPEN_METEO_URL || 'https://api.open-meteo.com';
 	const url =
-		`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}` +
+		`${base}/v1/forecast?latitude=${lat}&longitude=${lon}` +
 		`&daily=temperature_2m_min&forecast_days=${FROST_DAYS + 1}&timezone=Europe%2FBerlin`;
 	const json = await fetch(url, { signal: AbortSignal.timeout(4000) })
 		.then((res) => {

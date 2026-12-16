@@ -17,6 +17,20 @@ jobs:
     name: Tests, type check, build
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    services:
+      # Integration tests (*.int.test.ts) and migration tests
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: garden_test
+          POSTGRES_USER: garden
+          POSTGRES_PASSWORD: ci-only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U garden -d garden_test"
+          --health-interval 5s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgres://garden:ci-only@localhost:5432/garden_test
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6 # version from "packageManager" in package.json
@@ -26,6 +40,12 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
+      - run: pnpm test:int
+      - name: Schema and migrations match (no new migration from schema.ts)
+        run: |
+          DATABASE_URL=$TEST_DATABASE_URL pnpm db:generate
+          git status --porcelain drizzle
+          test -z "$(git status --porcelain drizzle)"
       - run: pnpm check
       - run: pnpm build
 
