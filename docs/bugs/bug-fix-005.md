@@ -24,5 +24,5 @@
 ## Report
 - Result: Successful – Zähler und Liste nutzen dieselbe Auswahl (ohne Ernte).
 - Verified: E2E-Test in `e2e/planung.spec.ts` (erst rot mit „1 offen“, nach dem Fix grün); alle 27 E2E-Tests, `pnpm test` (176), `pnpm check` grün.
-- PR: siehe PR „Übersicht: Ernte nicht als offene Aufgabe zählen“
+- PR: https://github.com/SeronEffect/Gardenplaner/pull/30
 - Open points: keine. Die Beet-Karten („Diese Woche n offen“) zählen Ernte weiter mit, das ist dort gewollt (Spezifikation §3).
