@@ -4,7 +4,7 @@
 	import { page } from '$app/state';
 	import GardenMap, { type RulerSpecies } from '#lib/components/GardenMap.svelte';
 	import { plantingWindow } from '#lib/rules/space.ts';
-	import { SEASON_STATUS } from '#lib/i18n/de.ts';
+	import SeasonSwitch from '#lib/components/SeasonSwitch.svelte';
 	import type { LayoutProps } from './$types';
 
 	let { data, children }: LayoutProps = $props();
@@ -82,10 +82,6 @@
 		});
 	});
 
-	function changeSeason(e: Event) {
-		const y = (e.currentTarget as HTMLSelectElement).value;
-		goto(`${page.url.pathname}?jahr=${y}`);
-	}
 </script>
 
 <svelte:head>
@@ -94,12 +90,7 @@
 
 <div class="head">
 	<h1>Gartenplan</h1>
-	<label for="saison" class="muted">Saison</label>
-	<select id="saison" value={String(year)} onchange={changeSeason}>
-		{#each data.seasons as s (s.id)}
-			<option value={String(s.year)}>{s.year} ({SEASON_STATUS[s.status]})</option>
-		{/each}
-	</select>
+	<SeasonSwitch seasons={data.seasons} {year} />
 	<form method="POST" action="/gartenplan?/neueSaison">
 		<button class="btn" type="submit">+ Saison {(data.seasons.at(-1)?.year ?? year) + 1}</button>
 	</form>
@@ -139,13 +130,6 @@
 	h1 {
 		font-size: 28px;
 		margin-right: auto;
-	}
-	select {
-		padding: 8px 10px;
-		border-radius: 8px;
-		border: 1px solid var(--field-line);
-		background: var(--field);
-		min-height: 40px;
 	}
 	form {
 		margin: 0;

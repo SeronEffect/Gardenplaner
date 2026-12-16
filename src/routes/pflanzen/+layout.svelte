@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
+	import Choice from '#lib/components/Choice.svelte';
 	import { FEEDING } from '#lib/i18n/de.ts';
 	import type { LayoutProps } from './$types';
 
@@ -23,6 +24,7 @@
 		})
 	);
 
+	const count = $derived(data.plants.reduce((m, p) => m.set(p.familySlug, (m.get(p.familySlug) ?? 0) + 1), new Map<string, number>()));
 	const selected = $derived(page.params.slug);
 </script>
 
@@ -31,21 +33,11 @@
 	<div class="filters">
 		<label class="visually-hidden" for="such">Suche</label>
 		<input id="such" type="search" placeholder="Name, lateinisch, Familie …" bind:value={query} />
-		<label class="visually-hidden" for="familie">Familie</label>
-		<select id="familie" bind:value={family}>
-			<option value="">Alle Familien</option>
-			{#each families as [slug, name] (slug)}
-				<option value={slug}>{name}</option>
-			{/each}
-		</select>
-		<label class="visually-hidden" for="bedarf">Nährstoffbedarf</label>
-		<select id="bedarf" bind:value={feeding}>
-			<option value="">Nährstoffbedarf</option>
-			{#each Object.entries(FEEDING) as [value, label] (value)}
-				<option {value}>{label}</option>
-			{/each}
-		</select>
 	</div>
+</div>
+<div class="chipbar">
+	<Choice name="bedarf" label="Nährstoffbedarf" variant="chips" bind:value={feeding} options={[['', 'alle'], ...Object.entries(FEEDING)]} />
+	<Choice name="familie" label="Familie" variant="chips" bind:value={family} options={[['', 'alle'], ...families.map(([slug, name]): [string, string] => [slug, `${name} · ${count.get(slug)}`])]} />
 </div>
 
 <div class="split" class:has-selection={Boolean(selected)}>
@@ -93,8 +85,13 @@
 		gap: 8px;
 		flex-wrap: wrap;
 	}
-	input,
-	select {
+	.chipbar {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		margin-bottom: 16px;
+	}
+	input {
 		padding: 9px 12px;
 		border-radius: 8px;
 		border: 1px solid var(--field-line);
@@ -179,10 +176,6 @@
 		}
 		input {
 			flex: 1 1 100%;
-			min-width: 0;
-		}
-		select {
-			flex: 1 1 0;
 			min-width: 0;
 		}
 	}

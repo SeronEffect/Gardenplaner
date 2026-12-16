@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { PLANTING_STATUS, SOURCING } from '../i18n/de.ts';
+	import Choice from './Choice.svelte';
 	import {
 		checkRow,
 		freeWidthAt,
@@ -296,20 +297,8 @@
 	</div>
 	<p class="muted">Zeitraum aus dem Anbauweg vorgeschlagen – von Pflanzung/Aussaat bis Ernteende.</p>
 
-	<div class="two">
-		<label
-			>Bezug
-			<select name="sourcing" bind:value={sourcing}>
-				{#each Object.entries(SOURCING) as [v, l] (v)}<option value={v}>{l}</option>{/each}
-			</select>
-		</label>
-		<label
-			>Status
-			<select name="status" bind:value={status}>
-				{#each Object.entries(PLANTING_STATUS) as [v, l] (v)}<option value={v}>{l}</option>{/each}
-			</select>
-		</label>
-	</div>
+	<Choice name="sourcing" label="Bezug" variant="chips" bind:value={sourcing} options={Object.entries(SOURCING)} />
+	<Choice name="status" label="Status" bind:value={status} options={Object.entries(PLANTING_STATUS)} />
 	<label>Notiz <input name="notes" maxlength="1000" bind:value={notes} placeholder="z. B. Sorte 'Linda'" /></label>
 
 	{#if allowSuccession}

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Choice from '#lib/components/Choice.svelte';
 	import { enhance } from '$app/forms';
 	import TaskItem from '#lib/components/TaskItem.svelte';
 	import { formatIsoDate, taskPlace } from '#lib/i18n/de.ts';
@@ -45,9 +46,7 @@
 							<form method="POST" action="?/ernte" use:enhance class="harvest">
 								<input type="hidden" name="plantingId" value={t.plantingId} />
 								<label>Menge <input name="amount" inputmode="decimal" required size="5" /></label>
-								<label>Einheit
-									<select name="unit">{#each HARVEST_UNITS as u (u)}<option value={u}>{u}</option>{/each}</select>
-								</label>
+								<Choice name="unit" label="Einheit" value={HARVEST_UNITS[0]} options={HARVEST_UNITS.map((u): [string, string] => [u, u])} />
 								<button class="btn primary" type="submit">Speichern</button>
 							</form>
 							{#if savedHarvest(t.plantingId)}<p class="ok" role="status">✓ Im Tagebuch gespeichert.</p>{/if}
@@ -69,12 +68,7 @@
 	<form method="POST" action="?/notiz" use:enhance class="note">
 		<textarea name="text" rows="3" maxlength="1000" required placeholder="z. B. Schnecken an den Salaten"></textarea>
 		<div class="row">
-			<label>Beet
-				<select name="bedId">
-					<option value="">–</option>
-					{#each data.beds as b (b.id)}<option value={String(b.id)}>{b.name}</option>{/each}
-				</select>
-			</label>
+			<Choice name="bedId" label="Beet" variant="chips" options={[['', 'keins'], ...data.beds.map((b): [number, string] => [b.id, b.name])]} />
 			<button class="btn primary" type="submit">Speichern</button>
 		</div>
 	</form>
@@ -155,7 +149,6 @@
 		font-size: 13px;
 	}
 	input,
-	select,
 	textarea {
 		min-height: 44px;
 		border: 1px solid var(--line);
@@ -167,6 +160,7 @@
 	.note {
 		display: grid;
 		gap: 10px;
+		grid-template-columns: minmax(0, 1fr);
 	}
 	textarea {
 		width: 100%;
