@@ -18,6 +18,19 @@ export default defineConfig({
 		})
 	],
 	test: {
-		include: ['src/**/*.test.ts', 'scripts/**/*.test.ts']
+		projects: [
+			{ extends: true, test: { name: 'unit', include: ['src/**/*.test.ts', 'scripts/**/*.test.ts'], exclude: ['**/*.int.test.ts'] } },
+			// Against a real Postgres (TEST_DATABASE_URL, wiped on start): `pnpm test:int`
+			{
+				extends: true,
+				test: {
+					name: 'integration',
+					include: ['src/**/*.int.test.ts'],
+					globalSetup: ['src/lib/server/test/global-setup.ts'],
+					env: { DATABASE_URL: process.env.TEST_DATABASE_URL ?? '' },
+					fileParallelism: false
+				}
+			}
+		]
 	}
 });

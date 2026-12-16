@@ -4,3 +4,16 @@ services:
     environment:
       # Fixed "today" so week, overdue and harvest views are the same on every run
       GARDEN_TODAY: '2027-05-12'
+      # Weather from the stub below instead of the real Open-Meteo (frost night on 14.05.)
+      OPEN_METEO_URL: http://wetter:8080
+    depends_on:
+      wetter:
+        condition: service_started
+
+  wetter:
+    image: node:22-alpine
+    command: ['node', '/stub/open-meteo.mjs']
+    environment:
+      GARDEN_TODAY: '2027-05-12'
+    volumes:
+      - ./e2e/stubs:/stub:ro
