@@ -59,6 +59,8 @@ export interface SpeciesData {
 	germTempMinC?: number;
 	germTempMaxC?: number;
 	minSoilTempSowC?: number;
+	/** Lowest air temperature the crop takes without damage (rough guide); > 0 = frost-tender, gets frost warnings */
+	minTempC?: number;
 	/** German Wikipedia article used to look up the picture */
 	wikiTitle: string;
 	sourceRef: string;
@@ -143,6 +145,7 @@ export const FAMILIES: FamilyData[] = [
 export const SPECIES: SpeciesData[] = [
 	{
 		slug: 'tomate',
+		minTempC: 5,
 		nameDe: 'Tomate',
 		nameLat: 'Solanum lycopersicum',
 		family: 'nachtschatten',
@@ -194,6 +197,7 @@ export const SPECIES: SpeciesData[] = [
 	},
 	{
 		slug: 'gurke',
+		minTempC: 8,
 		nameDe: 'Gurke',
 		nameLat: 'Cucumis sativus',
 		family: 'kuerbis',
@@ -389,6 +393,7 @@ export const SPECIES: SpeciesData[] = [
 	},
 	{
 		slug: 'kartoffel',
+		minTempC: 1,
 		nameDe: 'Kartoffel',
 		nameLat: 'Solanum tuberosum',
 		family: 'nachtschatten',
@@ -596,6 +601,7 @@ export const SPECIES: SpeciesData[] = [
 	},
 	{
 		slug: 'paprika',
+		minTempC: 8,
 		nameDe: 'Paprika',
 		nameLat: 'Capsicum annuum',
 		family: 'nachtschatten',
@@ -640,6 +646,7 @@ export const SPECIES: SpeciesData[] = [
 	},
 	{
 		slug: 'chili',
+		minTempC: 8,
 		nameDe: 'Chili',
 		nameLat: 'Capsicum spp.',
 		family: 'nachtschatten',
@@ -747,6 +754,7 @@ export const SPECIES: SpeciesData[] = [
 	},
 	{
 		slug: 'zucchini',
+		minTempC: 5,
 		nameDe: 'Zucchini',
 		nameLat: 'Cucurbita pepo subsp. pepo',
 		family: 'kuerbis',
@@ -787,6 +795,7 @@ export const SPECIES: SpeciesData[] = [
 	},
 	{
 		slug: 'kuerbis',
+		minTempC: 5,
 		nameDe: 'Kürbis',
 		nameLat: 'Cucurbita maxima',
 		family: 'kuerbis',
@@ -819,6 +828,7 @@ export const SPECIES: SpeciesData[] = [
 	},
 	{
 		slug: 'buschbohne',
+		minTempC: 5,
 		nameDe: 'Buschbohne',
 		nameLat: 'Phaseolus vulgaris var. nanus',
 		family: 'huelsenfruechtler',
@@ -853,6 +863,7 @@ export const SPECIES: SpeciesData[] = [
 	},
 	{
 		slug: 'stangenbohne',
+		minTempC: 5,
 		nameDe: 'Stangenbohne',
 		nameLat: 'Phaseolus vulgaris var. vulgaris',
 		family: 'huelsenfruechtler',
@@ -1693,6 +1704,7 @@ export const SPECIES: SpeciesData[] = [
 	},
 	{
 		slug: 'basilikum',
+		minTempC: 8,
 		nameDe: 'Basilikum',
 		nameLat: 'Ocimum basilicum',
 		family: 'lippenbluetler',
@@ -2014,6 +2026,7 @@ export const SPECIES: SpeciesData[] = [
 	},
 	{
 		slug: 'majoran',
+		minTempC: 3,
 		nameDe: 'Majoran',
 		nameLat: 'Origanum majorana',
 		family: 'lippenbluetler',
@@ -2143,6 +2156,7 @@ export const SPECIES: SpeciesData[] = [
 	},
 	{
 		slug: 'kapuzinerkresse',
+		minTempC: 2,
 		nameDe: 'Kapuzinerkresse',
 		nameLat: 'Tropaeolum majus',
 		family: 'kapuzinerkresse',
@@ -2174,6 +2188,7 @@ export const SPECIES: SpeciesData[] = [
 	},
 	{
 		slug: 'tagetes',
+		minTempC: 2,
 		nameDe: 'Tagetes',
 		nameLat: 'Tagetes patula',
 		family: 'korbbluetler',

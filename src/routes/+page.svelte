@@ -1,4 +1,5 @@
 <script lang="ts">
+	import FrostBanner from '#lib/components/FrostBanner.svelte';
 	import ManualTaskForm from '#lib/components/ManualTaskForm.svelte';
 	import SeasonTimeline from '#lib/components/SeasonTimeline.svelte';
 	import TaskItem from '#lib/components/TaskItem.svelte';
@@ -29,6 +30,8 @@
 	</div>
 	<a class="btn" href="/kalender">Kalender</a>
 </div>
+
+<FrostBanner warning={data.frostWarning} />
 
 {#if data.overdue.length}
 	<a class="alert" href="#h-over">

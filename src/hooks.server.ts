@@ -7,6 +7,7 @@ import { client, db } from '#lib/server/db/index.ts';
 import * as t from '#lib/server/db/schema.ts';
 import { closeOnShutdown } from '#lib/server/db/shutdown.ts';
 import { seedPlants } from '#lib/server/db/seed.ts';
+import { startPushSchedule } from '#lib/server/push.ts';
 import { seedGardenStarter } from '#lib/server/db/starter.ts';
 import { DB_UNAVAILABLE_DE, isDbUnavailable } from '#lib/server/db/unavailable.ts';
 import { syncAllTasks } from '#lib/server/tasks.ts';
@@ -31,6 +32,7 @@ function prepare() {
 export const init: ServerInit = async () => {
 	if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL is not set (see .env.example)');
 	closeOnShutdown(process, client);
+	startPushSchedule();
 	try {
 		await prepare();
 	} catch (err) {
