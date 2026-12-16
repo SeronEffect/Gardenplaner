@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Stepper from '#lib/components/Stepper.svelte';
 	import { page } from '$app/state';
 	import { formatIsoDate, formatShort } from '#lib/i18n/de.ts';
 	import type { PageProps } from './$types';
@@ -89,14 +90,7 @@
 										<input type="hidden" name="speciesId" value={c.speciesId} />
 										<input type="hidden" name="routeId" value={c.routeId} />
 										<input type="hidden" name="offsetCm" value={c.offsetCm} />
-										<label>
-											Reihen
-											<select name="rows">
-												{#each Array.from({ length: c.maxRows }, (_, k) => k + 1) as n (n)}
-													<option value={n}>{n} ({n * c.widthCm} cm)</option>
-												{/each}
-											</select>
-										</label>
+										<Stepper name="rows" label="Reihen" max={c.maxRows} unit={(n) => `(${n * c.widthCm} cm)`} />
 										<button class="btn primary" type="submit">Übernehmen</button>
 									</form>
 								</li>
@@ -241,19 +235,6 @@
 		align-items: center;
 		flex-wrap: wrap;
 		margin-top: 10px;
-	}
-	.take label {
-		display: flex;
-		gap: 6px;
-		align-items: center;
-		font-size: 13px;
-	}
-	.take select {
-		min-height: 40px;
-		border-radius: 8px;
-		border: 1px solid var(--line);
-		padding: 4px 8px;
-		background: var(--field);
 	}
 	.banner {
 		border-radius: 8px;
