@@ -163,7 +163,6 @@
 		startDate = d.startDate;
 		endDate = d.endDate;
 	}
-	const pickSpecies = (id: number) => apply(id);
 	const pickRoute = (id: number) => apply(speciesId, id);
 
 	// Succession growing (spec §4.6)
@@ -229,19 +228,10 @@
 	{/if}
 	<input type="hidden" name="seasonId" value={seasonId} />
 
-	<label
-		>Pflanze
-		<select name="speciesId" value={speciesId} onchange={(e) => pickSpecies(Number(e.currentTarget.value))}>
-			{#each species as s (s.id)}<option value={s.id}>{s.nameDe}</option>{/each}
-		</select>
-	</label>
+	<!-- The species is fixed: new rows are drawn on the garden map -->
+	<input type="hidden" name="speciesId" value={speciesId} />
 	{#if sp && sp.routes.length}
-		<label
-			>Anbauweg
-			<select name="routeId" value={routeId} onchange={(e) => pickRoute(Number(e.currentTarget.value))}>
-				{#each sp.routes as r (r.id)}<option value={r.id}>{r.nameDe}</option>{/each}
-			</select>
-		</label>
+		<Choice name="routeId" label="Anbauweg" variant="chips" value={routeId} onchange={(e) => pickRoute(Number(e.currentTarget.value))} options={sp.routes.map((r): [number, string] => [r.id, r.nameDe])} />
 	{/if}
 
 	<fieldset>
@@ -380,8 +370,7 @@
 		font-size: 15px;
 		min-height: 36px;
 	}
-	input:not([type='radio']):not([type='checkbox']),
-	select {
+	input:not([type='radio']):not([type='checkbox']) {
 		min-width: 0;
 		width: 100%;
 		font-weight: 400;

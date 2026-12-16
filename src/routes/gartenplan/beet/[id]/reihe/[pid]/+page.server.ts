@@ -7,9 +7,10 @@ import {
 	plantingsOfBed,
 	savePlanting,
 	savePlantingAndFollowing,
+	saveSuccession,
 	speciesOptions
 } from '#lib/server/garden.ts';
-import { readPlantingForm, readScope } from '#lib/server/garden-forms.ts';
+import { readPlantingForm, readScope, readSuccessionForm } from '#lib/server/garden-forms.ts';
 import { companionList } from '#lib/server/planning.ts';
 import type { Actions, PageServerLoad } from './$types';
 
@@ -41,9 +42,12 @@ export const actions: Actions = {
 		const { bed, planting } = await find(params);
 		const fd = await request.formData();
 		const { values, errors } = readPlantingForm(fd, bed.id);
-		if (!values) return fail(400, { errors });
-		const res =
-			readScope(fd) === 'following'
+		// Rows are only created on the map; a single row can be turned into a succession series here
+		const succession = planting.successionSeriesId ? null : readSuccessionForm(fd);
+		if (!values || succession?.errors.length) return fail(400, { errors: [...errors, ...(succession?.errors ?? [])] });
+		const res = succession
+			? await saveSuccession(values, succession.sets, succession.intervalDays, planting.id)
+			: readScope(fd) === 'following'
 				? await savePlantingAndFollowing(planting.id, values)
 				: await savePlanting(planting.id, values);
 		if (!res.ok) return fail(400, { errors: res.issues.map((i) => i.messageDe) });

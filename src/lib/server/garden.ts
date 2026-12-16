@@ -311,13 +311,14 @@ export async function savePlanting(id: number | null, input: PlantingInput): Pro
  * Succession growing (spec §4.6): `count` sets every `intervalDays`. All sets are checked first;
  * nothing is saved if one of them does not fit.
  */
-export async function saveSuccession(input: PlantingInput, count: number, intervalDays: number): Promise<SaveResult> {
+/** Saves a succession series. With `replaceId` an existing row becomes set 1 (keeps its id, diary links and tasks). */
+export async function saveSuccession(input: PlantingInput, count: number, intervalDays: number, replaceId: number | null = null): Promise<SaveResult> {
 	const ctx = await context(input);
 	if (!ctx) return { ok: false, issues: [{ messageDe: 'Beet, Saison oder Pflanze nicht gefunden.' }] };
 	const dates = await withDates(input, ctx);
 	if (!dates) return { ok: false, issues: [{ messageDe: 'Bitte Beginn und Ende angeben.' }] };
 
-	const others = await cropRowsOfBed(ctx.bed.id);
+	const others = (await cropRowsOfBed(ctx.bed.id)).filter((o) => o.id !== replaceId);
 	const sets = planSuccession(ctx.bed, { ...input, ...dates }, count, intervalDays, others);
 	const problems: Problem[] = [];
 	const placed: CropRow[] = [];
@@ -326,7 +327,7 @@ export async function saveSuccession(input: PlantingInput, count: number, interv
 			problems.push({ messageDe: `Satz ${s.index + 1} (ab ${s.startDate.split('-').reverse().join('.')}): kein Platz im Beet.` });
 			continue;
 		}
-		const row = asCropRow({ ...input, offsetCm: s.offsetCm }, ctx, null, s.startDate, s.endDate);
+		const row = asCropRow({ ...input, offsetCm: s.offsetCm }, ctx, s.index === 0 ? replaceId : null, s.startDate, s.endDate);
 		const issues = await blockers(row, ctx, [...others, ...placed]);
 		problems.push(...issues.map((i) => ({ messageDe: `Satz ${s.index + 1}: ${i.messageDe}` })));
 		placed.push(row);
@@ -338,15 +339,16 @@ export async function saveSuccession(input: PlantingInput, count: number, interv
 			.insert(t.successionSeries)
 			.values({ bedId: ctx.bed.id, speciesId: input.speciesId, intervalDays, count })
 			.returning({ id: t.successionSeries.id });
-		const rows = await tx
-			.insert(t.plantings)
-			.values(
-				sets.map((s) => ({
-					...valuesOf({ ...input, offsetCm: s.offsetCm! }, s.startDate, s.endDate),
-					successionSeriesId: series.id
-				}))
-			)
-			.returning({ id: t.plantings.id });
+		const values = sets.map((s) => ({
+			...valuesOf({ ...input, offsetCm: s.offsetCm! }, s.startDate, s.endDate),
+			successionSeriesId: series.id
+		}));
+		if (replaceId !== null) {
+			await tx.update(t.plantings).set(values[0]).where(eq(t.plantings.id, replaceId));
+			if (values.length > 1) await tx.insert(t.plantings).values(values.slice(1));
+			return replaceId;
+		}
+		const rows = await tx.insert(t.plantings).values(values).returning({ id: t.plantings.id });
 		return rows[0].id;
 	});
 	await syncBedTasks(ctx.bed.id);

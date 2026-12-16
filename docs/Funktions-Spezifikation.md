@@ -81,9 +81,9 @@ Startseite der installierten App. Große, einfache Liste.
 Zweispaltig: links Karte, rechts Panel (Beetliste / Beet-Detail / Formulare).
 
 ### 6.1 Kopfleiste
-- Saison-Auswahl (Jahr + Status).
+- Saison-Umschalter `‹ 2027 in Planung ›` (Links auf `?jahr=`).
 - **„+ Saison JJJJ“** legt die nächste Saison an.
-- **„+ Beet“** öffnet das Beet-Formular.
+- Neue Beete entstehen nur auf der Karte („Beet zeichnen“); danach öffnet sich das Beet-Detail mit aufgeklapptem „Beet bearbeiten“.
 
 ### 6.2 Datums-Schieberegler „Stand“
 - Wählt einen Tag der Saison (Standard: heute, wenn März–Oktober im aktuellen Jahr, sonst 15. Juni).
@@ -112,7 +112,8 @@ Regeln, die der Nutzer sieht:
 - Statuszeile: „Speichere …“, Fehler, „Keine Verbindung – nicht gespeichert.“
 
 **Reihen-Lineal:**
-- Auswahl „Reihe aufziehen: – Pflanze wählen –“ über der Karte, optional eigener **Reihenabstand** (5–300 cm, Standard aus Pflanze).
+- **Pflanzen-Palette** über der Karte: Suchfeld + Chips je Art, nach Familie gruppiert, Farbpunkt = Reihenfarbe. Klick wählt die Art fürs Lineal (erneuter Klick oder `Esc` hebt auf), optional eigener **Reihenabstand** (5–300 cm, Standard aus Pflanze).
+- **Chip aufs Beet ziehen:** legt eine Reihe über die ganze Beetlänge an der Ablagestelle an (Vorschau und Überschneidungsprüfung während des Ziehens).
 - Im Beet Startpunkt klicken und ziehen: Reihe läuft nur entlang der Beetrichtung, Länge rastet auf ganze Pflanzen ein; quer ziehen = mehrere parallele Reihen. Live-Label: Länge · Pflanzen · Reihen.
 - Beim Loslassen wird die Reihe angelegt, Termine aus dem Standard-Anbauweg (kein Dialog). Meldung „Tomate gesetzt: 3 m (6 Pflanzen), im Beet … – …“.
 - Bestehende Reihen per Ziehen verschieben.
@@ -122,26 +123,24 @@ Regeln, die der Nutzer sieht:
 ### 6.4 Beetliste (Panel, Standard)
 - „Beete JJJJ“: Name, Typ, Maße, geplante Kulturen oder „noch nichts geplant“. Klick → Beet-Detail.
 
-### 6.5 Neues Beet (`/gartenplan/beet/neu`)
-- Beet-Formular (§12.3), Button „Beet anlegen“.
-
-### 6.6 Beet-Detail (`/gartenplan/beet/[id]`)
+### 6.5 Beet-Detail (`/gartenplan/beet/[id]`)
 - Kopf: Name, Typ, Maße, Sonne, Fruchtfolge-Modus, Notizen; Link „← Alle Beete“.
 - **Reihen JJJJ:** je Reihe Farbfeld, Art, Reihenanzahl, Menge (Pflanzen oder Länge), Lage (cm vom Rand, ab cm längs), Anbauweg, Satz x/y, Zeitraum, Status, Notiz. Buttons „Bearbeiten“, „Löschen“.
 - **Gründüngung möglich:** freie Lücken nach einer Kultur (Lage, ab Datum, Dauer „n Wochen frei“ / „bis zum Winter frei“) mit je einem Button „<Art> einplanen“.
-- **+ Reihe hinzufügen:** Reihen-Formular (§12.4) inkl. Satzfolge; standardmäßig offen, wenn noch keine Reihe existiert.
+- Hinweis: neue Reihen werden auf der Karte angelegt (Palette, Lineal oder Ziehen); kein Formular zum Anlegen.
 - **Historie:** alle Reihen nach Jahr, mit Familie, Nährstoffbedarf und Zeitraum (Grundlage der Fruchtfolge).
-- **Beet bearbeiten** (aufklappbar): Beet-Formular + **Beet löschen** (erst nach Bestätigungs-Haken „mit allen Reihen und der Historie löschen“).
+- **Beet bearbeiten** (aufklappbar, nach dem Zeichnen offen): Beet-Formular + **Beet löschen** (erst nach Bestätigungs-Haken „mit allen Reihen und der Historie löschen“).
 
-### 6.7 Reihe bearbeiten (`/gartenplan/beet/[id]/reihe/[pid]`)
-- Reihen-Formular vorbefüllt; Hinweis „Geplant in Saison JJJJ“.
+### 6.6 Reihe bearbeiten (`/gartenplan/beet/[id]/reihe/[pid]`)
+- Reihen-Formular vorbefüllt (Art fest); Hinweis „Geplant in Saison JJJJ“.
+- Einzelne Reihe (noch keine Satzfolge): kann in eine **Satzfolge** umgewandelt werden; die Reihe wird Satz 1 (behält Tagebuch-Bezüge), weitere Sätze werden angelegt.
 - Bei Satzfolgen: Änderung nur für diesen Satz oder für diesen und alle folgenden (Verschiebung um dieselben Tage).
 - „Reihe löschen“ bzw. „Mit allen folgenden Sätzen löschen (n)“.
 
 ---
 
 ## 7. Saisonplanung (`/saisonplanung`)
-- Kopf mit Saison-Auswahl. Ohne Saison in Planung: Button „+ Saison JJJJ anlegen“.
+- Kopf mit Saison-Umschalter. Ohne Saison in Planung: Button „+ Saison JJJJ anlegen“.
 - Reiter: **Vorschläge** · **Einkaufsliste**.
 
 ### 7.1 Vorschläge
@@ -149,7 +148,7 @@ Regeln, die der Nutzer sieht:
 - Je Beet und **freiem Platz** (ab x cm) eine Rangliste passender Kulturen:
   - Rang, Art, Punktwert (+/−, farbig), Zeitraum.
   - Begründungen (Fruchtfolge, Nährstofffolge, Nachbarn, Höhe) mit Warnstufe.
-  - Auswahl Anzahl Reihen (mit Breite) + **„Übernehmen“** → Banner „✓ … ist eingeplant. Reihe bearbeiten“.
+  - Anzahl Reihen per Stepper − n + (mit Breite) + **„Übernehmen“** → Banner „✓ … ist eingeplant. Reihe bearbeiten“.
   - „n weitere Kulturen passen hier.“
 - Gewächshaus wird nicht vorgeschlagen. Fehler beim Übernehmen → Banner „Nicht übernommen: …“.
 
@@ -172,7 +171,7 @@ Regeln, die der Nutzer sieht:
 
 ## 9. Pflanzen (`/pflanzen`, `/pflanzen/[slug]`)
 - **Liste:** Kacheln mit Bild (oder Anfangsbuchstabe), Name, lateinischer Name, Nährstoffbedarf.
-- **Filter:** Freitextsuche (Name, lateinisch, Familie), Familie, Nährstoffbedarf.
+- **Filter:** Freitextsuche (Name, lateinisch, Familie); Chips für Nährstoffbedarf und Familie (mit Anzahl).
 - Rechts bzw. am Handy statt Liste: **Pflanzenkarte**:
   - Foto mit Urheber + Lizenzlink (fehlt es: Platzhalter).
   - Name, lateinisch, Chips: Familie, Lebenszyklus (+ Standjahre), Freiland, Gewächshaus, Gründüngung.
@@ -188,8 +187,8 @@ Regeln, die der Nutzer sieht:
 ---
 
 ## 10. Tagebuch (`/tagebuch`)
-- Filter: Jahr, Beet (sofort wirksam).
-- **Neuer Eintrag:** Art Ernte/Notiz, Datum, Reihe (optional; ohne Reihe: Beet + Kultur), bei Ernte Menge + Einheit (kg/Stück/Bund), Notiz. Nach Speichern bleiben Art, Datum, Reihe stehen. Direktlink aus Ernte-Aufgaben füllt die Reihe vor.
+- Filter-Chips: Jahr, Beet (sofort wirksam).
+- **Neuer Eintrag:** Art Ernte/Notiz, Datum, Beet (Chips) → Reihe dieses Beets (Chips, optional; ohne Reihe: Kultur per Suchfeld mit Vorschlägen), bei Ernte Menge + Einheit (kg/Stück/Bund), Notiz. Nach Speichern bleiben Art, Datum, Reihe stehen. Direktlink aus Ernte-Aufgaben füllt die Reihe vor.
 - **Ernte JJJJ:** Tabelle Kultur · Menge · Anzahl Ernten (je Beet filterbar).
 - **Einträge:** Datum, Chip Ernte/Notiz, Kultur, Menge, Beet, Text, „Löschen“.
 
@@ -218,21 +217,21 @@ Regeln, die der Nutzer sieht:
 - 12 Monate in Halbmonats-Zellen, Zeilen je Kategorie: Fensterbank · Gewächshaus · Direktsaat · Auspflanzen · Ernte, farbig belegt.
 
 ### 12.3 Beet-Formular (BedForm)
-Name · Typ (Flachbeet / Hochbeet / Gewächshaus / Töpfe-Kübel) · Länge, Breite (m) · Reihenrichtung (waagerecht/senkrecht) · Position x/y (m, oben links = 0/0) · Fruchtfolge (streng / nur Warnung / keine Prüfung) · Sonne (sonnig / halbschattig / schattig) · Boden · Notizen. Fehler als Liste oben.
+Nur zum Bearbeiten (Beete werden auf der Karte gezeichnet). Name · Typ (Chips: Flachbeet / Hochbeet / Gewächshaus / Töpfe-Kübel) · Maße nur als Text („Lage und Größe änderst du auf der Karte“) · Reihenrichtung, Fruchtfolge (Streng / Warnen / Aus), Sonne als Segmented Buttons · Boden · Notizen. Fehler als Liste oben.
 
 ### 12.4 Reihen-Formular (PlantingForm)
-- Pflanze → Anbauweg (Termine werden daraus vorgeschlagen).
+- Nur zum Bearbeiten, Art fest. Anbauweg als Chips (Termine werden daraus vorgeschlagen).
 - Menge: ganze Reihe (mit berechneter Pflanzenzahl) oder Anzahl Pflanzen.
 - Lage quer: Position vom Rand, Anzahl Reihen ↔ Breite gesamt (gekoppelt über Reihenabstand), Button „Restliche Breite füllen“, Anzeige „n Reihen à x cm · y cm frei“.
 - Lage längs: Start (cm), Länge (leer = bis Beetende), eigener Reihenabstand.
-- Zeitraum im Beet (von/bis), Bezug, Status (geplant / wächst / abgeräumt), Notiz (z. B. Sorte).
-- **Satzfolge** (nur beim Anlegen): Anzahl Sätze (2–12), Abstand (7–60 Tage), Vorschau je Satz mit Lage oder „kein Platz im Beet“.
+- Zeitraum im Beet (von/bis), Bezug (Chips), Status (Segmented: geplant / wächst / abgeräumt), Notiz (z. B. Sorte).
+- **Satzfolge** (für Reihen, die noch zu keiner Satzfolge gehören): Anzahl Sätze (2–12), Abstand (7–60 Tage), Vorschau je Satz mit Lage oder „kein Platz im Beet“.
 - Live-Prüfung zu Platz, Fruchtfolge und Nachbarn; bei Konflikt (Überschneidung, strenge Fruchtfolge) ist Speichern gesperrt mit Hinweis „anderen Platz wählen oder auf ‚nur Warnung‘ stellen“.
 - Historien-Saison: Fruchtfolge-Sperren werden nur als Warnung gezeigt (Erfassung 2026).
-- Speichern-Button: „Reihe anlegen“ bzw. „n Sätze anlegen“.
+- Speichern-Button: „Reihe speichern“ bzw. „n Sätze anlegen“.
 
 ### 12.5 Eigene Aufgabe (ManualTaskForm)
-Aufgabe · fällig ab · bis (optional) · Beet (optional) · Notiz.
+Aufgabe · fällig ab · bis (optional) · Beet (Chips, „keins“) · Notiz.
 
 ### 12.6 Aufgaben-Zeile (TaskItem)
 - Kreis-Button: erledigt ↔ wieder öffnen (✓ / – für übersprungen).
@@ -252,3 +251,12 @@ Aufgabe · fällig ab · bis (optional) · Beet (optional) · Notiz.
 ## 14. Noch nicht umgesetzt (sichtbar als Platzhalter / geplant)
 - **Sensoren (P7):** Menüpunkt gesperrt, Beet-Karten „Sensor ab P7“, Saison-Seitenpanel. Geplant: Bodentemperatur/-feuchte je Beet, Freigabe von Direktsaaten.
 - **Gartenplan M5:** Live-Hinweise zu Nachbarn/Fruchtfolge beim Ziehen, Entf-Taste zum Löschen, Zoom, Einrasten an Nachbarreihen, Vorschlag für freien Versatz bei kurzen Reihen.
+
+---
+
+## Auswahl-Muster (statt Dropdowns, Stand 12/2026)
+Die App nutzt keine `<select>` mehr. Gemeinsame Komponenten:
+- **Choice** (`Choice.svelte`): Radio-Gruppe als Segmented Buttons (wenige, exklusive Optionen) oder Chips (Filter, längere Listen; am Handy eine wischbare Zeile). Funktioniert ohne JS, gleiche Feldnamen wie früher.
+- **SeasonSwitch**: `‹ Jahr Status ›` in Gartenplan und Saisonplanung.
+- **Stepper** `− n +`: Anzahl Reihen in der Saisonplanung.
+- **Pflanzen-Palette** im Gartenplan (§6.3); im Tagebuch wird eine Kultur ohne Reihe per Suchfeld mit Vorschlägen gewählt.

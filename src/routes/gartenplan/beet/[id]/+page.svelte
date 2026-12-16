@@ -1,6 +1,6 @@
 <script lang="ts">
+	import { page } from '$app/state';
 	import BedForm from '#lib/components/BedForm.svelte';
-	import PlantingForm from '#lib/components/PlantingForm.svelte';
 	import { plantColor } from '#lib/data/colors.ts';
 	import { plantsInPlanting, rowsInWidth } from '#lib/rules/space.ts';
 	import { BED_TYPE, FEEDING, PLANTING_STATUS, ROTATION_MODE, SUN, formatIsoDate, formatMetres } from '#lib/i18n/de.ts';
@@ -23,7 +23,6 @@
 	const byYear = $derived(
 		[...Map.groupBy(data.history, (p) => p.startDate.slice(0, 4)).entries()].sort((a, b) => b[0].localeCompare(a[0]))
 	);
-	const others = $derived(data.history.map((p) => ({ ...p, label: `${p.speciesDe} (${p.offsetCm}–${p.offsetCm + p.widthCm} cm)` })));
 
 	let confirmDelete = $state(false);
 
@@ -126,26 +125,7 @@
 {/if}
 
 {#if season}
-	<details open={form?.form === 'reihe' || rows.length === 0}>
-		<summary>+ Reihe hinzufügen</summary>
-		<!-- Re-created after each saved row, so the form starts fresh -->
-		{#key data.history.length}
-		<PlantingForm
-			action="?/reihe&{q}"
-			bed={bed}
-			seasonId={season.id}
-			{year}
-			frost={data.frost}
-			species={data.species}
-			{others}
-			companions={data.companions}
-			historySeason={season.status === 'HISTORY'}
-			allowSuccession
-			errors={form?.form === 'reihe' ? form.errors : []}
-			submitLabel="Reihe anlegen"
-		/>
-		{/key}
-	</details>
+	<p class="muted hint">Neue Reihen legst du auf der Karte an: Pflanze in der Palette anklicken und im Beet aufziehen oder direkt aufs Beet ziehen. Zum Ändern (Daten, Status, Satzfolge) eine Reihe anklicken.</p>
 {/if}
 
 <h3>Historie</h3>
@@ -170,7 +150,7 @@
 	<p class="muted">Noch keine Einträge. Trage hier ein, was 2026 im Beet stand – das ist die Grundlage für die Fruchtfolge.</p>
 {/if}
 
-<details open={form?.form === 'beet'}>
+<details open={form?.form === 'beet' || page.url.searchParams.has('neu')}>
 	<summary>Beet bearbeiten</summary>
 	<BedForm {bed} action="?/beet&{q}" errors={form?.form === 'beet' ? form.errors : []} />
 	<form method="POST" action="?/beetLoeschen&{q}" class="delete">
