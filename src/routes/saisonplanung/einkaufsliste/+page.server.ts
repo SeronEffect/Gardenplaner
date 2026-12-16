@@ -1,6 +1,6 @@
 import { fail } from '@sveltejs/kit';
 import { FormReader } from '#lib/server/forms.ts';
-import { addManualItem, deleteShoppingItem, listShopping, setBought, syncShoppingList } from '#lib/server/shopping.ts';
+import { addManualItem, deleteShoppingItem, listShopping, setBought, setInStock, syncShoppingList } from '#lib/server/shopping.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ parent }) => {
@@ -15,6 +15,11 @@ export const actions: Actions = {
 		const f = new FormReader(await request.formData());
 		const id = f.int('id', 'Eintrag', { required: true, min: 1 });
 		if (id) await setBought(id, f.bool('bought'));
+	},
+	vorrat: async ({ request }) => {
+		const f = new FormReader(await request.formData());
+		const id = f.int('id', 'Eintrag', { required: true, min: 1 });
+		if (id) await setInStock(id, f.bool('inStock'));
 	},
 	neu: async ({ request }) => {
 		const f = new FormReader(await request.formData());

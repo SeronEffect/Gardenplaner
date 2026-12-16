@@ -1,6 +1,6 @@
 // Shopping list (phase 5, spec §4.7): generated from the season's plantings, kept in the DB so
 // "gekauft" ticks and manual lines survive.
-import { and, asc, eq, inArray, isNotNull, ne } from 'drizzle-orm';
+import { and, asc, desc, eq, inArray, isNotNull, lt, ne } from 'drizzle-orm';
 import { db } from './db/index.ts';
 import * as t from './db/schema.ts';
 import { shoppingList, type ShoppingLine } from '../rules/shopping.ts';
@@ -28,19 +28,35 @@ export async function plannedLines(seasonId: number): Promise<ShoppingLine[]> {
 	return shoppingList(rows);
 }
 
+/** Seed keys marked "habe ich" in the latest earlier season that had them (seed keeps for years). */
+async function seedInStock(seasonId: number): Promise<Set<string>> {
+	const [season] = await db.select({ year: t.seasons.year }).from(t.seasons).where(eq(t.seasons.id, seasonId));
+	if (!season) return new Set();
+	const rows = await db
+		.select({ key: t.shoppingItems.generatedKey, inStock: t.shoppingItems.inStock })
+		.from(t.shoppingItems)
+		.innerJoin(t.seasons, eq(t.shoppingItems.seasonId, t.seasons.id))
+		.where(and(lt(t.seasons.year, season.year), eq(t.shoppingItems.kind, 'SEED'), isNotNull(t.shoppingItems.generatedKey)))
+		.orderBy(desc(t.seasons.year));
+	const latest = new Map<string, boolean>();
+	for (const r of rows) if (!latest.has(r.key!)) latest.set(r.key!, r.inStock);
+	return new Set([...latest].filter(([, v]) => v).map(([k]) => k));
+}
+
 /**
  * Brings the stored list in line with the plan: generated lines are inserted/updated by key
- * (the tick stays), lines no longer needed are removed unless ticked. Manual lines are untouched.
+ * (ticks stay), lines no longer needed are removed unless ticked. Manual lines are untouched.
+ * New seed lines start as "habe ich" when the seed was in stock last time.
  */
 export async function syncShoppingList(seasonId: number) {
-	const lines = await plannedLines(seasonId);
+	const [lines, carried] = await Promise.all([plannedLines(seasonId), seedInStock(seasonId)]);
 	await db.transaction(async (tx) => {
 		const stored = await tx
-			.select({ id: t.shoppingItems.id, key: t.shoppingItems.generatedKey, bought: t.shoppingItems.bought })
+			.select({ id: t.shoppingItems.id, key: t.shoppingItems.generatedKey, bought: t.shoppingItems.bought, inStock: t.shoppingItems.inStock })
 			.from(t.shoppingItems)
 			.where(and(eq(t.shoppingItems.seasonId, seasonId), isNotNull(t.shoppingItems.generatedKey)));
 		const wanted = new Set(lines.map((l) => l.key));
-		const gone = stored.filter((s) => !wanted.has(s.key!) && !s.bought).map((s) => s.id);
+		const gone = stored.filter((s) => !wanted.has(s.key!) && !s.bought && !s.inStock).map((s) => s.id);
 		if (gone.length) await tx.delete(t.shoppingItems).where(inArray(t.shoppingItems.id, gone));
 		for (const l of lines) {
 			const values = {
@@ -53,7 +69,7 @@ export async function syncShoppingList(seasonId: number) {
 			};
 			await tx
 				.insert(t.shoppingItems)
-				.values({ seasonId, generatedKey: l.key, ...values })
+				.values({ seasonId, generatedKey: l.key, inStock: carried.has(l.key), ...values })
 				.onConflictDoUpdate({ target: [t.shoppingItems.seasonId, t.shoppingItems.generatedKey], set: values });
 		}
 	});
@@ -77,6 +93,10 @@ export async function listShopping(seasonId: number) {
 
 export async function setBought(id: number, bought: boolean) {
 	await db.update(t.shoppingItems).set({ bought }).where(eq(t.shoppingItems.id, id));
+}
+
+export async function setInStock(id: number, inStock: boolean) {
+	await db.update(t.shoppingItems).set({ inStock }).where(eq(t.shoppingItems.id, id));
 }
 
 export async function addManualItem(seasonId: number, labelDe: string, quantity: number | null, unit: string | null) {

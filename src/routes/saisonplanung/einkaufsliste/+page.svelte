@@ -17,14 +17,15 @@
 	const groups = $derived(
 		GROUPS.map((g) => ({ ...g, items: data.items.filter((i) => i.kind === g.kind) })).filter((g) => g.items.length)
 	);
-	const open = $derived(data.items.filter((i) => !i.bought).length);
+	const open = $derived(data.items.filter((i) => !i.bought && !i.inStock).length);
 	const fmt = (n: number | null) => (n === null ? '' : n.toLocaleString('de-DE', { maximumFractionDigits: 1 }));
 </script>
 
 <div class="wrap">
 	<p class="muted">
-		Was du für {year} kaufen musst – berechnet aus allen geplanten Reihen der Saison (ohne Vorrat). Ändert sich der Plan,
-		passt sich die Liste an; Haken und eigene Einträge bleiben. {data.items.length ? `${open} von ${data.items.length} offen.` : ''}
+		Was du für {year} kaufen musst – berechnet aus allen geplanten Reihen der Saison. „Habe ich“ markiert, was schon da ist;
+		bei Saatgut gilt das auch in der nächsten Saison. Ändert sich der Plan, passt sich die Liste an; Haken und eigene
+		Einträge bleiben. {data.items.length ? `${open} von ${data.items.length} offen.` : ''}
 	</p>
 
 	{#if !data.items.length}
@@ -36,7 +37,7 @@
 			<h2 id="g-{g.kind ?? 'own'}">{g.label}</h2>
 			<ul>
 				{#each g.items as i (i.id)}
-					<li class:done={i.bought}>
+					<li class:done={i.bought || i.inStock}>
 						<form method="POST" action={act('gekauft')} use:enhance>
 							<input type="hidden" name="id" value={i.id} />
 							<label>
@@ -51,6 +52,14 @@
 							<noscript><button class="btn" type="submit">Speichern</button></noscript>
 						</form>
 						<span class="qty">{fmt(i.quantity)} {i.unit ?? ''}</span>
+						<form method="POST" action={act('vorrat')} use:enhance>
+							<input type="hidden" name="id" value={i.id} />
+							<label class="have">
+								<input type="checkbox" name="inStock" checked={i.inStock} onchange={(e) => e.currentTarget.form?.requestSubmit()} />
+								<span>habe ich</span>
+							</label>
+							<noscript><button class="btn" type="submit">Speichern</button></noscript>
+						</form>
 						{#if i.detailDe}<span class="muted">{i.detailDe}</span>{/if}
 						{#if i.stale}<span class="chip">nicht mehr im Plan</span>{/if}
 						{#if i.generatedKey === null || i.stale}
@@ -135,6 +144,32 @@
 	li.done .qty {
 		text-decoration: line-through;
 		color: var(--muted);
+	}
+	.have {
+		position: relative;
+		font-size: 13px;
+	}
+	/* Chip toggle like the Choice chips */
+	.have input {
+		position: absolute;
+		opacity: 0;
+		width: 1px;
+		height: 1px;
+	}
+	.have span {
+		border: 1px solid var(--line);
+		border-radius: 999px;
+		padding: 4px 12px;
+		color: var(--muted);
+	}
+	.have input:checked + span {
+		border-color: var(--good-line);
+		background: var(--good-bg);
+		color: var(--good-ink);
+	}
+	.have input:focus-visible + span {
+		outline: 2px solid var(--good-line);
+		outline-offset: 2px;
 	}
 	.del {
 		margin-left: auto;

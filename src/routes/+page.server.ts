@@ -3,6 +3,7 @@ import { getFrost } from '#lib/server/plants.ts';
 import { seasonTimeline } from '#lib/server/season-timeline.ts';
 import { taskActions } from '#lib/server/task-actions.ts';
 import { overdueTasks, tasksBetween } from '#lib/server/tasks.ts';
+import { getFrostWarning } from '#lib/server/weather.ts';
 import { addDaysIso, isoWeek, mondayOf, todayIso } from '#lib/rules/weeks.ts';
 import type { Actions, PageServerLoad } from './$types';
 
@@ -10,7 +11,7 @@ export const load: PageServerLoad = async () => {
 	const today = todayIso();
 	const monday = mondayOf(today);
 	const sunday = addDaysIso(monday, 6);
-	const [week, overdue, nextWeek, beds, { season }, growingNow, frost] = await Promise.all([
+	const [week, overdue, nextWeek, beds, { season }, growingNow, frost, frostWarning] = await Promise.all([
 		tasksBetween(monday, sunday),
 		// Overdue: open tasks that ended in the last 3 weeks (older ones are not nagged about)
 		overdueTasks(addDaysIso(monday, -21), monday),
@@ -18,7 +19,8 @@ export const load: PageServerLoad = async () => {
 		listBeds(),
 		pickSeason(null),
 		plantingsInYear(Number(today.slice(0, 4))),
-		getFrost()
+		getFrost(),
+		getFrostWarning(today)
 	]);
 	const [plantings, timeline] = season
 		? await Promise.all([plantingsInYear(season.year), seasonTimeline(season)])
@@ -55,6 +57,7 @@ export const load: PageServerLoad = async () => {
 		season,
 		timeline,
 		frost,
+		frostWarning,
 		plantingCount: plantings.length,
 		bedsUsed: new Set(plantings.map((p) => p.bedId)).size
 	};
