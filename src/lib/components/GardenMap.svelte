@@ -4,6 +4,7 @@
 		id: number;
 		slug: string;
 		nameDe: string;
+		familyDe: string;
 		rowSpacingCm: number | null;
 		inRowSpacingCm: number | null;
 		startDate: string | null;
@@ -99,6 +100,22 @@
 	let rulerId = $state(0);
 	let ownSpacing = $state<number | null>(null);
 	const ruler = $derived(species.find((s) => s.id === rulerId));
+	// Palette: search + chips grouped by family (replaces the species <select>)
+	let query = $state('');
+	const palette = $derived.by(() => {
+		const q = query.trim().toLowerCase();
+		const groups = new Map<string, RulerSpecies[]>();
+		for (const sp of species)
+			if (!q || sp.nameDe.toLowerCase().includes(q) || sp.familyDe.toLowerCase().includes(q))
+				groups.set(sp.familyDe, [...(groups.get(sp.familyDe) ?? []), sp]);
+		return [...groups].sort((a, b) => a[0].localeCompare(b[0], 'de'));
+	});
+	function pick(id: number) {
+		rulerId = rulerId === id ? 0 : id;
+		ownSpacing = null;
+	}
+	/** Species chip dragged from the palette onto a bed: drops one full-length row */
+	let dragSpecies = $state(false);
 	const inRow = $derived(ruler?.inRowSpacingCm || 10);
 	const spacing = $derived(ownSpacing || ruler?.rowSpacingCm || 30);
 	let draft = $state<{ bed: Bed; from: { a: number; c: number }; row: RulerRow } | null>(null);
@@ -124,7 +141,7 @@
 	);
 	const draftClash = $derived(draft && draftRow ? clash(draft.bed.id, draftRow) : undefined);
 
-	function point(e: PointerEvent) {
+	function point(e: { clientX: number; clientY: number }) {
 		return new DOMPoint(e.clientX, e.clientY).matrixTransform(svg!.getScreenCTM()!.inverse());
 	}
 
@@ -279,11 +296,7 @@
 			return;
 		}
 		if (draft) {
-			const { bed, row } = draft;
-			const other = draftClash;
-			draft = null;
-			if (other) message = `Nicht gesetzt: überschneidet sich mit ${other.speciesDe} (${formatIsoDate(other.startDate)} – ${formatIsoDate(other.endDate)}).`;
-			else plantRow(bed, row);
+			commitDraft();
 			return;
 		}
 		if (rowDrag) {
@@ -305,6 +318,35 @@
 		if (!d?.moved) return;
 		swallowClick = true;
 		if (d.box.x !== d.from.x || d.box.y !== d.from.y || d.box.w !== d.from.w || d.box.h !== d.from.h) moveBed(d.id, d.from, d.box);
+	}
+
+	function commitDraft() {
+		if (!draft) return;
+		const { bed, row } = draft;
+		const other = draftClash;
+		draft = null;
+		if (other) message = `Nicht gesetzt: überschneidet sich mit ${other.speciesDe} (${formatIsoDate(other.startDate)} – ${formatIsoDate(other.endDate)}).`;
+		else plantRow(bed, row);
+	}
+
+	/** While a palette chip is dragged: preview a full-length row at the pointer in the bed below it */
+	function ondragover(e: DragEvent) {
+		if (!dragSpecies) return;
+		const id = Number((e.target as Element).closest('[data-bed]')?.getAttribute('data-bed'));
+		const bed = beds.find((b) => b.id === id);
+		if (!bed) {
+			draft = null;
+			return;
+		}
+		e.preventDefault();
+		const { c } = toBed(bed, point(e));
+		draft = { bed, from: { a: 0, c }, row: rulerRow(bed, { a: 0, c }, { a: bed.lengthCm, c }, inRow, spacing) };
+	}
+
+	function ondrop(e: DragEvent) {
+		e.preventDefault();
+		dragSpecies = false;
+		commitDraft();
 	}
 
 	function onclick(e: MouseEvent) {
@@ -395,20 +437,45 @@
 	</div>
 	{#if species.length}
 		<div class="tools">
-			<label
-				>Reihe aufziehen:
-				<select bind:value={rulerId} onchange={() => (ownSpacing = null)}>
-					<option value={0}>– Pflanze wählen –</option>
-					{#each species as sp (sp.id)}<option value={sp.id}>{sp.nameDe}</option>{/each}
-				</select>
-			</label>
+			<input type="search" class="search" placeholder="Pflanze suchen …" aria-label="Pflanze suchen" bind:value={query} />
 			{#if ruler}
 				<label
 					>Reihenabstand
 					<input type="number" min="5" max="300" step="5" class="num" placeholder={String(ruler.rowSpacingCm ?? 30)} bind:value={ownSpacing} /> cm
 				</label>
-				<span class="muted">In der Reihe {inRow} cm · Startpunkt im Beet klicken und ziehen, Esc beendet</span>
+				<span class="muted">In der Reihe {inRow} cm · im Beet klicken und ziehen, Esc beendet</span>
+			{:else}
+				<span class="muted">Pflanze anklicken und im Beet eine Reihe aufziehen – oder direkt auf ein Beet ziehen.</span>
 			{/if}
+		</div>
+		<div class="palette" role="group" aria-label="Pflanzen für neue Reihen">
+			{#each palette as [family, list] (family)}
+				<div class="fam">
+					<span class="fname">{family}</span>
+					{#each list as sp (sp.id)}
+						{@const col = plantColor(sp.slug)}
+						<button
+							type="button"
+							class="pchip"
+							draggable="true"
+							aria-pressed={rulerId === sp.id}
+							onclick={() => pick(sp.id)}
+							ondragstart={(e) => {
+								e.dataTransfer?.setData('text/plain', sp.nameDe);
+								rulerId = sp.id;
+								ownSpacing = null;
+								dragSpecies = true;
+							}}
+							ondragend={() => {
+								dragSpecies = false;
+								draft = null;
+							}}><i style:background={col.bg}></i>{sp.nameDe}</button
+						>
+					{/each}
+				</div>
+			{:else}
+				<span class="muted">Keine Pflanze passt zu „{query}“.</span>
+			{/each}
 		</div>
 	{/if}
 	<p class="muted status" role="status">{busy ? 'Speichere …' : message}</p>
@@ -433,6 +500,8 @@
 		rowDrag = null;
 	}}
 	{onkeydown}
+	{ondragover}
+	{ondrop}
 	onclickcapture={onclick}
 >
 	<defs>
@@ -621,7 +690,55 @@
 	.num {
 		width: 5.5em;
 	}
-	.tools select,
+	.search {
+		width: 220px;
+	}
+	.palette {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		max-height: 190px;
+		overflow-y: auto;
+		margin-bottom: 8px;
+		padding-right: 4px;
+	}
+	.fam {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px 6px;
+		align-items: center;
+	}
+	.fname {
+		font-size: 12px;
+		color: var(--muted);
+		min-width: 150px;
+	}
+	.pchip {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		min-height: 32px;
+		padding: 4px 10px;
+		border-radius: 999px;
+		border: 1px solid var(--field-line);
+		background: var(--field);
+		font-size: 13px;
+		cursor: grab;
+	}
+	.pchip:hover {
+		border-color: var(--muted);
+	}
+	.pchip[aria-pressed='true'] {
+		background: var(--good-bg);
+		border-color: var(--good-line);
+		color: var(--good-ink);
+		font-weight: 600;
+	}
+	.pchip i {
+		width: 10px;
+		height: 10px;
+		border-radius: 3px;
+	}
 	.tools input {
 		padding: 6px 8px;
 		border-radius: 8px;
@@ -647,6 +764,7 @@
 	}
 	@media (pointer: coarse) {
 		.tools,
+		.palette,
 		.handle {
 			display: none;
 		}

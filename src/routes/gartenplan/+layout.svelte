@@ -67,6 +67,7 @@
 				id: s.id,
 				slug: s.slug,
 				nameDe: s.nameDe,
+				familyDe: s.familyDe,
 				rowSpacingCm: s.rowSpacingCm,
 				inRowSpacingCm: s.inRowSpacingCm,
 				...dates,
