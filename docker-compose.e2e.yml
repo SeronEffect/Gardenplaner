@@ -11,7 +11,7 @@ services:
         condition: service_started
 
   wetter:
-    image: node:22-alpine
+    image: mirror.gcr.io/library/node:22-alpine
     command: ['node', '/stub/open-meteo.mjs']
     environment:
       GARDEN_TODAY: '2027-05-12'

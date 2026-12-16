@@ -2,7 +2,7 @@
 # Self-hosting with the released image: selbst-hosten/docker-compose.yml
 services:
   db:
-    image: postgres:16-alpine
+    image: mirror.gcr.io/library/postgres:16-alpine
     restart: unless-stopped
     environment:
       POSTGRES_DB: garden

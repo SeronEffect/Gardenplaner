@@ -1,4 +1,5 @@
-FROM node:22-alpine AS build
+# Base images via Google's Docker Hub mirror: CI pulls from Docker Hub hit its rate limit (429)
+FROM mirror.gcr.io/library/node:22-alpine AS build
 WORKDIR /app
 RUN corepack enable
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
@@ -6,7 +7,7 @@ RUN pnpm install --frozen-lockfile
 COPY . .
 RUN pnpm build && pnpm prune --prod
 
-FROM node:22-alpine
+FROM mirror.gcr.io/library/node:22-alpine
 # pg_dump for the backup before migrations (must match the Postgres 16 server)
 RUN apk add --no-cache postgresql16-client \
 	&& printf '#!/bin/sh\ncd /app && exec node --experimental-strip-types --no-warnings scripts/set-password.ts "$@"\n' > /usr/local/bin/reset-password \

@@ -20,7 +20,7 @@ jobs:
     services:
       # Integration tests (*.int.test.ts) and migration tests
       postgres:
-        image: postgres:16-alpine
+        image: mirror.gcr.io/library/postgres:16-alpine
         env:
           POSTGRES_DB: garden_test
           POSTGRES_USER: garden
