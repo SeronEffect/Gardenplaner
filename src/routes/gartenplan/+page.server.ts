@@ -40,7 +40,8 @@ export const actions: Actions = {
 		};
 		if (f.errors.length) return fail(400, { errors: f.errors });
 		const id = await saveBed(null, { name: `Beet ${(await listBeds()).length + 1}`, ...newBedGeometry(box) });
-		redirect(303, `/gartenplan/beet/${id}${yearQuery(url)}`);
+		// ?neu opens the property panel of the freshly drawn bed
+		redirect(303, `/gartenplan/beet/${id}${yearQuery(url) || '?'}${yearQuery(url) ? '&' : ''}neu`);
 	},
 	beetDrehen: async ({ request }) => {
 		const id = new FormReader(await request.formData()).int('id', 'Beet', { required: true, min: 1 });

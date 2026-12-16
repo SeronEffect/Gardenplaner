@@ -29,6 +29,7 @@
 	historySeason={p.seasonStatus === 'HISTORY'}
 	following={data.following}
 	planting={p}
+	allowSuccession={!p.successionSeriesId}
 	errors={form?.errors ?? []}
 />
 

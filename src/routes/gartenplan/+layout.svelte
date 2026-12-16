@@ -94,7 +94,6 @@
 	<form method="POST" action="/gartenplan?/neueSaison">
 		<button class="btn" type="submit">+ Saison {(data.seasons.at(-1)?.year ?? year) + 1}</button>
 	</form>
-	<a class="btn" href="/gartenplan/beet/neu{q}">+ Beet</a>
 </div>
 
 <div class="split">

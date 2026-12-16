@@ -28,13 +28,13 @@
 	}
 
 	let {
-		bed = null,
+		bed,
 		action,
 		submitLabel = 'Speichern',
 		errors = []
-	}: { bed?: BedValues | null; action: string; submitLabel?: string; errors?: string[] } = $props();
+	}: { bed: BedValues; action: string; submitLabel?: string; errors?: string[] } = $props();
 
-	const m = (cm: number | undefined) => (cm === undefined ? '' : String(cm / 100).replace('.', ','));
+	const m = (cm: number) => String(cm / 100).replace('.', ',');
 </script>
 
 <form method="POST" {action} use:enhance class="form">
@@ -43,24 +43,20 @@
 			{#each errors as e, n (n)}<li>{e}</li>{/each}
 		</ul>
 	{/if}
-	<label>Name <input name="name" required maxlength="60" value={bed?.name ?? ''} /></label>
-	<Choice name="type" label="Typ" variant="chips" value={bed?.type ?? 'FLAT'} options={Object.entries(BED_TYPE)} />
-	<div class="two">
-		<label>Länge (m) <input name="length" inputmode="decimal" required value={m(bed?.lengthCm)} /></label>
-		<label>Breite (m) <input name="width" inputmode="decimal" required value={m(bed?.widthCm)} /></label>
-	</div>
-	<p class="muted">Die Reihen laufen entlang der Länge und liegen über die Breite nebeneinander.</p>
-	<Choice name="rowDirection" label="Reihenrichtung" value={bed?.rowDirection ?? 'HORIZONTAL'} options={ROW_DIR_SHORT} />
-	<div class="two">
-		<label>Position x (m) <input name="x" inputmode="decimal" value={m(bed?.xCm ?? 0)} /></label>
-		<label>Position y (m) <input name="y" inputmode="decimal" value={m(bed?.yCm ?? 0)} /></label>
-	</div>
-	<p class="muted">Abstand der oberen linken Ecke vom Gartenrand (oben links = 0 / 0).</p>
-	<Choice name="rotationMode" label="Fruchtfolge-Prüfung" value={bed?.rotationMode ?? 'STRICT'} options={ROTATION_SHORT} />
+	<label>Name <input name="name" required maxlength="60" value={bed.name} /></label>
+	<Choice name="type" label="Typ" variant="chips" value={bed.type ?? 'FLAT'} options={Object.entries(BED_TYPE)} />
+	<!-- Size and position are edited on the garden map (drag, resize handle, arrow keys) -->
+	<input type="hidden" name="length" value={m(bed.lengthCm)} />
+	<input type="hidden" name="width" value={m(bed.widthCm)} />
+	<input type="hidden" name="x" value={m(bed.xCm)} />
+	<input type="hidden" name="y" value={m(bed.yCm)} />
+	<p class="muted">{m(bed.lengthCm)} m lang × {m(bed.widthCm)} m breit · Lage und Größe änderst du auf der Karte.</p>
+	<Choice name="rowDirection" label="Reihenrichtung" value={bed.rowDirection ?? 'HORIZONTAL'} options={ROW_DIR_SHORT} />
+	<Choice name="rotationMode" label="Fruchtfolge-Prüfung" value={bed.rotationMode ?? 'STRICT'} options={ROTATION_SHORT} />
 	<p class="muted">Streng sperrt die gleiche Familie, Warnen zeigt nur Hinweise, Aus für Dauerkulturen und Töpfe.</p>
-	<Choice name="sun" label="Sonne" value={bed?.sun ?? 'FULL'} options={Object.entries(SUN)} />
-	<label>Boden <input name="soil" maxlength="200" value={bed?.soilDe ?? ''} placeholder="z. B. sandig, pH 6,8" /></label>
-	<label>Notizen <textarea name="notes" rows="2" maxlength="1000">{bed?.notesDe ?? ''}</textarea></label>
+	<Choice name="sun" label="Sonne" value={bed.sun ?? 'FULL'} options={Object.entries(SUN)} />
+	<label>Boden <input name="soil" maxlength="200" value={bed.soilDe ?? ''} placeholder="z. B. sandig, pH 6,8" /></label>
+	<label>Notizen <textarea name="notes" rows="2" maxlength="1000">{bed.notesDe ?? ''}</textarea></label>
 	<button class="btn primary" type="submit">{submitLabel}</button>
 </form>
 
@@ -86,11 +82,6 @@
 		border-radius: 8px;
 		background: var(--field);
 		min-height: 40px;
-	}
-	.two {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: 10px;
 	}
 	p {
 		margin: -4px 0 0;
