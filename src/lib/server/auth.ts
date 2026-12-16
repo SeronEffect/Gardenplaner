@@ -1,5 +1,6 @@
 // Login for the single user (spec §4.10): scrypt password hash in settings, signed session cookie.
 import { createHmac, randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
+import type { Cookies } from '@sveltejs/kit';
 
 export const SESSION_COOKIE = 'garden_session';
 export const SESSION_DAYS = 30;
@@ -42,6 +43,16 @@ export function createSession(passwordHash: string, now = Date.now()): string {
 	return `${expires}.${sign(passwordHash, expires)}`;
 }
 
+export function setSessionCookie(cookies: Cookies, passwordHash: string, url: URL): void {
+	cookies.set(SESSION_COOKIE, createSession(passwordHash), {
+		path: '/',
+		httpOnly: true,
+		sameSite: 'lax',
+		secure: url.protocol === 'https:',
+		maxAge: SESSION_DAYS * 86_400
+	});
+}
+
 export function verifySession(token: string | undefined, passwordHash: string, now = Date.now()): boolean {
 	if (!token) return false;
 	const [exp, sig] = token.split('.');
@@ -56,6 +67,7 @@ export function verifySession(token: string | undefined, passwordHash: string, n
 export function isPublicPath(path: string): boolean {
 	return (
 		path === '/anmelden' ||
+		path === '/einrichtung' ||
 		path === '/manifest.webmanifest' ||
 		path === '/service-worker.js' ||
 		path === '/robots.txt' ||

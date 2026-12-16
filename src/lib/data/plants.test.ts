@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { COMPANIONS, FAMILIES, SPECIES } from './plants.ts';
+import { COMPANIONS, FAMILIES, PACK, SPECIES, parsePack } from './plants.ts';
 import { SOURCES } from './sources.ts';
 import { DEFAULT_FROST, resolveSteps, yearStrip } from '../rules/timeline.ts';
 
@@ -62,5 +62,36 @@ describe('plant data', () => {
 		expect(presow.start.toISOString().slice(5, 10)).toBe('03-15');
 		expect(presow.end.toISOString().slice(5, 10)).toBe('04-15');
 		expect(plantOut.start.toISOString().slice(5, 10)).toBe('05-15');
+	});
+
+	it('is a valid pack in the open format (schema + rules)', () => {
+		expect(() => parsePack(structuredClone(PACK))).not.toThrow();
+		expect(PACK.license).toBe('CC-BY-NC-SA-4.0');
+	});
+});
+
+describe('parsePack (import of other packs)', () => {
+	const tomato = () => structuredClone(SPECIES.find((s) => s.slug === 'tomate')!);
+	const family = () => structuredClone(FAMILIES.find((f) => f.slug === tomato().family)!);
+	const pack = (over: object = {}) => ({ format: 1, name: 'Test', families: [family()], species: [tomato()], companions: [], ...over });
+
+	it('accepts a small own pack', () => {
+		expect(parsePack(pack()).species[0].slug).toBe('tomate');
+	});
+
+	it('rejects what does not match the schema', () => {
+		expect(() => parsePack({})).toThrow(/ungültig/);
+		expect(() => parsePack(pack({ format: 2 }))).toThrow(/format/);
+		expect(() => parsePack(pack({ species: [{ ...tomato(), feedingType: 'VIEL' }] }))).toThrow(/feedingType/);
+		expect(() => parsePack(pack({ species: [{ ...tomato(), slug: 'Tomate!' }] }))).toThrow(/slug/);
+		expect(() => parsePack(pack({ extra: 1 }))).toThrow();
+	});
+
+	it('rejects broken references', () => {
+		expect(() => parsePack(pack({ families: [] }))).toThrow(/Familie/);
+		expect(() => parsePack(pack({ companions: [{ a: 'tomate', b: 'basilikum', relation: 'GOOD', sourceRef: 'x' }] }))).toThrow(/Nachbarn/);
+		const noDefault = tomato();
+		noDefault.routes.forEach((r) => (r.isDefault = false));
+		expect(() => parsePack(pack({ species: [noDefault] }))).toThrow(/isDefault/);
 	});
 });

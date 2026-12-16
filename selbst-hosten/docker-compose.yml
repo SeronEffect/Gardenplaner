@@ -1,0 +1,37 @@
+# Gardenplaner selbst hosten – Anleitung: docs/Selbst-hosten.md
+#   1. Diese Datei und .env.example in einen Ordner laden, .env.example → .env kopieren und anpassen
+#   2. docker compose up -d
+#   3. http://<Server-Adresse>:3000 öffnen → Einrichtung (Passwort, Standort, Pflanzen)
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: garden
+      POSTGRES_USER: garden
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD in .env setzen}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U garden -d garden']
+      interval: 5s
+      retries: 10
+
+  app:
+    image: ghcr.io/seroneffect/gardenplaner:${GARDENPLANER_VERSION:-latest}
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://garden:${POSTGRES_PASSWORD}@db:5432/garden
+      ORIGIN: ${ORIGIN:-}
+      VAPID_SUBJECT: ${VAPID_SUBJECT:-}
+    ports:
+      - '${PORT:-3000}:3000'
+    volumes:
+      # Automatic backup before each update that changes the database
+      - ./backups:/backups
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

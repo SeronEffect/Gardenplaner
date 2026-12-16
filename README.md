@@ -7,6 +7,10 @@ Later: weather data (Open-Meteo) and sensors (temperature, humidity, light).
 
 UI language: German. Code: English. Spec: [docs/P0-Spezifikation.md](docs/P0-Spezifikation.md).
 
+**Self-hosting:** every user runs their own instance (Docker Compose, image `ghcr.io/seroneffect/gardenplaner`),
+nothing is shared between instances. Guide (German): [docs/Selbst-hosten.md](docs/Selbst-hosten.md).
+Own plants: open pack format, see [docs/Pflanzenformat.md](docs/Pflanzenformat.md).
+
 ## Status
 
 | Phase | Content | Status |
@@ -38,15 +42,15 @@ pnpm images:fetch             # optional: plant pictures from Wikimedia Commons 
 
 Run everything in Docker instead: `docker compose up -d --build` → http://localhost:3000
 
-### Login
+### First start and login
 
-Without a password the app is open (fine on your own machine; a banner reminds you). Before putting it
-online, set one **on the server** – there is deliberately no way to set it through the web page:
+On the first visit every page leads to the setup (`/einrichtung`): password, location, card pack yes/no.
+Afterwards a password can only be changed **on the server**:
 
 ```bash
-pnpm passwort                 # asks twice, min. 10 characters; --entfernen removes it again
+pnpm passwort                 # asks twice, min. 10 characters; --entfernen → setup runs again
 # in Docker:
-docker compose exec app node --experimental-strip-types scripts/set-password.ts
+docker compose exec app reset-password
 ```
 
 Changing the password logs out every device. On the phone, open the app and "Zum Startbildschirm hinzufügen" –
@@ -60,7 +64,7 @@ it starts in the garden mode (`/garten`) and shows the last loaded pages offline
 | `pnpm passwort [--entfernen]` | Set or remove the login password |
 | `pnpm test` | Unit tests (date logic, plant data consistency, picture lookup) |
 | `pnpm check` | Type check |
-| `pnpm build` / `pnpm start` | Production build / run it |
+| `pnpm build` / `pnpm start` | Production build / run it (`scripts/serve.ts`, origin per request) |
 | `pnpm db:generate` | Create a migration after changing `src/lib/server/db/schema.ts` |
 | `pnpm db:studio` | Browse the database |
 | `pnpm images:fetch [--force]` | Look up plant pictures (author + licence are stored for the credit line) |
@@ -70,7 +74,8 @@ it starts in the garden mode (`/garten`) and shows the last loaded pages offline
 ## Project layout
 
 ```
-src/lib/data/plants.ts      plant reference data with sources (spec §5)
+pflanzen/                   our card pack (JSON, CC BY-NC-SA 4.0) + JSON schema of the pack format
+src/lib/data/plants.ts      loads/validates plant packs (spec §5)
 src/lib/data/sources.ts     source registry (BZfE, BUND, …)
 src/lib/rules/timeline.ts   date logic: culture steps → date windows, year strip
 src/lib/server/db/          schema, connection, seeding
@@ -83,9 +88,10 @@ scripts/                    picture lookup (Wikimedia)
 drizzle/                    SQL migrations
 ```
 
-Plant data lives in code (`plants.ts`) and is written to the database on every server start,
-so corrections are a normal code change. Pictures fetched once are kept.
+Our plant data lives in `pflanzen/gardenplaner-karten.json` and is written to the database on every
+server start (unless switched off in the setup), so corrections are a normal change to that file. Pictures fetched once are kept.
 
 ## License
 
-MIT – see [LICENSE](LICENSE). Plant pictures: Wikimedia Commons, licence and author shown on each card.
+Code: [AGPL-3.0](LICENSE). Plant card pack (`pflanzen/gardenplaner-karten.json`): [CC BY-NC-SA 4.0](pflanzen/LICENSE).
+Plant pictures: Wikimedia Commons, licence and author shown on each card.

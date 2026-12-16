@@ -1,0 +1,1 @@
+ALTER TABLE "settings" ADD COLUMN "plant_pack" boolean DEFAULT true NOT NULL;

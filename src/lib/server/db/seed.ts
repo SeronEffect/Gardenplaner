@@ -1,11 +1,12 @@
-// Writes the plant reference data (src/lib/data/plants.ts) into the database.
-// Idempotent: runs on every server start. Pictures already fetched are kept.
-import { and, eq, inArray, notInArray } from 'drizzle-orm';
-import { COMPANIONS, FAMILIES, SPECIES } from '../../data/plants.ts';
+// Writes a plant pack into the database: our card pack on every server start (unless switched off
+// in the setup), other packs when imported. Idempotent, upsert by slug: a pack with the same slug
+// overwrites that plant. Pictures already fetched are kept.
+import { and, eq, inArray, notInArray, sql } from 'drizzle-orm';
+import { PACK, type PlantPack } from '../../data/plants.ts';
 import type { Db } from './index.ts';
 import * as t from './schema.ts';
 
-export async function seedPlants(db: Db): Promise<void> {
+export async function seedPlants(db: Db, { families: FAMILIES, species: SPECIES, companions: COMPANIONS }: PlantPack = PACK): Promise<void> {
 	await db.transaction(async (tx) => {
 		await tx.insert(t.settings).values({ id: 1 }).onConflictDoNothing();
 
@@ -101,11 +102,21 @@ export async function seedPlants(db: Db): Promise<void> {
 		// Neighbours: replace all pairs between reference species
 		const ids = [...speciesIds.values()];
 		await tx.delete(t.companions).where(inArray(t.companions.speciesAId, ids));
-		await tx.insert(t.companions).values(
+		if (COMPANIONS.length) await tx.insert(t.companions).values(
 			COMPANIONS.map((c) => {
 				const [a, b] = [speciesIds.get(c.a)!, speciesIds.get(c.b)!].sort((x, y) => x - y);
 				return { speciesAId: a, speciesBId: b, relation: c.relation, sourceRef: c.sourceRef };
 			})
 		);
 	});
+}
+
+/** Setup without our card pack: removes its plants again, except ones already used in the garden */
+export async function removePackSpecies(db: Db, pack: PlantPack = PACK): Promise<void> {
+	await db.delete(t.species).where(
+		and(
+			inArray(t.species.slug, pack.species.map((s) => s.slug)),
+			sql`${t.species.id} not in (select species_id from plantings union select species_id from succession_series)`
+		)
+	);
 }

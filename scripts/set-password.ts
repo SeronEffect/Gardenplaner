@@ -1,6 +1,7 @@
 // Sets or removes the login password (spec §4.10). Runs on the server only – never via the web page.
 //   pnpm passwort              → asks twice for the new password
-//   pnpm passwort --entfernen  → removes the password (app is open again)
+//   pnpm passwort --entfernen  → removes the password: the next visit starts the first-run setup again
+// Docker: docker compose exec app reset-password
 // Non-interactive (e.g. Docker): echo -e "pw\npw" | node --experimental-strip-types scripts/set-password.ts
 import { createInterface } from 'node:readline';
 import postgres from 'postgres';
@@ -29,7 +30,7 @@ async function main() {
 	try {
 		if (process.argv.includes('--entfernen')) {
 			await sql`update settings set password_hash = null where id = 1`;
-			console.log('Passwort entfernt – die App ist ohne Anmeldung erreichbar.');
+			console.log('Passwort entfernt – beim nächsten Aufruf startet die Einrichtung (neues Passwort wählen).');
 			return;
 		}
 		let first: string;

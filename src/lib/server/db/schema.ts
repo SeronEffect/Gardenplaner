@@ -55,8 +55,10 @@ export const settings = pgTable('settings', {
 	lastFrost: text('last_frost').notNull().default('05-15'),
 	/** MM-DD */
 	firstFrost: text('first_frost').notNull().default('10-15'),
-	/** scrypt hash (spec §4.10); null = no login. Set with `pnpm passwort`, never via the web page. */
+	/** scrypt hash (spec §4.10); null = first-run setup (/einrichtung) not done yet. Reset with `reset-password`. */
 	passwordHash: text('password_hash'),
+	/** Our card pack (pflanzen/gardenplaner-karten.json) is written on every start; chosen in the setup */
+	plantPack: boolean('plant_pack').notNull().default(true),
 	/** Web Push (VAPID) key pair, created on first start (see server/push.ts) */
 	vapidPublicKey: text('vapid_public_key'),
 	vapidPrivateKey: text('vapid_private_key'),

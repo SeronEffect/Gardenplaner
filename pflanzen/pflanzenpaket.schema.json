@@ -1,0 +1,113 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$id": "https://github.com/SeronEffect/gardenplaner/pflanzen/pflanzenpaket.schema.json",
+	"title": "Gardenplaner-Pflanzenpaket",
+	"description": "Pflanzen, Familien und Nachbarschaften zum Import in Gardenplaner. Beschreibung: docs/Pflanzenformat.md",
+	"type": "object",
+	"required": ["format", "name", "families", "species", "companions"],
+	"properties": {
+		"$schema": { "type": "string" },
+		"format": { "const": 1, "description": "Version dieses Formats" },
+		"name": { "type": "string", "minLength": 1 },
+		"version": { "type": "string" },
+		"license": { "type": "string", "description": "SPDX-Kennung, z. B. CC-BY-NC-SA-4.0" },
+		"families": { "type": "array", "items": { "$ref": "#/$defs/family" } },
+		"species": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/species" } },
+		"companions": { "type": "array", "items": { "$ref": "#/$defs/companion" } }
+	},
+	"additionalProperties": false,
+	"$defs": {
+		"slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 60 },
+		"text": { "type": "string", "maxLength": 4000 },
+		"mmdd": { "type": "string", "pattern": "^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$" },
+		"days": { "type": "integer", "minimum": -400, "maximum": 800 },
+		"family": {
+			"type": "object",
+			"required": ["slug", "nameDe", "nameLat", "rotationPauseYears"],
+			"properties": {
+				"slug": { "$ref": "#/$defs/slug" },
+				"nameDe": { "type": "string", "minLength": 1, "maxLength": 100 },
+				"nameLat": { "type": "string", "maxLength": 100 },
+				"rotationPauseYears": { "type": "integer", "minimum": 0, "maximum": 10 },
+				"sourceRef": { "type": "string" }
+			},
+			"additionalProperties": false
+		},
+		"species": {
+			"type": "object",
+			"required": ["slug", "nameDe", "nameLat", "family", "feedingType", "lifecycle", "wikiTitle", "sourceRef", "routes"],
+			"properties": {
+				"slug": { "$ref": "#/$defs/slug" },
+				"nameDe": { "type": "string", "minLength": 1, "maxLength": 100 },
+				"nameLat": { "type": "string", "maxLength": 100 },
+				"family": { "$ref": "#/$defs/slug", "description": "slug einer Familie aus diesem Paket" },
+				"feedingType": { "enum": ["HEAVY", "MEDIUM", "LIGHT", "NONE"] },
+				"lifecycle": { "enum": ["ANNUAL", "PERENNIAL"] },
+				"lifespanYears": { "type": "integer", "minimum": 1, "maximum": 100 },
+				"rowSpacingCm": { "type": "integer", "minimum": 1, "maximum": 1000 },
+				"inRowSpacingCm": { "type": "integer", "minimum": 1, "maximum": 1000 },
+				"toxicityLevel": { "enum": ["NONE", "CAUTION", "TOXIC"] },
+				"toxicityDe": { "$ref": "#/$defs/text" },
+				"careDe": { "$ref": "#/$defs/text" },
+				"storageDe": { "$ref": "#/$defs/text" },
+				"defaultSourcing": { "enum": ["SEED", "SEEDLING", "SETS", "EXISTING"] },
+				"outdoor": { "type": "boolean" },
+				"greenhouse": { "type": "boolean" },
+				"isGreenManure": { "type": "boolean" },
+				"heightMinCm": { "type": "integer", "minimum": 1, "maximum": 3000 },
+				"heightMaxCm": { "type": "integer", "minimum": 1, "maximum": 3000 },
+				"setWeightG": { "type": "number", "exclusiveMinimum": 0 },
+				"germTempMinC": { "type": "number" },
+				"germTempMaxC": { "type": "number" },
+				"minSoilTempSowC": { "type": "number" },
+				"minTempC": { "type": "number", "description": "> 0 = frostempfindlich (Frostwarnung)" },
+				"wikiTitle": { "type": "string", "description": "Artikel der deutschen Wikipedia für das Bild" },
+				"sourceRef": { "type": "string" },
+				"routes": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/route" } }
+			},
+			"additionalProperties": false
+		},
+		"route": {
+			"type": "object",
+			"required": ["slug", "nameDe", "steps"],
+			"properties": {
+				"slug": { "$ref": "#/$defs/slug" },
+				"nameDe": { "type": "string", "minLength": 1, "maxLength": 100 },
+				"isDefault": { "type": "boolean" },
+				"steps": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/step" } }
+			},
+			"additionalProperties": false
+		},
+		"step": {
+			"type": "object",
+			"required": ["type", "location", "anchor", "offsetStartDays", "offsetEndDays", "labelDe", "sourceRef"],
+			"properties": {
+				"type": { "enum": ["PRESOW", "PRICK_OUT", "PRESPROUT", "HARDEN_OFF", "DIRECT_SOW", "PLANT_OUT", "CARE", "FERTILIZE", "PRUNE", "HARVEST", "CLEAR"] },
+				"location": { "enum": ["WINDOWSILL", "GREENHOUSE", "BED"] },
+				"anchor": { "enum": ["LAST_FROST", "FIRST_FROST", "PLANTING_START", "PREV_STEP", "FIXED_MMDD"] },
+				"fixedMmdd": { "$ref": "#/$defs/mmdd" },
+				"offsetStartDays": { "$ref": "#/$defs/days" },
+				"offsetEndDays": { "$ref": "#/$defs/days" },
+				"repeatEveryDays": { "type": "integer", "minimum": 1, "maximum": 365 },
+				"labelDe": { "type": "string", "minLength": 1, "maxLength": 200 },
+				"isPlantingStart": { "type": "boolean" },
+				"isPlantingEnd": { "type": "boolean" },
+				"sourceRef": { "type": "string" }
+			},
+			"if": { "properties": { "anchor": { "const": "FIXED_MMDD" } } },
+			"then": { "required": ["fixedMmdd"] },
+			"additionalProperties": false
+		},
+		"companion": {
+			"type": "object",
+			"required": ["a", "b", "relation", "sourceRef"],
+			"properties": {
+				"a": { "$ref": "#/$defs/slug" },
+				"b": { "$ref": "#/$defs/slug" },
+				"relation": { "enum": ["GOOD", "BAD"] },
+				"sourceRef": { "type": "string" }
+			},
+			"additionalProperties": false
+		}
+	}
+}
