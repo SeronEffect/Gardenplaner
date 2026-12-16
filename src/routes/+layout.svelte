@@ -3,6 +3,18 @@
 	import { page } from '$app/state';
 	import { NAV } from '#lib/i18n/de.ts';
 	import type { LayoutProps } from './$types';
+	// PROTOTYPE (Karte #39, M3-Handyansichten): phone navigation variants, dev builds only. Throwaway branch.
+	import { dev } from '$app/environment';
+	import PrototypeSwitcher from '#lib/components/prototype/PrototypeSwitcher.svelte';
+	import VariantA from '#lib/components/prototype/VariantA.svelte';
+	import VariantB from '#lib/components/prototype/VariantB.svelte';
+	import VariantC from '#lib/components/prototype/VariantC.svelte';
+	const VARIANTS = { '0': 'Ist-Zustand', A: 'Fünf Tabs', B: 'Heute zuerst', C: 'Schublade' };
+	let variant = $state('0');
+	$effect(() => {
+		const v = page.url.searchParams.get('variant') ?? localStorage.getItem('proto-variant');
+		if (v && v in VARIANTS) variant = v;
+	});
 
 	let { children, data }: LayoutProps = $props();
 
@@ -39,7 +51,11 @@
 {#if bare}
 	{@render children()}
 {:else}
-<div class="app">
+<div class="app" class:proto={dev && variant !== '0'}>
+	{#if dev}
+		<PrototypeSwitcher variants={VARIANTS} bind:current={variant} />
+		{#if variant === 'A'}<VariantA />{:else if variant === 'B'}<VariantB />{:else if variant === 'C'}<VariantC />{/if}
+	{/if}
 	<header class="top">
 		<a class="brand" href="/">gardenplaner<span aria-hidden="true">_</span></a>
 		<nav aria-label="Hauptnavigation">
@@ -75,6 +91,9 @@
 	}
 	/* Greenhouse at dusk (static/img, 17 KB, 2400 px, precached by the service worker); fixed layer so it doesn't scroll.
 	   Anchored bottom right so the greenhouse stays in view on narrow phones. */
+	.proto .top {
+		display: none;
+	}
 	.app::before {
 		content: '';
 		position: fixed;
