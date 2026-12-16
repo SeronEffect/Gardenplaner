@@ -15,7 +15,7 @@
 			a[0] === 'Fensterbank' ? -1 : b[0] === 'Fensterbank' ? 1 : a[0].localeCompare(b[0], 'de')
 		)
 	);
-	const openCount = $derived(data.tasks.filter((t) => t.status === 'OPEN').length);
+	const openCount = $derived(openTasks.filter((t) => t.status === 'OPEN').length); // like the list: harvest has its own section
 	const nextTitles = $derived([...new Set(data.nextWeek.map((t) => t.titleDe))]);
 </script>
 

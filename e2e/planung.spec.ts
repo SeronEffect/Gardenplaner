@@ -58,7 +58,10 @@ test('Kalender: Wochen blättern, eigene Aufgabe anlegen und erledigen', async (
 	await expect.poll(async () => (await sql`select done_at from tasks where title_de = 'Kompost umsetzen'`)[0]?.done_at ?? null).not.toBeNull();
 });
 
-test('Übersicht zeigt Erntereifes aus dem Plan', async ({ page }) => {
+test('Übersicht zeigt Erntereifes aus dem Plan, ohne es als offene Aufgabe zu zählen', async ({ page }) => {
 	await page.goto('/');
 	await expect(page.getByRole('region', { name: 'Erntereif' }).getByText('Salat ernten')).toBeVisible();
+	// bug-fix-005: the count must match the list, which leaves harvest out
+	await expect(page.getByRole('heading', { level: 2, name: /^Aufgaben KW 19/ })).toHaveText(/· 0 offen/);
+	await expect(page.getByText('Diese Woche steht nichts an.')).toBeVisible();
 });
