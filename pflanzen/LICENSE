@@ -1,0 +1,14 @@
+Gardenplaner-Kartenpaket (gardenplaner-karten.json)
+Copyright (c) 2026 SeronEffect
+
+Lizenz: Creative Commons Namensnennung – Nicht kommerziell – Weitergabe unter gleichen
+Bedingungen 4.0 International (CC BY-NC-SA 4.0)
+https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.de
+
+Kurz: Du darfst die Pflanzendaten kopieren, weitergeben und verändern, wenn du
+"Gardenplaner-Kartenpaket, SeronEffect" nennst, sie nicht kommerziell nutzt und
+Veränderungen unter derselben Lizenz weitergibst.
+
+Die Angaben beruhen auf den Quellen in "sourceRef" (siehe src/lib/data/sources.ts).
+Das JSON-Schema (pflanzenpaket.schema.json) gehört zum Code und steht unter AGPL-3.0,
+damit jeder eigene Pakete im selben Format erstellen kann.

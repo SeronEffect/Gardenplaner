@@ -1,6 +1,7 @@
 {
 	"name": "gardenplaner",
 	"private": true,
+	"license": "AGPL-3.0-only",
 	"version": "0.0.1",
 	"type": "module",
 	"scripts": {
@@ -16,7 +17,7 @@
 		"db:generate": "node --env-file-if-exists=.env node_modules/drizzle-kit/bin.cjs generate",
 		"db:studio": "node --env-file-if-exists=.env node_modules/drizzle-kit/bin.cjs studio",
 		"images:fetch": "tsx --env-file=.env scripts/fetch-images.ts",
-		"start": "node --env-file-if-exists=.env build",
+		"start": "node --env-file-if-exists=.env --experimental-strip-types --no-warnings scripts/serve.ts",
 		"passwort": "node --env-file-if-exists=.env --experimental-strip-types --no-warnings scripts/set-password.ts"
 	},
 	"devDependencies": {
@@ -42,6 +43,7 @@
 	"dependencies": {
 		"@fontsource/ibm-plex-mono": "^5.3.0",
 		"@fontsource/ibm-plex-sans": "^5.3.0",
+		"ajv": "^8.20.0",
 		"drizzle-orm": "^0.45.4",
 		"postgres": "^4.0.0",
 		"web-push": "^3.6.7"

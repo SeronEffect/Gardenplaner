@@ -8,7 +8,7 @@
 
 	// Only the phases that are built so far are reachable
 	const BUILT_PHASE = 6;
-	const bare = $derived(page.url.pathname === '/anmelden');
+	const bare = $derived(page.url.pathname === '/anmelden' || page.url.pathname === '/einrichtung');
 
 	// First visit: the page was loaded before the service worker took over → let it store this page
 	$effect(() => {
@@ -60,12 +60,6 @@
 	<main class="main">
 		{#if !online}
 			<p class="note offline" role="status">Offline – du siehst den zuletzt geladenen Stand. Änderungen werden nicht gespeichert.</p>
-		{/if}
-		{#if !data.authEnabled}
-			<p class="note">
-				Kein Passwort gesetzt – jeder, der die App erreicht, kann sie benutzen. Vor dem Online-Gang auf dem Server
-				<code>pnpm passwort</code> ausführen.
-			</p>
 		{/if}
 		{@render children()}
 	</main>
@@ -183,9 +177,6 @@
 		border: 1px solid var(--warn-line);
 		color: var(--warn-ink);
 		font-size: 13px;
-	}
-	.note code {
-		font-family: var(--mono);
 	}
 	.note.offline {
 		background: #142030;

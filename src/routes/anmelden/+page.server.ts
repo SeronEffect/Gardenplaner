@@ -1,6 +1,6 @@
 import { fail, redirect } from '@sveltejs/kit';
 import { eq } from 'drizzle-orm';
-import { LoginThrottle, SESSION_COOKIE, SESSION_DAYS, createSession, verifyPassword } from '#lib/server/auth.ts';
+import { LoginThrottle, setSessionCookie, verifyPassword } from '#lib/server/auth.ts';
 import { db } from '#lib/server/db/index.ts';
 import * as t from '#lib/server/db/schema.ts';
 import type { Actions, PageServerLoad } from './$types';
@@ -31,13 +31,7 @@ export const actions: Actions = {
 			return fail(400, { error: 'Falsches Passwort.' });
 		}
 		throttle.succeed(ip);
-		cookies.set(SESSION_COOKIE, createSession(s.hash), {
-			path: '/',
-			httpOnly: true,
-			sameSite: 'lax',
-			secure: url.protocol === 'https:',
-			maxAge: SESSION_DAYS * 86_400
-		});
+		setSessionCookie(cookies, s.hash, url);
 		redirect(303, target(url));
 	}
 };

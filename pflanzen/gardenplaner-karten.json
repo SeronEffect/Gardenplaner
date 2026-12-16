@@ -1,0 +1,5109 @@
+{
+	"$schema": "./pflanzenpaket.schema.json",
+	"format": 1,
+	"name": "Gardenplaner-Kartenpaket",
+	"version": "2026.12.16",
+	"license": "CC-BY-NC-SA-4.0",
+	"families": [
+		{
+			"slug": "nachtschatten",
+			"nameDe": "Nachtschattengewächse",
+			"nameLat": "Solanaceae",
+			"rotationPauseYears": 3
+		},
+		{
+			"slug": "kuerbis",
+			"nameDe": "Kürbisgewächse",
+			"nameLat": "Cucurbitaceae",
+			"rotationPauseYears": 4,
+			"sourceRef": "Plantura"
+		},
+		{
+			"slug": "korbbluetler",
+			"nameDe": "Korbblütler",
+			"nameLat": "Asteraceae",
+			"rotationPauseYears": 3
+		},
+		{
+			"slug": "kreuzbluetler",
+			"nameDe": "Kreuzblütler",
+			"nameLat": "Brassicaceae",
+			"rotationPauseYears": 4,
+			"sourceRef": "selbst"
+		},
+		{
+			"slug": "lauch",
+			"nameDe": "Lauchgewächse",
+			"nameLat": "Amaryllidaceae",
+			"rotationPauseYears": 3
+		},
+		{
+			"slug": "doldenbluetler",
+			"nameDe": "Doldenblütler",
+			"nameLat": "Apiaceae",
+			"rotationPauseYears": 3
+		},
+		{
+			"slug": "rosen",
+			"nameDe": "Rosengewächse",
+			"nameLat": "Rosaceae",
+			"rotationPauseYears": 4
+		},
+		{
+			"slug": "raublatt",
+			"nameDe": "Raublattgewächse",
+			"nameLat": "Boraginaceae",
+			"rotationPauseYears": 3
+		},
+		{
+			"slug": "huelsenfruechtler",
+			"nameDe": "Hülsenfrüchtler",
+			"nameLat": "Fabaceae",
+			"rotationPauseYears": 4
+		},
+		{
+			"slug": "fuchsschwanz",
+			"nameDe": "Fuchsschwanzgewächse",
+			"nameLat": "Amaranthaceae",
+			"rotationPauseYears": 3
+		},
+		{
+			"slug": "knoeterich",
+			"nameDe": "Knöterichgewächse",
+			"nameLat": "Polygonaceae",
+			"rotationPauseYears": 3
+		},
+		{
+			"slug": "lippenbluetler",
+			"nameDe": "Lippenblütler",
+			"nameLat": "Lamiaceae",
+			"rotationPauseYears": 3
+		},
+		{
+			"slug": "stachelbeer",
+			"nameDe": "Stachelbeergewächse",
+			"nameLat": "Grossulariaceae",
+			"rotationPauseYears": 3
+		},
+		{
+			"slug": "heidekraut",
+			"nameDe": "Heidekrautgewächse",
+			"nameLat": "Ericaceae",
+			"rotationPauseYears": 3
+		},
+		{
+			"slug": "kapuzinerkresse",
+			"nameDe": "Kapuzinerkressengewächse",
+			"nameLat": "Tropaeolaceae",
+			"rotationPauseYears": 3
+		}
+	],
+	"species": [
+		{
+			"slug": "tomate",
+			"minTempC": 5,
+			"nameDe": "Tomate",
+			"nameLat": "Solanum lycopersicum",
+			"family": "nachtschatten",
+			"feedingType": "HEAVY",
+			"lifecycle": "ANNUAL",
+			"rowSpacingCm": 60,
+			"inRowSpacingCm": 60,
+			"toxicityLevel": "CAUTION",
+			"toxicityDe": "Blätter, Stängel und unreife grüne Früchte enthalten Solanin und Tomatin – nur reife Früchte essen. Der grüne Stielansatz ist laut BZfE unbedenklich. Für Hunde und Katzen sind die grünen Pflanzenteile giftig.",
+			"careDe": "Vorziehen bei 20–22 °C, nach dem Pikieren kühler und hell. Ab Mitte Mai ins Freiland, ins Gewächshaus ab Ende April. Wöchentlich ausgeizen und aufbinden.",
+			"storageDe": "Nicht in den Kühlschrank (Aromaverlust). Getrennt von anderem Obst und Gemüse lagern – Tomaten geben Ethylen ab. Grüne Früchte vor dem Frost ernten und warm nachreifen lassen.",
+			"outdoor": true,
+			"greenhouse": true,
+			"germTempMinC": 20,
+			"germTempMaxC": 22,
+			"heightMinCm": 150,
+			"heightMaxCm": 200,
+			"wikiTitle": "Tomate",
+			"sourceRef": "BZfE, Plantura, Oekotest, VZ, BMLUK, Keimzeit",
+			"routes": [
+				{
+					"slug": "freiland",
+					"nameDe": "Vorkultur Fensterbank → Freiland",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "PRESOW",
+							"location": "WINDOWSILL",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -61,
+							"offsetEndDays": -30,
+							"labelDe": "Tomaten auf der Fensterbank säen",
+							"sourceRef": "BZfE"
+						},
+						{
+							"type": "PRICK_OUT",
+							"location": "WINDOWSILL",
+							"anchor": "PREV_STEP",
+							"offsetStartDays": 14,
+							"offsetEndDays": 21,
+							"labelDe": "Tomaten pikieren",
+							"sourceRef": "Praxis"
+						},
+						{
+							"type": "HARDEN_OFF",
+							"location": "WINDOWSILL",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -14,
+							"offsetEndDays": -1,
+							"labelDe": "Tomaten abhärten (tagsüber raus)",
+							"sourceRef": "Praxis"
+						},
+						{
+							"type": "PLANT_OUT",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": 0,
+							"offsetEndDays": 21,
+							"labelDe": "Tomaten auspflanzen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "CARE",
+							"location": "BED",
+							"anchor": "PLANTING_START",
+							"offsetStartDays": 14,
+							"offsetEndDays": 14,
+							"labelDe": "Tomaten ausgeizen und aufbinden",
+							"sourceRef": "Praxis",
+							"repeatEveryDays": 7
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "FIRST_FROST",
+							"offsetStartDays": -75,
+							"offsetEndDays": 16,
+							"labelDe": "Tomaten ernten",
+							"sourceRef": "BZfE",
+							"isPlantingEnd": true
+						}
+					]
+				},
+				{
+					"slug": "gewaechshaus",
+					"nameDe": "Vorkultur Fensterbank → Gewächshaus",
+					"steps": [
+						{
+							"type": "PRESOW",
+							"location": "WINDOWSILL",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -75,
+							"offsetEndDays": -44,
+							"labelDe": "Tomaten für das Gewächshaus säen",
+							"sourceRef": "BZfE"
+						},
+						{
+							"type": "PRICK_OUT",
+							"location": "WINDOWSILL",
+							"anchor": "PREV_STEP",
+							"offsetStartDays": 14,
+							"offsetEndDays": 21,
+							"labelDe": "Tomaten pikieren",
+							"sourceRef": "Praxis"
+						},
+						{
+							"type": "PLANT_OUT",
+							"location": "GREENHOUSE",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -20,
+							"offsetEndDays": 0,
+							"labelDe": "Tomaten ins Gewächshaus pflanzen",
+							"sourceRef": "Plantura",
+							"isPlantingStart": true
+						},
+						{
+							"type": "CARE",
+							"location": "GREENHOUSE",
+							"anchor": "PLANTING_START",
+							"offsetStartDays": 14,
+							"offsetEndDays": 14,
+							"labelDe": "Tomaten ausgeizen und aufbinden",
+							"sourceRef": "Praxis",
+							"repeatEveryDays": 7
+						},
+						{
+							"type": "HARVEST",
+							"location": "GREENHOUSE",
+							"anchor": "FIRST_FROST",
+							"offsetStartDays": -92,
+							"offsetEndDays": 16,
+							"labelDe": "Tomaten ernten",
+							"sourceRef": "Plantura",
+							"isPlantingEnd": true
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "gurke",
+			"minTempC": 8,
+			"nameDe": "Gurke",
+			"nameLat": "Cucumis sativus",
+			"family": "kuerbis",
+			"feedingType": "HEAVY",
+			"lifecycle": "ANNUAL",
+			"rowSpacingCm": 150,
+			"inRowSpacingCm": 40,
+			"careDe": "Keimt bei 20–22 °C; Vorkultur nur 3–4 Wochen. Frostempfindlich – erst nach den Eisheiligen ins Freiland. Im Gewächshaus aufrecht ziehen, mindestens 30 cm Abstand in der Reihe.",
+			"storageDe": "Kälteempfindlich – nicht in den Kühlschrank, nur bei großer Hitze für 1–3 Tage. Ethylenempfindlich: nicht neben Tomaten oder Äpfeln lagern.",
+			"outdoor": true,
+			"greenhouse": true,
+			"germTempMinC": 20,
+			"germTempMaxC": 24,
+			"minSoilTempSowC": 14,
+			"heightMinCm": 100,
+			"heightMaxCm": 200,
+			"wikiTitle": "Gurke",
+			"sourceRef": "BZfE, Plantura, toom, Utopia, Oekotest, VZ, BMLUK, Gartenjournal",
+			"routes": [
+				{
+					"slug": "vorkultur",
+					"nameDe": "Vorkultur Fensterbank → Freiland",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "PRESOW",
+							"location": "WINDOWSILL",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -44,
+							"offsetEndDays": -25,
+							"labelDe": "Gurken auf der Fensterbank säen",
+							"sourceRef": "Plantura"
+						},
+						{
+							"type": "PLANT_OUT",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": 0,
+							"offsetEndDays": 16,
+							"labelDe": "Gurken auspflanzen",
+							"sourceRef": "BZfE, toom",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": 31,
+							"offsetEndDays": 138,
+							"labelDe": "Gurken ernten",
+							"sourceRef": "BZfE",
+							"isPlantingEnd": true
+						}
+					]
+				},
+				{
+					"slug": "direktsaat",
+					"nameDe": "Direktsaat Freiland",
+					"steps": [
+						{
+							"type": "DIRECT_SOW",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": 0,
+							"offsetEndDays": 26,
+							"labelDe": "Gurken ins Beet säen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": 47,
+							"offsetEndDays": 138,
+							"labelDe": "Gurken ernten",
+							"sourceRef": "BZfE, toom",
+							"isPlantingEnd": true
+						}
+					]
+				},
+				{
+					"slug": "gewaechshaus",
+					"nameDe": "Vorkultur Fensterbank → Gewächshaus",
+					"steps": [
+						{
+							"type": "PRESOW",
+							"location": "WINDOWSILL",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -44,
+							"offsetEndDays": -30,
+							"labelDe": "Gurken für das Gewächshaus säen",
+							"sourceRef": "Plantura"
+						},
+						{
+							"type": "PLANT_OUT",
+							"location": "GREENHOUSE",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -14,
+							"offsetEndDays": 0,
+							"labelDe": "Gurken ins Gewächshaus pflanzen",
+							"sourceRef": "Utopia, toom",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "GREENHOUSE",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": 31,
+							"offsetEndDays": 138,
+							"labelDe": "Gurken ernten",
+							"sourceRef": "BZfE",
+							"isPlantingEnd": true
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "salat",
+			"nameDe": "Salat",
+			"nameLat": "Lactuca sativa",
+			"family": "korbbluetler",
+			"feedingType": "LIGHT",
+			"lifecycle": "ANNUAL",
+			"rowSpacingCm": 30,
+			"inRowSpacingCm": 25,
+			"careDe": "Kopf- und Pflücksalat. Für eine durchgehende Ernte alle 3 Wochen neu säen oder pflanzen.",
+			"storageDe": "Im Gemüsefach des Kühlschranks lagern und rasch verbrauchen. Nicht neben Tomaten lagern (ethylenempfindlich).",
+			"outdoor": true,
+			"heightMinCm": 20,
+			"heightMaxCm": 30,
+			"wikiTitle": "Gartensalat",
+			"sourceRef": "BZfE, Oekotest, Praxis",
+			"routes": [
+				{
+					"slug": "direktsaat",
+					"nameDe": "Direktsaat",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "DIRECT_SOW",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -51,
+							"offsetEndDays": 77,
+							"labelDe": "Salat säen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "PREV_STEP",
+							"offsetStartDays": 45,
+							"offsetEndDays": 60,
+							"labelDe": "Salat ernten",
+							"sourceRef": "BZfE",
+							"isPlantingEnd": true
+						}
+					]
+				},
+				{
+					"slug": "vorkultur",
+					"nameDe": "Vorkultur → Pflanzung",
+					"steps": [
+						{
+							"type": "PRESOW",
+							"location": "WINDOWSILL",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -75,
+							"offsetEndDays": 61,
+							"labelDe": "Salat vorziehen",
+							"sourceRef": "BZfE"
+						},
+						{
+							"type": "PLANT_OUT",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -44,
+							"offsetEndDays": 92,
+							"labelDe": "Salat pflanzen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "PREV_STEP",
+							"offsetStartDays": 45,
+							"offsetEndDays": 60,
+							"labelDe": "Salat ernten",
+							"sourceRef": "BZfE",
+							"isPlantingEnd": true
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "radieschen",
+			"nameDe": "Radieschen",
+			"nameLat": "Raphanus sativus var. sativus",
+			"family": "kreuzbluetler",
+			"feedingType": "LIGHT",
+			"lifecycle": "ANNUAL",
+			"rowSpacingCm": 10,
+			"inRowSpacingCm": 5,
+			"careDe": "Aussaat im Februar nur unter Abdeckung. Alle 2–3 Wochen nachsäen.",
+			"storageDe": "Grün abschneiden und im Kühlschrank lagern.",
+			"outdoor": true,
+			"heightMinCm": 10,
+			"heightMaxCm": 20,
+			"wikiTitle": "Radieschen",
+			"sourceRef": "BZfE, VZ, Praxis",
+			"routes": [
+				{
+					"slug": "direktsaat",
+					"nameDe": "Direktsaat",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "DIRECT_SOW",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -89,
+							"offsetEndDays": 92,
+							"labelDe": "Radieschen säen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -20,
+							"offsetEndDays": 138,
+							"labelDe": "Radieschen ernten",
+							"sourceRef": "BZfE",
+							"isPlantingEnd": true
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "zwiebel",
+			"nameDe": "Zwiebel",
+			"nameLat": "Allium cepa",
+			"family": "lauch",
+			"feedingType": "LIGHT",
+			"lifecycle": "ANNUAL",
+			"rowSpacingCm": 25,
+			"inRowSpacingCm": 10,
+			"toxicityLevel": "CAUTION",
+			"toxicityDe": "Für Hunde und Katzen giftig: Schwefelverbindungen zerstören die roten Blutkörperchen (hämolytische Anämie). Für Menschen unbedenklich.",
+			"careDe": "Steckzwiebeln 25 × 10 cm, Säzwiebeln 25 × 8 cm. Erntereif, wenn das Laub umfällt.",
+			"storageDe": "Nach der Ernte einige Tage abtrocknen lassen, dann kühl, trocken und dunkel lagern.",
+			"defaultSourcing": "SETS",
+			"outdoor": true,
+			"heightMinCm": 30,
+			"heightMaxCm": 60,
+			"wikiTitle": "Zwiebel",
+			"sourceRef": "BZfE, TFA, Praxis",
+			"routes": [
+				{
+					"slug": "steckzwiebel",
+					"nameDe": "Steckzwiebeln",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "PLANT_OUT",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -75,
+							"offsetEndDays": -15,
+							"labelDe": "Steckzwiebeln setzen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": 47,
+							"offsetEndDays": 108,
+							"labelDe": "Zwiebeln ernten",
+							"sourceRef": "BZfE",
+							"isPlantingEnd": true
+						}
+					]
+				},
+				{
+					"slug": "saat",
+					"nameDe": "Direktsaat",
+					"steps": [
+						{
+							"type": "DIRECT_SOW",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -75,
+							"offsetEndDays": -40,
+							"labelDe": "Zwiebeln säen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": 92,
+							"offsetEndDays": 138,
+							"labelDe": "Zwiebeln ernten",
+							"sourceRef": "BZfE",
+							"isPlantingEnd": true
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "moehre",
+			"nameDe": "Karotte",
+			"nameLat": "Daucus carota subsp. sativus",
+			"family": "doldenbluetler",
+			"feedingType": "MEDIUM",
+			"lifecycle": "ANNUAL",
+			"rowSpacingCm": 25,
+			"inRowSpacingCm": 4,
+			"careDe": "Frühe Sorten 25 × 4 cm, Lagermöhren 25 × 7 cm.",
+			"storageDe": "Grün abschneiden und kühl lagern. Nicht neben Tomaten oder Äpfeln lagern – sonst werden sie bitter.",
+			"outdoor": true,
+			"heightMinCm": 30,
+			"heightMaxCm": 50,
+			"wikiTitle": "Möhre",
+			"sourceRef": "BZfE, VZ, BMLUK, Praxis",
+			"routes": [
+				{
+					"slug": "frueh",
+					"nameDe": "Frühe Karotten",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "DIRECT_SOW",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -75,
+							"offsetEndDays": 61,
+							"labelDe": "Karotten säen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "PREV_STEP",
+							"offsetStartDays": 90,
+							"offsetEndDays": 105,
+							"labelDe": "Karotten ernten",
+							"sourceRef": "BZfE",
+							"isPlantingEnd": true
+						}
+					]
+				},
+				{
+					"slug": "lager",
+					"nameDe": "Lagerkarotten",
+					"steps": [
+						{
+							"type": "DIRECT_SOW",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -14,
+							"offsetEndDays": 51,
+							"labelDe": "Lagerkarotten säen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "PREV_STEP",
+							"offsetStartDays": 120,
+							"offsetEndDays": 120,
+							"labelDe": "Lagerkarotten ernten",
+							"sourceRef": "BZfE",
+							"isPlantingEnd": true
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "kartoffel",
+			"minTempC": 1,
+			"nameDe": "Kartoffel",
+			"nameLat": "Solanum tuberosum",
+			"family": "nachtschatten",
+			"feedingType": "HEAVY",
+			"lifecycle": "ANNUAL",
+			"rowSpacingCm": 60,
+			"inRowSpacingCm": 30,
+			"toxicityLevel": "TOXIC",
+			"toxicityDe": "Grüne Stellen, Keime und „Augen“ enthalten Solanin und Chaconin. Grüne oder stark keimende Knollen nicht essen, grüne Stellen und Augen großzügig entfernen (BfR).",
+			"careDe": "Vorkeimen etwa 6 Wochen vor dem Pflanzen, hell bei 10–15 °C. Pflanzen, wenn der Boden mindestens 7 °C hat. Anhäufeln, sobald die Pflanzen 10–15 cm hoch sind.",
+			"storageDe": "Kühl, dunkel und trocken lagern – nicht im Kühlschrank (kälteempfindlich).",
+			"defaultSourcing": "SETS",
+			"outdoor": true,
+			"minSoilTempSowC": 7,
+			"heightMinCm": 50,
+			"heightMaxCm": 80,
+			"setWeightG": 70,
+			"wikiTitle": "Kartoffel",
+			"sourceRef": "BZfE, Oekotest, toom, BfR, VZ, LWG, Praxis",
+			"routes": [
+				{
+					"slug": "frueh",
+					"nameDe": "Frühkartoffeln",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "PRESPROUT",
+							"location": "WINDOWSILL",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -89,
+							"offsetEndDays": -61,
+							"labelDe": "Frühkartoffeln vorkeimen",
+							"sourceRef": "Oekotest"
+						},
+						{
+							"type": "PLANT_OUT",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -30,
+							"offsetEndDays": 16,
+							"labelDe": "Kartoffeln legen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "CARE",
+							"location": "BED",
+							"anchor": "PLANTING_START",
+							"offsetStartDays": 21,
+							"offsetEndDays": 35,
+							"labelDe": "Kartoffeln anhäufeln",
+							"sourceRef": "toom",
+							"repeatEveryDays": 14
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": 41,
+							"offsetEndDays": 77,
+							"labelDe": "Frühkartoffeln ernten",
+							"sourceRef": "BZfE",
+							"isPlantingEnd": true
+						}
+					]
+				},
+				{
+					"slug": "lager",
+					"nameDe": "Lagerkartoffeln",
+					"steps": [
+						{
+							"type": "PRESPROUT",
+							"location": "WINDOWSILL",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -75,
+							"offsetEndDays": -44,
+							"labelDe": "Lagerkartoffeln vorkeimen",
+							"sourceRef": "Oekotest"
+						},
+						{
+							"type": "PLANT_OUT",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -30,
+							"offsetEndDays": 16,
+							"labelDe": "Kartoffeln legen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "CARE",
+							"location": "BED",
+							"anchor": "PLANTING_START",
+							"offsetStartDays": 21,
+							"offsetEndDays": 35,
+							"labelDe": "Kartoffeln anhäufeln",
+							"sourceRef": "toom",
+							"repeatEveryDays": 14
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": 92,
+							"offsetEndDays": 138,
+							"labelDe": "Lagerkartoffeln ernten",
+							"sourceRef": "BZfE",
+							"isPlantingEnd": true
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "erdbeere",
+			"nameDe": "Erdbeere",
+			"nameLat": "Fragaria × ananassa",
+			"family": "rosen",
+			"feedingType": "MEDIUM",
+			"lifecycle": "PERENNIAL",
+			"lifespanYears": 4,
+			"rowSpacingCm": 90,
+			"inRowSpacingCm": 30,
+			"careDe": "Bleibt 3–4 Jahre am Standort. Vor der Ernte Stroh unterlegen, nach der Ernte Ausläufer entfernen.",
+			"storageDe": "Kaum lagerfähig: ungewaschen kühl lagern und schnell verbrauchen oder einfrieren.",
+			"defaultSourcing": "SEEDLING",
+			"outdoor": true,
+			"heightMinCm": 15,
+			"heightMaxCm": 30,
+			"wikiTitle": "Gartenerdbeere",
+			"sourceRef": "BZfE, Praxis",
+			"routes": [
+				{
+					"slug": "pflanzung",
+					"nameDe": "Pflanzung im Sommer",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "PLANT_OUT",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "07-01",
+							"offsetStartDays": 0,
+							"offsetEndDays": 61,
+							"labelDe": "Erdbeeren pflanzen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "CARE",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "05-01",
+							"offsetStartDays": 0,
+							"offsetEndDays": 30,
+							"labelDe": "Stroh unter die Erdbeeren legen",
+							"sourceRef": "Praxis"
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "06-01",
+							"offsetStartDays": 0,
+							"offsetEndDays": 60,
+							"labelDe": "Erdbeeren ernten",
+							"sourceRef": "BZfE"
+						},
+						{
+							"type": "CARE",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "08-01",
+							"offsetStartDays": 0,
+							"offsetEndDays": 30,
+							"labelDe": "Erdbeeren: Ausläufer entfernen",
+							"sourceRef": "Praxis"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "himbeere",
+			"nameDe": "Himbeere (Herbst)",
+			"nameLat": "Rubus idaeus",
+			"family": "rosen",
+			"feedingType": "MEDIUM",
+			"lifecycle": "PERENNIAL",
+			"lifespanYears": 10,
+			"rowSpacingCm": 200,
+			"inRowSpacingCm": 40,
+			"toxicityLevel": "NONE",
+			"toxicityDe": "Alle Pflanzenteile unbedenklich, auch für Haustiere. Die Blätter werden als Tee genutzt.",
+			"careDe": "Dauerkultur am Drahtspalier. Im Spätwinter alle Ruten bodennah abschneiden. Im März/April 100–120 g organischen Beerendünger je laufenden Meter streuen, kalk- und chloridarm; nach der Ernte nicht mehr düngen (weiche, frostanfällige Triebe). Boden mit Laub oder Rasenschnitt mulchen.",
+			"storageDe": "Kaum lagerfähig: sofort verbrauchen oder einfrieren.",
+			"defaultSourcing": "SEEDLING",
+			"outdoor": true,
+			"heightMinCm": 150,
+			"heightMaxCm": 200,
+			"wikiTitle": "Himbeere",
+			"sourceRef": "BZfE, Praxis, NaturaDB, GJHimbeere",
+			"routes": [
+				{
+					"slug": "herbst",
+					"nameDe": "Pflanzung im Herbst",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "PLANT_OUT",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "10-01",
+							"offsetStartDays": 0,
+							"offsetEndDays": 60,
+							"labelDe": "Himbeeren (Herbst) pflanzen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "PRUNE",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "02-01",
+							"offsetStartDays": 0,
+							"offsetEndDays": 42,
+							"labelDe": "Himbeerruten bodennah abschneiden",
+							"sourceRef": "Praxis"
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "08-01",
+							"offsetStartDays": 0,
+							"offsetEndDays": 101,
+							"labelDe": "Himbeeren (Herbst) ernten",
+							"sourceRef": "BZfE"
+						}
+					]
+				},
+				{
+					"slug": "fruehjahr",
+					"nameDe": "Pflanzung im Frühjahr",
+					"steps": [
+						{
+							"type": "PLANT_OUT",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "05-01",
+							"offsetStartDays": 0,
+							"offsetEndDays": 60,
+							"labelDe": "Himbeeren (Herbst) pflanzen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "08-01",
+							"offsetStartDays": 0,
+							"offsetEndDays": 101,
+							"labelDe": "Himbeeren (Herbst) ernten",
+							"sourceRef": "BZfE"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "sommerhimbeere",
+			"nameDe": "Himbeere (Sommer)",
+			"nameLat": "Rubus idaeus",
+			"family": "rosen",
+			"feedingType": "MEDIUM",
+			"lifecycle": "PERENNIAL",
+			"lifespanYears": 10,
+			"rowSpacingCm": 200,
+			"inRowSpacingCm": 40,
+			"toxicityLevel": "NONE",
+			"toxicityDe": "Alle Pflanzenteile unbedenklich, auch für Haustiere. Die Blätter werden als Tee genutzt.",
+			"careDe": "Dauerkultur am Drahtspalier. Trägt an den Vorjahresruten: nach der Ernte nur die abgetragenen Ruten bodennah abschneiden, 8–10 kräftige Jungruten je Meter stehen lassen. Im März/April 100–120 g organischen Beerendünger je laufenden Meter, nach der Ernte eine kleinere zweite Gabe; kalk- und chloridarm. Boden mulchen.",
+			"storageDe": "Kaum lagerfähig: sofort verbrauchen oder einfrieren.",
+			"defaultSourcing": "SEEDLING",
+			"outdoor": true,
+			"heightMinCm": 150,
+			"heightMaxCm": 200,
+			"wikiTitle": "Himbeere",
+			"sourceRef": "BZfE, Praxis, NaturaDB, GJHimbeere",
+			"routes": [
+				{
+					"slug": "herbst",
+					"nameDe": "Pflanzung im Herbst",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "PLANT_OUT",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "10-01",
+							"offsetStartDays": 0,
+							"offsetEndDays": 60,
+							"labelDe": "Himbeeren (Sommer) pflanzen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "06-15",
+							"offsetStartDays": 0,
+							"offsetEndDays": 46,
+							"labelDe": "Himbeeren (Sommer) ernten",
+							"sourceRef": "Praxis"
+						},
+						{
+							"type": "PRUNE",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "08-01",
+							"offsetStartDays": 0,
+							"offsetEndDays": 30,
+							"labelDe": "Abgetragene Himbeerruten bodennah abschneiden",
+							"sourceRef": "Praxis"
+						}
+					]
+				},
+				{
+					"slug": "fruehjahr",
+					"nameDe": "Pflanzung im Frühjahr",
+					"steps": [
+						{
+							"type": "PLANT_OUT",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "03-01",
+							"offsetStartDays": 0,
+							"offsetEndDays": 60,
+							"labelDe": "Himbeeren (Sommer) pflanzen",
+							"sourceRef": "Praxis",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "06-15",
+							"offsetStartDays": 0,
+							"offsetEndDays": 46,
+							"labelDe": "Himbeeren (Sommer) ernten",
+							"sourceRef": "Praxis"
+						},
+						{
+							"type": "PRUNE",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "08-01",
+							"offsetStartDays": 0,
+							"offsetEndDays": 30,
+							"labelDe": "Abgetragene Himbeerruten bodennah abschneiden",
+							"sourceRef": "Praxis"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "schlehe",
+			"nameDe": "Schlehe",
+			"nameLat": "Prunus spinosa",
+			"family": "rosen",
+			"feedingType": "LIGHT",
+			"lifecycle": "PERENNIAL",
+			"lifespanYears": 30,
+			"rowSpacingCm": 150,
+			"inRowSpacingCm": 150,
+			"toxicityLevel": "CAUTION",
+			"toxicityDe": "Fruchtfleisch essbar. Kerne, Blätter und Rinde enthalten Amygdalin/Prunasin (Blausäure) – Kerne nicht zerbeißen, Hunde und Katzen von den Früchten fernhalten.",
+			"careDe": "Wildstrauch für Hecken, sehr anspruchslos. Bildet Wurzelausläufer bis 10 m – nur mit Wurzelsperre in Beetnähe pflanzen. Beim Pflanzen Kompost einarbeiten, danach kaum Düngerbedarf. Nach der Blüte auslichten, vorher auf Vogelnester prüfen. Langer Dorn: Handschuhe tragen.",
+			"storageDe": "Erst nach dem ersten Frost ernten oder vorher ein paar Tage einfrieren – dann milder. Zu Saft, Gelee oder Likör verarbeiten; Kerne nicht mitpressen.",
+			"defaultSourcing": "SEEDLING",
+			"outdoor": true,
+			"heightMinCm": 150,
+			"heightMaxCm": 250,
+			"wikiTitle": "Schlehdorn",
+			"sourceRef": "UtopiaSchlehe, NaturaDBSchlehe, CliniTox, GJSchlehe",
+			"routes": [
+				{
+					"slug": "herbst",
+					"nameDe": "Pflanzung im Herbst",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "PLANT_OUT",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "10-01",
+							"offsetStartDays": 0,
+							"offsetEndDays": 60,
+							"labelDe": "Schlehe pflanzen",
+							"sourceRef": "UtopiaSchlehe",
+							"isPlantingStart": true
+						},
+						{
+							"type": "PRUNE",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "04-15",
+							"offsetStartDays": 0,
+							"offsetEndDays": 46,
+							"labelDe": "Schlehe nach der Blüte auslichten",
+							"sourceRef": "UtopiaSchlehe"
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "10-15",
+							"offsetStartDays": 0,
+							"offsetEndDays": 61,
+							"labelDe": "Schlehen nach dem ersten Frost ernten",
+							"sourceRef": "GJSchlehe"
+						}
+					]
+				},
+				{
+					"slug": "fruehjahr",
+					"nameDe": "Pflanzung im Frühjahr (Container)",
+					"steps": [
+						{
+							"type": "PLANT_OUT",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "03-01",
+							"offsetStartDays": 0,
+							"offsetEndDays": 60,
+							"labelDe": "Schlehe pflanzen",
+							"sourceRef": "UtopiaSchlehe",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "10-15",
+							"offsetStartDays": 0,
+							"offsetEndDays": 61,
+							"labelDe": "Schlehen nach dem ersten Frost ernten",
+							"sourceRef": "GJSchlehe"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "paprika",
+			"minTempC": 8,
+			"nameDe": "Paprika",
+			"nameLat": "Capsicum annuum",
+			"family": "nachtschatten",
+			"feedingType": "HEAVY",
+			"lifecycle": "ANNUAL",
+			"rowSpacingCm": 40,
+			"inRowSpacingCm": 40,
+			"careDe": "Keimt bei 25–28 °C, sehr hell stellen. Pikieren, sobald das zweite Blattpaar da ist.",
+			"storageDe": "Kälteempfindlich – nicht in den Kühlschrank.",
+			"outdoor": true,
+			"greenhouse": true,
+			"germTempMinC": 25,
+			"germTempMaxC": 28,
+			"heightMinCm": 50,
+			"heightMaxCm": 100,
+			"wikiTitle": "Paprika",
+			"sourceRef": "BZfE, Utopia, VZ, Praxis",
+			"routes": [
+				{
+					"slug": "gewaechshaus",
+					"nameDe": "Vorkultur Fensterbank → Gewächshaus",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "PRESOW",
+							"location": "WINDOWSILL",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -75,
+							"offsetEndDays": -61,
+							"labelDe": "Paprika auf der Fensterbank säen",
+							"sourceRef": "BZfE, Utopia"
+						},
+						{
+							"type": "PRICK_OUT",
+							"location": "WINDOWSILL",
+							"anchor": "PREV_STEP",
+							"offsetStartDays": 21,
+							"offsetEndDays": 28,
+							"labelDe": "Paprika pikieren",
+							"sourceRef": "Utopia"
+						},
+						{
+							"type": "PLANT_OUT",
+							"location": "GREENHOUSE",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -20,
+							"offsetEndDays": 0,
+							"labelDe": "Paprika ins Gewächshaus pflanzen",
+							"sourceRef": "Plantura",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "GREENHOUSE",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": 71,
+							"offsetEndDays": 138,
+							"labelDe": "Paprika ernten",
+							"sourceRef": "BZfE, Utopia",
+							"isPlantingEnd": true
+						}
+					]
+				},
+				{
+					"slug": "freiland",
+					"nameDe": "Vorkultur Fensterbank → Freiland",
+					"steps": [
+						{
+							"type": "PRESOW",
+							"location": "WINDOWSILL",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -75,
+							"offsetEndDays": -61,
+							"labelDe": "Paprika auf der Fensterbank säen",
+							"sourceRef": "BZfE, Utopia"
+						},
+						{
+							"type": "PRICK_OUT",
+							"location": "WINDOWSILL",
+							"anchor": "PREV_STEP",
+							"offsetStartDays": 21,
+							"offsetEndDays": 28,
+							"labelDe": "Paprika pikieren",
+							"sourceRef": "Utopia"
+						},
+						{
+							"type": "HARDEN_OFF",
+							"location": "WINDOWSILL",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -14,
+							"offsetEndDays": -1,
+							"labelDe": "Paprika abhärten",
+							"sourceRef": "Praxis"
+						},
+						{
+							"type": "PLANT_OUT",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": 0,
+							"offsetEndDays": 21,
+							"labelDe": "Paprika auspflanzen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": 71,
+							"offsetEndDays": 138,
+							"labelDe": "Paprika ernten",
+							"sourceRef": "BZfE",
+							"isPlantingEnd": true
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "chili",
+			"minTempC": 8,
+			"nameDe": "Chili",
+			"nameLat": "Capsicum spp.",
+			"family": "nachtschatten",
+			"feedingType": "HEAVY",
+			"lifecycle": "ANNUAL",
+			"rowSpacingCm": 40,
+			"inRowSpacingCm": 40,
+			"toxicityLevel": "CAUTION",
+			"toxicityDe": "Capsaicin reizt Haut, Augen und Schleimhäute – beim Schneiden Handschuhe tragen.",
+			"careDe": "Sehr lange Entwicklungszeit (oft über 100 Tage bis zur Ernte): früh säen, bei 25–28 °C keimen lassen, viel Licht.",
+			"storageDe": "Trocknen, einlegen oder einfrieren.",
+			"outdoor": true,
+			"greenhouse": true,
+			"germTempMinC": 25,
+			"germTempMaxC": 28,
+			"heightMinCm": 50,
+			"heightMaxCm": 100,
+			"wikiTitle": "Chili",
+			"sourceRef": "Plantura, Utopia, Praxis",
+			"routes": [
+				{
+					"slug": "gewaechshaus",
+					"nameDe": "Vorkultur Fensterbank → Gewächshaus",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "PRESOW",
+							"location": "WINDOWSILL",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -120,
+							"offsetEndDays": -76,
+							"labelDe": "Chili auf der Fensterbank säen",
+							"sourceRef": "Plantura, Utopia"
+						},
+						{
+							"type": "PRICK_OUT",
+							"location": "WINDOWSILL",
+							"anchor": "PREV_STEP",
+							"offsetStartDays": 21,
+							"offsetEndDays": 28,
+							"labelDe": "Chili pikieren",
+							"sourceRef": "Utopia"
+						},
+						{
+							"type": "PLANT_OUT",
+							"location": "GREENHOUSE",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -30,
+							"offsetEndDays": 0,
+							"labelDe": "Chili ins Gewächshaus pflanzen",
+							"sourceRef": "Plantura",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "GREENHOUSE",
+							"anchor": "FIRST_FROST",
+							"offsetStartDays": -75,
+							"offsetEndDays": 16,
+							"labelDe": "Chili ernten",
+							"sourceRef": "Plantura",
+							"isPlantingEnd": true
+						}
+					]
+				},
+				{
+					"slug": "freiland",
+					"nameDe": "Vorkultur Fensterbank → Freiland",
+					"steps": [
+						{
+							"type": "PRESOW",
+							"location": "WINDOWSILL",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -120,
+							"offsetEndDays": -76,
+							"labelDe": "Chili auf der Fensterbank säen",
+							"sourceRef": "Plantura, Utopia"
+						},
+						{
+							"type": "PRICK_OUT",
+							"location": "WINDOWSILL",
+							"anchor": "PREV_STEP",
+							"offsetStartDays": 21,
+							"offsetEndDays": 28,
+							"labelDe": "Chili pikieren",
+							"sourceRef": "Utopia"
+						},
+						{
+							"type": "PLANT_OUT",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": 0,
+							"offsetEndDays": 21,
+							"labelDe": "Chili auspflanzen",
+							"sourceRef": "Plantura",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "FIRST_FROST",
+							"offsetStartDays": -75,
+							"offsetEndDays": 0,
+							"labelDe": "Chili ernten",
+							"sourceRef": "Plantura",
+							"isPlantingEnd": true
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "phacelia",
+			"nameDe": "Phacelia",
+			"nameLat": "Phacelia tanacetifolia",
+			"family": "raublatt",
+			"feedingType": "NONE",
+			"lifecycle": "ANNUAL",
+			"careDe": "Gründüngung und Bienenweide, mit keiner Gemüsefamilie verwandt – passt in jede Fruchtfolge. Etwa 5 g/m². Friert im Winter ab, Reste liegen lassen.",
+			"isGreenManure": true,
+			"outdoor": true,
+			"heightMinCm": 60,
+			"heightMaxCm": 80,
+			"wikiTitle": "Rainfarn-Phazelie",
+			"sourceRef": "BayWa, Praxis",
+			"routes": [
+				{
+					"slug": "spaetsommer",
+					"nameDe": "Gründüngung nach der Ernte",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "DIRECT_SOW",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": 78,
+							"offsetEndDays": 138,
+							"labelDe": "Phacelia als Gründüngung säen",
+							"sourceRef": "BayWa",
+							"isPlantingStart": true
+						},
+						{
+							"type": "CLEAR",
+							"location": "BED",
+							"anchor": "FIRST_FROST",
+							"offsetStartDays": 17,
+							"offsetEndDays": 77,
+							"labelDe": "Phacelia abfrieren lassen, Reste liegen lassen",
+							"sourceRef": "Praxis",
+							"isPlantingEnd": true
+						}
+					]
+				},
+				{
+					"slug": "fruehjahr",
+					"nameDe": "Frühjahrssaat",
+					"steps": [
+						{
+							"type": "DIRECT_SOW",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -44,
+							"offsetEndDays": 16,
+							"labelDe": "Phacelia säen",
+							"sourceRef": "BayWa",
+							"isPlantingStart": true
+						},
+						{
+							"type": "CLEAR",
+							"location": "BED",
+							"anchor": "PREV_STEP",
+							"offsetStartDays": 56,
+							"offsetEndDays": 70,
+							"labelDe": "Phacelia nach der Blüte umknicken",
+							"sourceRef": "Praxis",
+							"isPlantingEnd": true
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "gelbsenf",
+			"nameDe": "Gelbsenf",
+			"nameLat": "Sinapis alba",
+			"family": "kreuzbluetler",
+			"feedingType": "NONE",
+			"lifecycle": "ANNUAL",
+			"careDe": "Schnelle Gründüngung (4–5 Wochen). Kreuzblütler: nicht säen, wenn in den letzten 3 Jahren Radieschen oder Kohl im Beet standen (Kohlhernie). Friert im Winter ab.",
+			"isGreenManure": true,
+			"outdoor": true,
+			"heightMinCm": 60,
+			"heightMaxCm": 120,
+			"wikiTitle": "Weißer Senf",
+			"sourceRef": "selbst, Praxis",
+			"routes": [
+				{
+					"slug": "herbst",
+					"nameDe": "Gründüngung nach der Ernte",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "DIRECT_SOW",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": 78,
+							"offsetEndDays": 143,
+							"labelDe": "Gelbsenf als Gründüngung säen",
+							"sourceRef": "selbst",
+							"isPlantingStart": true
+						},
+						{
+							"type": "CLEAR",
+							"location": "BED",
+							"anchor": "FIRST_FROST",
+							"offsetStartDays": 31,
+							"offsetEndDays": 77,
+							"labelDe": "Gelbsenf abfrieren lassen, Reste liegen lassen",
+							"sourceRef": "selbst",
+							"isPlantingEnd": true
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "zucchini",
+			"minTempC": 5,
+			"nameDe": "Zucchini",
+			"nameLat": "Cucurbita pepo subsp. pepo",
+			"family": "kuerbis",
+			"feedingType": "HEAVY",
+			"lifecycle": "ANNUAL",
+			"rowSpacingCm": 140,
+			"inRowSpacingCm": 140,
+			"toxicityLevel": "CAUTION",
+			"toxicityDe": "Bitter schmeckende Früchte nicht essen: Cucurbitine können schwere Magen-Darm-Vergiftungen auslösen (v. a. nach Rückkreuzung mit Zierkürbis).",
+			"careDe": "Frostempfindlich, erst nach den Eisheiligen auspflanzen. Früchte mit 15–20 cm ernten, dann trägt die Pflanze weiter. Kompost 4–5 l/m² vor dem Pflanzen, ab Fruchtansatz alle 2 Wochen nachdüngen. Düngung: Kompost 4–5 l/m² vor dem Pflanzen, ab Fruchtansatz alle 2 Wochen flüssig nachdüngen.",
+			"storageDe": "Im Kühlschrank etwa eine Woche haltbar. Nicht neben Tomaten oder Äpfeln lagern (ethylenempfindlich).",
+			"defaultSourcing": "SEED",
+			"outdoor": true,
+			"heightMinCm": 50,
+			"heightMaxCm": 80,
+			"wikiTitle": "Zucchini",
+			"sourceRef": "BZfE, Praxis",
+			"routes": [
+				{
+					"slug": "vorkultur",
+					"nameDe": "Vorkultur → Pflanzung",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "PRESOW",
+							"location": "WINDOWSILL",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -30,
+							"offsetEndDays": -10,
+							"labelDe": "Zucchini vorziehen",
+							"sourceRef": "BZfE"
+						},
+						{
+							"type": "PLANT_OUT",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": 0,
+							"offsetEndDays": 26,
+							"labelDe": "Zucchini auspflanzen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": 47,
+							"offsetEndDays": 138,
+							"labelDe": "Zucchini ernten",
+							"sourceRef": "BZfE",
+							"isPlantingEnd": true
+						}
+					]
+				},
+				{
+					"slug": "direktsaat",
+					"nameDe": "Direktsaat",
+					"steps": [
+						{
+							"type": "DIRECT_SOW",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": 0,
+							"offsetEndDays": 26,
+							"labelDe": "Zucchini ins Beet säen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": 61,
+							"offsetEndDays": 138,
+							"labelDe": "Zucchini ernten",
+							"sourceRef": "BZfE",
+							"isPlantingEnd": true
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "kuerbis",
+			"minTempC": 5,
+			"nameDe": "Kürbis",
+			"nameLat": "Cucurbita maxima",
+			"family": "kuerbis",
+			"feedingType": "HEAVY",
+			"lifecycle": "ANNUAL",
+			"rowSpacingCm": 150,
+			"inRowSpacingCm": 150,
+			"toxicityLevel": "CAUTION",
+			"toxicityDe": "Speisekürbis essbar; bitter schmeckende Früchte (Cucurbitine) nicht essen. Zierkürbisse sind giftig.",
+			"careDe": "Starkzehrer, gedeiht gut am Komposthaufen. Pro Pflanze 2–4 Früchte stehen lassen. Erntereif, wenn der Stiel verholzt und die Frucht hohl klingt. Düngung: Kompost 5–6 l/m² oder Mist vor dem Pflanzen, im Sommer 1–2× flüssig nachdüngen.",
+			"storageDe": "Einige Wochen bei 20 °C nachreifen lassen, dann kühl (10–15 °C) und trocken lagern – mehrere Monate haltbar.",
+			"defaultSourcing": "SEED",
+			"outdoor": true,
+			"heightMinCm": 30,
+			"heightMaxCm": 60,
+			"wikiTitle": "Riesen-Kürbis",
+			"sourceRef": "BZfE, Praxis",
+			"routes": [
+				{
+					"slug": "vorkultur",
+					"nameDe": "Vorkultur → Pflanzung",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "PRESOW",
+							"location": "WINDOWSILL",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -30,
+							"offsetEndDays": -10,
+							"labelDe": "Kürbis vorziehen",
+							"sourceRef": "BZfE"
+						},
+						{
+							"type": "PLANT_OUT",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": 0,
+							"offsetEndDays": 21,
+							"labelDe": "Kürbis auspflanzen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "FIRST_FROST",
+							"offsetStartDays": -51,
+							"offsetEndDays": -5,
+							"labelDe": "Kürbis vor dem ersten Frost ernten",
+							"sourceRef": "BZfE",
+							"isPlantingEnd": true
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "buschbohne",
+			"minTempC": 5,
+			"nameDe": "Buschbohne",
+			"nameLat": "Phaseolus vulgaris var. nanus",
+			"family": "huelsenfruechtler",
+			"feedingType": "LIGHT",
+			"lifecycle": "ANNUAL",
+			"rowSpacingCm": 45,
+			"inRowSpacingCm": 7,
+			"toxicityLevel": "CAUTION",
+			"toxicityDe": "Roh giftig (Phasin) – auch für Hunde und Katzen. Nur gekocht essen, mindestens 10 Minuten.",
+			"careDe": "Frostempfindlich, erst ab 10 °C Bodentemperatur säen. In Horsten oder Reihen, 2–3 cm tief. Bindet Stickstoff – kaum Dünger nötig. Düngung: Kaum nötig: bindet Stickstoff selbst; Kompost 1–2 l/m² genügt.",
+			"storageDe": "Frisch im Kühlschrank 2–3 Tage. Blanchiert einfrieren oder einkochen.",
+			"defaultSourcing": "SEED",
+			"outdoor": true,
+			"germTempMinC": 15,
+			"germTempMaxC": 25,
+			"minSoilTempSowC": 10,
+			"heightMinCm": 30,
+			"heightMaxCm": 50,
+			"wikiTitle": "Gartenbohne",
+			"sourceRef": "BZfE, Praxis",
+			"routes": [
+				{
+					"slug": "direktsaat",
+					"nameDe": "Direktsaat",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "DIRECT_SOW",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -5,
+							"offsetEndDays": 61,
+							"labelDe": "Buschbohnen säen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "PREV_STEP",
+							"offsetStartDays": 60,
+							"offsetEndDays": 90,
+							"labelDe": "Buschbohnen ernten",
+							"sourceRef": "BZfE",
+							"isPlantingEnd": true
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "stangenbohne",
+			"minTempC": 5,
+			"nameDe": "Stangenbohne",
+			"nameLat": "Phaseolus vulgaris var. vulgaris",
+			"family": "huelsenfruechtler",
+			"feedingType": "LIGHT",
+			"lifecycle": "ANNUAL",
+			"rowSpacingCm": 80,
+			"inRowSpacingCm": 80,
+			"toxicityLevel": "CAUTION",
+			"toxicityDe": "Roh giftig (Phasin) – auch für Hunde und Katzen. Nur gekocht essen, mindestens 10 Minuten.",
+			"careDe": "Je Stange 6–8 Bohnen im Kreis legen. Stangen 2,5 m hoch. Hohe Kultur an den Nordrand des Beetes setzen. Düngung: Kaum nötig: bindet Stickstoff selbst; Kompost 1–2 l/m² genügt.",
+			"storageDe": "Frisch im Kühlschrank 2–3 Tage. Blanchiert einfrieren oder einkochen.",
+			"defaultSourcing": "SEED",
+			"outdoor": true,
+			"germTempMinC": 15,
+			"germTempMaxC": 25,
+			"minSoilTempSowC": 10,
+			"heightMinCm": 200,
+			"heightMaxCm": 300,
+			"wikiTitle": "Gartenbohne",
+			"sourceRef": "BZfE, Praxis",
+			"routes": [
+				{
+					"slug": "direktsaat",
+					"nameDe": "Direktsaat",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "DIRECT_SOW",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": 0,
+							"offsetEndDays": 51,
+							"labelDe": "Stangenbohnen säen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "PREV_STEP",
+							"offsetStartDays": 70,
+							"offsetEndDays": 120,
+							"labelDe": "Stangenbohnen ernten",
+							"sourceRef": "BZfE",
+							"isPlantingEnd": true
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "erbse",
+			"nameDe": "Erbse",
+			"nameLat": "Pisum sativum",
+			"family": "huelsenfruechtler",
+			"feedingType": "LIGHT",
+			"lifecycle": "ANNUAL",
+			"rowSpacingCm": 40,
+			"inRowSpacingCm": 4,
+			"toxicityLevel": "NONE",
+			"toxicityDe": "Unbedenklich. Samen der Duftwicke (Zierpflanze) nicht verwechseln – die ist giftig.",
+			"careDe": "Verträgt leichten Frost. Erbsen sind mit sich selbst unverträglich: 4–5 Jahre Anbaupause. Düngung: Keine Düngung nötig, bindet Stickstoff; höchstens etwas Kompost.",
+			"storageDe": "Frisch rasch verbrauchen – der Zucker wird schnell zu Stärke. Blanchiert einfrieren.",
+			"defaultSourcing": "SEED",
+			"outdoor": true,
+			"heightMinCm": 50,
+			"heightMaxCm": 150,
+			"wikiTitle": "Erbse",
+			"sourceRef": "BZfE, Praxis",
+			"routes": [
+				{
+					"slug": "direktsaat",
+					"nameDe": "Direktsaat",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "DIRECT_SOW",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -61,
+							"offsetEndDays": 31,
+							"labelDe": "Erbsen säen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "PREV_STEP",
+							"offsetStartDays": 60,
+							"offsetEndDays": 90,
+							"labelDe": "Erbsen ernten",
+							"sourceRef": "BZfE",
+							"isPlantingEnd": true
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "kohlrabi",
+			"nameDe": "Kohlrabi",
+			"nameLat": "Brassica oleracea var. gongylodes",
+			"family": "kreuzbluetler",
+			"feedingType": "MEDIUM",
+			"lifecycle": "ANNUAL",
+			"rowSpacingCm": 30,
+			"inRowSpacingCm": 25,
+			"toxicityLevel": "NONE",
+			"toxicityDe": "Unbedenklich.",
+			"careDe": "Kohlhernie: nicht nach anderen Kreuzblütlern (Kohl, Radieschen, Rucola) – 4 Jahre Pause. Gleichmäßig gießen. Düngung: Kompost 3 l/m² vor dem Pflanzen; gleichmäßig gießen, sonst platzen die Knollen.",
+			"storageDe": "Ohne Blätter im Kühlschrank 1–2 Wochen.",
+			"defaultSourcing": "SEEDLING",
+			"outdoor": true,
+			"heightMinCm": 25,
+			"heightMaxCm": 40,
+			"wikiTitle": "Kohlrabi",
+			"sourceRef": "BZfE, Praxis",
+			"routes": [
+				{
+					"slug": "pflanzung",
+					"nameDe": "Vorkultur → Pflanzung",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "PRESOW",
+							"location": "WINDOWSILL",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -75,
+							"offsetEndDays": -30,
+							"labelDe": "Kohlrabi vorziehen",
+							"sourceRef": "BZfE"
+						},
+						{
+							"type": "PLANT_OUT",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -20,
+							"offsetEndDays": 31,
+							"labelDe": "Kohlrabi pflanzen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "PREV_STEP",
+							"offsetStartDays": 45,
+							"offsetEndDays": 60,
+							"labelDe": "Kohlrabi ernten",
+							"sourceRef": "BZfE",
+							"isPlantingEnd": true
+						}
+					]
+				},
+				{
+					"slug": "direktsaat",
+					"nameDe": "Direktsaat",
+					"steps": [
+						{
+							"type": "DIRECT_SOW",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -44,
+							"offsetEndDays": 61,
+							"labelDe": "Kohlrabi säen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "PREV_STEP",
+							"offsetStartDays": 60,
+							"offsetEndDays": 90,
+							"labelDe": "Kohlrabi ernten",
+							"sourceRef": "BZfE",
+							"isPlantingEnd": true
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "rote-bete",
+			"nameDe": "Rote Bete",
+			"nameLat": "Beta vulgaris subsp. vulgaris var. conditiva",
+			"family": "fuchsschwanz",
+			"feedingType": "MEDIUM",
+			"lifecycle": "ANNUAL",
+			"rowSpacingCm": 30,
+			"inRowSpacingCm": 10,
+			"toxicityLevel": "NONE",
+			"toxicityDe": "Unbedenklich. Färbt Urin rot – harmlos.",
+			"careDe": "Samenknäuel ergeben mehrere Pflanzen: auf 10 cm vereinzeln. Düngung: Kompost 2–3 l/m² vor der Saat, kein frischer Mist.",
+			"storageDe": "Laub abdrehen (nicht schneiden), in feuchtem Sand kühl lagern – mehrere Monate.",
+			"defaultSourcing": "SEED",
+			"outdoor": true,
+			"heightMinCm": 25,
+			"heightMaxCm": 40,
+			"wikiTitle": "Rote Bete",
+			"sourceRef": "BZfE, Praxis",
+			"routes": [
+				{
+					"slug": "direktsaat",
+					"nameDe": "Direktsaat",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "DIRECT_SOW",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -61,
+							"offsetEndDays": 51,
+							"labelDe": "Rote Bete säen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "PREV_STEP",
+							"offsetStartDays": 90,
+							"offsetEndDays": 120,
+							"labelDe": "Rote Bete ernten",
+							"sourceRef": "BZfE",
+							"isPlantingEnd": true
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "lauch",
+			"nameDe": "Lauch",
+			"nameLat": "Allium porrum",
+			"family": "lauch",
+			"feedingType": "HEAVY",
+			"lifecycle": "ANNUAL",
+			"rowSpacingCm": 40,
+			"inRowSpacingCm": 15,
+			"toxicityLevel": "CAUTION",
+			"toxicityDe": "Für Menschen unbedenklich; für Hunde und Katzen giftig (Schwefelverbindungen, Blutarmut).",
+			"careDe": "Pflanzen in 15 cm tiefe Rillen setzen und anhäufeln – so wird der Schaft weiß. Herbst- und Wintersorten bleiben bis zum Frühjahr im Beet. Düngung: Kompost 4–5 l/m² vor dem Pflanzen, im Sommer 1× nachdüngen.",
+			"storageDe": "Im Beet stehen lassen und bei Bedarf ernten; im Kühlschrank 1–2 Wochen.",
+			"defaultSourcing": "SEEDLING",
+			"outdoor": true,
+			"heightMinCm": 40,
+			"heightMaxCm": 70,
+			"wikiTitle": "Porree",
+			"sourceRef": "BZfE, TFA, Praxis",
+			"routes": [
+				{
+					"slug": "herbst",
+					"nameDe": "Herbstlauch",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "PRESOW",
+							"location": "WINDOWSILL",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -61,
+							"offsetEndDays": -40,
+							"labelDe": "Lauch vorziehen",
+							"sourceRef": "BZfE"
+						},
+						{
+							"type": "PLANT_OUT",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": 10,
+							"offsetEndDays": 46,
+							"labelDe": "Lauch pflanzen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "CARE",
+							"location": "BED",
+							"anchor": "PLANTING_START",
+							"offsetStartDays": 30,
+							"offsetEndDays": 45,
+							"labelDe": "Lauch anhäufeln",
+							"sourceRef": "Praxis"
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "FIRST_FROST",
+							"offsetStartDays": -51,
+							"offsetEndDays": 77,
+							"labelDe": "Lauch ernten",
+							"sourceRef": "BZfE",
+							"isPlantingEnd": true
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "knoblauch",
+			"nameDe": "Knoblauch",
+			"nameLat": "Allium sativum",
+			"family": "lauch",
+			"feedingType": "MEDIUM",
+			"lifecycle": "ANNUAL",
+			"rowSpacingCm": 20,
+			"inRowSpacingCm": 15,
+			"toxicityLevel": "CAUTION",
+			"toxicityDe": "Für Menschen unbedenklich; für Hunde und Katzen giftig (Schwefelverbindungen, Blutarmut).",
+			"careDe": "Zehen 5 cm tief, Spitze nach oben. Herbstpflanzung bringt größere Knollen. Erntereif, wenn ein Drittel des Laubs vergilbt ist. Düngung: Kompost 2 l/m² vor dem Stecken, kein frischer Mist.",
+			"storageDe": "Einige Tage luftig trocknen, dann trocken und kühl lagern – mehrere Monate.",
+			"defaultSourcing": "SETS",
+			"outdoor": true,
+			"heightMinCm": 40,
+			"heightMaxCm": 80,
+			"wikiTitle": "Knoblauch",
+			"sourceRef": "BZfE, TFA, Praxis",
+			"routes": [
+				{
+					"slug": "herbst",
+					"nameDe": "Herbstpflanzung",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "PLANT_OUT",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "09-15",
+							"offsetStartDays": 0,
+							"offsetEndDays": 61,
+							"labelDe": "Knoblauch stecken",
+							"sourceRef": "Praxis",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "PREV_STEP",
+							"offsetStartDays": 210,
+							"offsetEndDays": 250,
+							"labelDe": "Knoblauch ernten",
+							"sourceRef": "Praxis",
+							"isPlantingEnd": true
+						}
+					]
+				},
+				{
+					"slug": "fruehjahr",
+					"nameDe": "Frühjahrspflanzung",
+					"steps": [
+						{
+							"type": "PLANT_OUT",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -75,
+							"offsetEndDays": -15,
+							"labelDe": "Knoblauch stecken",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": 61,
+							"offsetEndDays": 108,
+							"labelDe": "Knoblauch ernten",
+							"sourceRef": "Praxis",
+							"isPlantingEnd": true
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "mangold",
+			"nameDe": "Mangold",
+			"nameLat": "Beta vulgaris subsp. vulgaris var. flavescens",
+			"family": "fuchsschwanz",
+			"feedingType": "MEDIUM",
+			"lifecycle": "ANNUAL",
+			"rowSpacingCm": 40,
+			"inRowSpacingCm": 30,
+			"toxicityLevel": "NONE",
+			"toxicityDe": "Unbedenklich. Enthält Oxalsäure – bei Nierensteinen nur in Maßen.",
+			"careDe": "Immer nur die äußeren Blätter ernten, das Herz wächst nach. Zweijährig, wird aber einjährig kultiviert. Düngung: Kompost 3 l/m² vor der Saat, im Sommer 1× nachdüngen.",
+			"storageDe": "Im Kühlschrank 2–3 Tage. Blanchiert einfrieren.",
+			"defaultSourcing": "SEED",
+			"outdoor": true,
+			"heightMinCm": 40,
+			"heightMaxCm": 60,
+			"wikiTitle": "Mangold",
+			"sourceRef": "BZfE, Praxis",
+			"routes": [
+				{
+					"slug": "direktsaat",
+					"nameDe": "Direktsaat",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "DIRECT_SOW",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -30,
+							"offsetEndDays": 16,
+							"labelDe": "Mangold säen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "FIRST_FROST",
+							"offsetStartDays": -106,
+							"offsetEndDays": 16,
+							"labelDe": "Mangold ernten",
+							"sourceRef": "BZfE",
+							"isPlantingEnd": true
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "spinat",
+			"nameDe": "Spinat",
+			"nameLat": "Spinacia oleracea",
+			"family": "fuchsschwanz",
+			"feedingType": "MEDIUM",
+			"lifecycle": "ANNUAL",
+			"rowSpacingCm": 15,
+			"inRowSpacingCm": 10,
+			"toxicityLevel": "NONE",
+			"toxicityDe": "Unbedenklich. Gekocht nicht lange warmhalten (Nitrat → Nitrit).",
+			"careDe": "Schießt bei langen Tagen und Hitze: im Frühjahr und Herbst säen. Gute Vor- und Nachkultur. Düngung: Kompost 2 l/m² vor der Saat, nicht überdüngen (Nitrat).",
+			"storageDe": "Rasch verbrauchen; blanchiert einfrieren.",
+			"defaultSourcing": "SEED",
+			"outdoor": true,
+			"heightMinCm": 15,
+			"heightMaxCm": 30,
+			"wikiTitle": "Spinat",
+			"sourceRef": "BZfE, Praxis",
+			"routes": [
+				{
+					"slug": "fruehjahr",
+					"nameDe": "Frühjahrssaat",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "DIRECT_SOW",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -75,
+							"offsetEndDays": -30,
+							"labelDe": "Spinat säen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "PREV_STEP",
+							"offsetStartDays": 45,
+							"offsetEndDays": 60,
+							"labelDe": "Spinat ernten",
+							"sourceRef": "BZfE",
+							"isPlantingEnd": true
+						}
+					]
+				},
+				{
+					"slug": "herbst",
+					"nameDe": "Herbstsaat",
+					"steps": [
+						{
+							"type": "DIRECT_SOW",
+							"location": "BED",
+							"anchor": "FIRST_FROST",
+							"offsetStartDays": -75,
+							"offsetEndDays": -30,
+							"labelDe": "Spinat säen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "PREV_STEP",
+							"offsetStartDays": 45,
+							"offsetEndDays": 60,
+							"labelDe": "Spinat ernten",
+							"sourceRef": "BZfE",
+							"isPlantingEnd": true
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "kopfkohl",
+			"nameDe": "Kopfkohl (Weiß-/Rotkohl)",
+			"nameLat": "Brassica oleracea var. capitata",
+			"family": "kreuzbluetler",
+			"feedingType": "HEAVY",
+			"lifecycle": "ANNUAL",
+			"rowSpacingCm": 60,
+			"inRowSpacingCm": 50,
+			"toxicityLevel": "NONE",
+			"toxicityDe": "Unbedenklich.",
+			"careDe": "Starkzehrer. Kohlhernie: 4 Jahre keine Kreuzblütler auf dem Beet. Gegen Kohlweißling Kulturschutznetz. Düngung: Kompost 5 l/m² oder Mist im Herbst davor, im Sommer 1–2× nachdüngen.",
+			"storageDe": "Lagerkohl hält kühl und feucht (Keller) mehrere Monate.",
+			"defaultSourcing": "SEEDLING",
+			"outdoor": true,
+			"heightMinCm": 40,
+			"heightMaxCm": 60,
+			"wikiTitle": "Kopfkohl",
+			"sourceRef": "BZfE, Praxis",
+			"routes": [
+				{
+					"slug": "herbst",
+					"nameDe": "Herbst- und Lagerkohl",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "PRESOW",
+							"location": "WINDOWSILL",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -79,
+							"offsetEndDays": -45,
+							"labelDe": "Kohl vorziehen",
+							"sourceRef": "BZfE"
+						},
+						{
+							"type": "PLANT_OUT",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -14,
+							"offsetEndDays": 16,
+							"labelDe": "Kohl pflanzen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "FIRST_FROST",
+							"offsetStartDays": -20,
+							"offsetEndDays": 46,
+							"labelDe": "Kohl ernten",
+							"sourceRef": "BZfE",
+							"isPlantingEnd": true
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "rhabarber",
+			"nameDe": "Rhabarber",
+			"nameLat": "Rheum rhabarbarum",
+			"family": "knoeterich",
+			"feedingType": "HEAVY",
+			"lifecycle": "PERENNIAL",
+			"lifespanYears": 10,
+			"rowSpacingCm": 120,
+			"inRowSpacingCm": 120,
+			"toxicityLevel": "CAUTION",
+			"toxicityDe": "Nur die Stiele essen: Blätter enthalten viel Oxalsäure (Übelkeit, Nierenbelastung) – auch für Haustiere.",
+			"careDe": "Bleibt 8–10 Jahre am Platz. Im ersten Jahr nicht ernten. Nur bis Johanni (24. Juni) ernten, Blütenstände ausbrechen. Düngung: Kompost 5 l/m² im Frühjahr, nach der Ernte nochmals 3 l/m².",
+			"storageDe": "Im Kühlschrank 1 Woche; geschnitten einfrieren.",
+			"defaultSourcing": "SEEDLING",
+			"outdoor": true,
+			"heightMinCm": 60,
+			"heightMaxCm": 100,
+			"wikiTitle": "Rhabarber",
+			"sourceRef": "BZfE, Praxis",
+			"routes": [
+				{
+					"slug": "herbst",
+					"nameDe": "Pflanzung im Herbst",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "PLANT_OUT",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "10-01",
+							"offsetStartDays": 0,
+							"offsetEndDays": 60,
+							"labelDe": "Rhabarber pflanzen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "04-20",
+							"offsetStartDays": 0,
+							"offsetEndDays": 65,
+							"labelDe": "Rhabarber ernten",
+							"sourceRef": "BZfE"
+						}
+					]
+				},
+				{
+					"slug": "fruehjahr",
+					"nameDe": "Pflanzung im Frühjahr",
+					"steps": [
+						{
+							"type": "PLANT_OUT",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "03-01",
+							"offsetStartDays": 0,
+							"offsetEndDays": 30,
+							"labelDe": "Rhabarber pflanzen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "04-20",
+							"offsetStartDays": 0,
+							"offsetEndDays": 65,
+							"labelDe": "Rhabarber ernten",
+							"sourceRef": "BZfE"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "rucola",
+			"nameDe": "Rucola",
+			"nameLat": "Eruca vesicaria subsp. sativa",
+			"family": "kreuzbluetler",
+			"feedingType": "LIGHT",
+			"lifecycle": "ANNUAL",
+			"rowSpacingCm": 15,
+			"inRowSpacingCm": 2,
+			"toxicityLevel": "NONE",
+			"toxicityDe": "Unbedenklich.",
+			"careDe": "Alle 3–4 Wochen nachsäen. Erdflöhe: Boden feucht halten oder Netz. Kreuzblütler – Fruchtfolge mit Kohl beachten. Düngung: Kaum nötig; nicht überdüngen (Nitrat).",
+			"storageDe": "Im Kühlschrank 2–3 Tage.",
+			"defaultSourcing": "SEED",
+			"outdoor": true,
+			"heightMinCm": 20,
+			"heightMaxCm": 40,
+			"wikiTitle": "Garten-Senfrauke",
+			"sourceRef": "BZfE, Praxis",
+			"routes": [
+				{
+					"slug": "direktsaat",
+					"nameDe": "Direktsaat",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "DIRECT_SOW",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -44,
+							"offsetEndDays": 113,
+							"labelDe": "Rucola säen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "PREV_STEP",
+							"offsetStartDays": 30,
+							"offsetEndDays": 45,
+							"labelDe": "Rucola ernten",
+							"sourceRef": "BZfE",
+							"isPlantingEnd": true
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "johannisbeere",
+			"nameDe": "Johannisbeere",
+			"nameLat": "Ribes rubrum / Ribes nigrum",
+			"family": "stachelbeer",
+			"feedingType": "MEDIUM",
+			"lifecycle": "PERENNIAL",
+			"lifespanYears": 15,
+			"rowSpacingCm": 150,
+			"inRowSpacingCm": 100,
+			"toxicityLevel": "NONE",
+			"toxicityDe": "Alle Teile unbedenklich, auch für Haustiere.",
+			"careDe": "Etwas tiefer pflanzen als im Topf. Nach der Ernte die ältesten Triebe bodennah entfernen, 8–10 Triebe stehen lassen. Düngung: März 50–70 g org. Beerendünger je Strauch, mulchen.",
+			"storageDe": "Rispen im Kühlschrank 2–3 Tage; gut einzufrieren, zu Saft oder Gelee.",
+			"defaultSourcing": "SEEDLING",
+			"outdoor": true,
+			"heightMinCm": 120,
+			"heightMaxCm": 150,
+			"wikiTitle": "Rote Johannisbeere",
+			"sourceRef": "BZfE, Praxis",
+			"routes": [
+				{
+					"slug": "herbst",
+					"nameDe": "Pflanzung im Herbst",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "PLANT_OUT",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "10-01",
+							"offsetStartDays": 0,
+							"offsetEndDays": 60,
+							"labelDe": "Johannisbeeren pflanzen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "PRUNE",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "08-01",
+							"offsetStartDays": 0,
+							"offsetEndDays": 30,
+							"labelDe": "Johannisbeeren auslichten",
+							"sourceRef": "Praxis"
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "07-01",
+							"offsetStartDays": 0,
+							"offsetEndDays": 45,
+							"labelDe": "Johannisbeeren ernten",
+							"sourceRef": "BZfE"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "stachelbeere",
+			"nameDe": "Stachelbeere",
+			"nameLat": "Ribes uva-crispa",
+			"family": "stachelbeer",
+			"feedingType": "MEDIUM",
+			"lifecycle": "PERENNIAL",
+			"lifespanYears": 15,
+			"rowSpacingCm": 150,
+			"inRowSpacingCm": 200,
+			"toxicityLevel": "NONE",
+			"toxicityDe": "Alle Teile unbedenklich; Stacheln – Handschuhe tragen.",
+			"careDe": "Mehltau-resistente Sorten wählen. Luftiger Standort und Auslichten nach der Ernte beugen Mehltau vor. Düngung: März 50–70 g org. Beerendünger je Strauch, mulchen.",
+			"storageDe": "Im Kühlschrank 1 Woche; einkochen oder einfrieren.",
+			"defaultSourcing": "SEEDLING",
+			"outdoor": true,
+			"heightMinCm": 80,
+			"heightMaxCm": 120,
+			"wikiTitle": "Stachelbeere",
+			"sourceRef": "BZfE, Praxis",
+			"routes": [
+				{
+					"slug": "herbst",
+					"nameDe": "Pflanzung im Herbst",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "PLANT_OUT",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "10-01",
+							"offsetStartDays": 0,
+							"offsetEndDays": 60,
+							"labelDe": "Stachelbeeren pflanzen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "PRUNE",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "08-01",
+							"offsetStartDays": 0,
+							"offsetEndDays": 30,
+							"labelDe": "Stachelbeeren auslichten",
+							"sourceRef": "Praxis"
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "06-20",
+							"offsetStartDays": 0,
+							"offsetEndDays": 41,
+							"labelDe": "Stachelbeeren ernten",
+							"sourceRef": "BZfE"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "jostabeere",
+			"nameDe": "Jostabeere",
+			"nameLat": "Ribes × nidigrolaria",
+			"family": "stachelbeer",
+			"feedingType": "MEDIUM",
+			"lifecycle": "PERENNIAL",
+			"lifespanYears": 15,
+			"rowSpacingCm": 200,
+			"inRowSpacingCm": 200,
+			"toxicityLevel": "NONE",
+			"toxicityDe": "Alle Teile unbedenklich, auch für Haustiere.",
+			"careDe": "Kreuzung aus Schwarzer Johannisbeere und Stachelbeere, ohne Stacheln, robust gegen Mehltau. Wüchsig: im Winter auslichten. Düngung: März 70–100 g org. Beerendünger je Strauch, mulchen.",
+			"storageDe": "Im Kühlschrank wenige Tage; zu Saft, Gelee oder einfrieren.",
+			"defaultSourcing": "SEEDLING",
+			"outdoor": true,
+			"heightMinCm": 150,
+			"heightMaxCm": 200,
+			"wikiTitle": "Jostabeere",
+			"sourceRef": "Praxis",
+			"routes": [
+				{
+					"slug": "herbst",
+					"nameDe": "Pflanzung im Herbst",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "PLANT_OUT",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "10-01",
+							"offsetStartDays": 0,
+							"offsetEndDays": 60,
+							"labelDe": "Jostabeeren pflanzen",
+							"sourceRef": "Praxis",
+							"isPlantingStart": true
+						},
+						{
+							"type": "PRUNE",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "02-01",
+							"offsetStartDays": 0,
+							"offsetEndDays": 42,
+							"labelDe": "Jostabeeren auslichten",
+							"sourceRef": "Praxis"
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "07-01",
+							"offsetStartDays": 0,
+							"offsetEndDays": 30,
+							"labelDe": "Jostabeeren ernten",
+							"sourceRef": "Praxis"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "brombeere",
+			"nameDe": "Brombeere",
+			"nameLat": "Rubus sect. Rubus",
+			"family": "rosen",
+			"feedingType": "MEDIUM",
+			"lifecycle": "PERENNIAL",
+			"lifespanYears": 15,
+			"rowSpacingCm": 200,
+			"inRowSpacingCm": 200,
+			"toxicityLevel": "NONE",
+			"toxicityDe": "Alle Teile unbedenklich; Stacheln – dornenlose Sorten wählen.",
+			"careDe": "Wuchert über Ausläufer und Absenker: dornenlose Gartensorten wählen und Wildtriebe entfernen. Abgetragene Ruten im Spätwinter bodennah schneiden. Düngung: März/April 100 g org. Beerendünger je lfd. m, mulchen.",
+			"storageDe": "Kaum lagerfähig: sofort verbrauchen oder einfrieren.",
+			"defaultSourcing": "SEEDLING",
+			"outdoor": true,
+			"heightMinCm": 150,
+			"heightMaxCm": 300,
+			"wikiTitle": "Brombeeren",
+			"sourceRef": "BZfE, Praxis",
+			"routes": [
+				{
+					"slug": "herbst",
+					"nameDe": "Pflanzung im Herbst",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "PLANT_OUT",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "10-01",
+							"offsetStartDays": 0,
+							"offsetEndDays": 60,
+							"labelDe": "Brombeeren pflanzen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "PRUNE",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "02-15",
+							"offsetStartDays": 0,
+							"offsetEndDays": 44,
+							"labelDe": "Abgetragene Brombeerruten schneiden",
+							"sourceRef": "Praxis"
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "08-01",
+							"offsetStartDays": 0,
+							"offsetEndDays": 91,
+							"labelDe": "Brombeeren ernten",
+							"sourceRef": "BZfE"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "heidelbeere",
+			"nameDe": "Heidelbeere",
+			"nameLat": "Vaccinium corymbosum",
+			"family": "heidekraut",
+			"feedingType": "LIGHT",
+			"lifecycle": "PERENNIAL",
+			"lifespanYears": 20,
+			"rowSpacingCm": 200,
+			"inRowSpacingCm": 150,
+			"toxicityLevel": "NONE",
+			"toxicityDe": "Alle Teile unbedenklich, auch für Haustiere.",
+			"careDe": "Braucht sauren Boden: Pflanzloch mit Rhododendronerde füllen oder im Kübel ziehen. Nur mit Regenwasser gießen. Zwei Sorten für bessere Befruchtung. Düngung: April 30–50 g Rhododendron- oder Beerendünger, kalkfrei; Rindenmulch.",
+			"storageDe": "Im Kühlschrank 1–2 Wochen; gut einzufrieren.",
+			"defaultSourcing": "SEEDLING",
+			"outdoor": true,
+			"heightMinCm": 100,
+			"heightMaxCm": 200,
+			"wikiTitle": "Amerikanische Heidelbeere",
+			"sourceRef": "BZfE, Praxis",
+			"routes": [
+				{
+					"slug": "herbst",
+					"nameDe": "Pflanzung im Herbst",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "PLANT_OUT",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "10-01",
+							"offsetStartDays": 0,
+							"offsetEndDays": 60,
+							"labelDe": "Heidelbeeren pflanzen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "PRUNE",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "02-15",
+							"offsetStartDays": 0,
+							"offsetEndDays": 44,
+							"labelDe": "Heidelbeeren auslichten",
+							"sourceRef": "Praxis"
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "07-15",
+							"offsetStartDays": 0,
+							"offsetEndDays": 52,
+							"labelDe": "Heidelbeeren ernten",
+							"sourceRef": "BZfE"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "aronia",
+			"nameDe": "Aronia",
+			"nameLat": "Aronia melanocarpa",
+			"family": "rosen",
+			"feedingType": "LIGHT",
+			"lifecycle": "PERENNIAL",
+			"lifespanYears": 20,
+			"rowSpacingCm": 150,
+			"inRowSpacingCm": 150,
+			"toxicityLevel": "CAUTION",
+			"toxicityDe": "Roh nur in kleinen Mengen: Samen enthalten wenig Amygdalin (Blausäure); verarbeitet unbedenklich.",
+			"careDe": "Sehr robust und frosthart. Alle paar Jahre im Winter alte Triebe herausschneiden. Düngung: Kompost 2–3 l/m² im Frühjahr genügt.",
+			"storageDe": "Im Kühlschrank 1–2 Wochen; zu Saft, Marmelade oder getrocknet.",
+			"defaultSourcing": "SEEDLING",
+			"outdoor": true,
+			"heightMinCm": 150,
+			"heightMaxCm": 200,
+			"wikiTitle": "Kahle Apfelbeere",
+			"sourceRef": "Praxis",
+			"routes": [
+				{
+					"slug": "herbst",
+					"nameDe": "Pflanzung im Herbst",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "PLANT_OUT",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "10-01",
+							"offsetStartDays": 0,
+							"offsetEndDays": 60,
+							"labelDe": "Aronia pflanzen",
+							"sourceRef": "Praxis",
+							"isPlantingStart": true
+						},
+						{
+							"type": "PRUNE",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "02-01",
+							"offsetStartDays": 0,
+							"offsetEndDays": 42,
+							"labelDe": "Aronia auslichten",
+							"sourceRef": "Praxis"
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "08-15",
+							"offsetStartDays": 0,
+							"offsetEndDays": 46,
+							"labelDe": "Aronia ernten",
+							"sourceRef": "Praxis"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "apfel",
+			"nameDe": "Apfel",
+			"nameLat": "Malus domestica",
+			"family": "rosen",
+			"feedingType": "MEDIUM",
+			"lifecycle": "PERENNIAL",
+			"lifespanYears": 30,
+			"rowSpacingCm": 300,
+			"inRowSpacingCm": 130,
+			"toxicityLevel": "CAUTION",
+			"toxicityDe": "Fruchtfleisch essbar; Kerne enthalten wenig Amygdalin – in Gartenmengen harmlos, nicht zerkauen.",
+			"careDe": "Schwach wachsende Unterlage (M 9, M 26) wählen. Zweite Apfelsorte in der Nähe für die Befruchtung. Düngung: Kompost 3 l/m² auf die Baumscheibe im März, Baumscheibe frei halten.",
+			"storageDe": "Lageräpfel kühl (2–4 °C) und feucht im Keller, mehrere Monate. Nicht neben Gemüse lagern (Ethylen).",
+			"defaultSourcing": "SEEDLING",
+			"outdoor": true,
+			"heightMinCm": 200,
+			"heightMaxCm": 300,
+			"wikiTitle": "Kulturapfel",
+			"sourceRef": "BZfE, Praxis",
+			"routes": [
+				{
+					"slug": "herbst",
+					"nameDe": "Pflanzung im Herbst",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "PLANT_OUT",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "10-15",
+							"offsetStartDays": 0,
+							"offsetEndDays": 46,
+							"labelDe": "Apfel pflanzen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "PRUNE",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "02-01",
+							"offsetStartDays": 0,
+							"offsetEndDays": 42,
+							"labelDe": "Apfelbaum schneiden (Winterschnitt)",
+							"sourceRef": "Praxis"
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "08-15",
+							"offsetStartDays": 0,
+							"offsetEndDays": 77,
+							"labelDe": "Apfel ernten",
+							"sourceRef": "Praxis"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "birne",
+			"nameDe": "Birne",
+			"nameLat": "Pyrus communis",
+			"family": "rosen",
+			"feedingType": "MEDIUM",
+			"lifecycle": "PERENNIAL",
+			"lifespanYears": 30,
+			"rowSpacingCm": 300,
+			"inRowSpacingCm": 150,
+			"toxicityLevel": "CAUTION",
+			"toxicityDe": "Fruchtfleisch essbar; Kerne enthalten wenig Amygdalin – in Gartenmengen harmlos, nicht zerkauen.",
+			"careDe": "Auf Quittenunterlage bleibt sie klein. Wärmebedürftiger als Apfel. Gitterrost: keinen Wacholder in der Nähe. Düngung: Kompost 3 l/m² auf die Baumscheibe im März, Baumscheibe frei halten.",
+			"storageDe": "Kühl lagern und im Zimmer nachreifen lassen; Lagerbirnen bis Winter.",
+			"defaultSourcing": "SEEDLING",
+			"outdoor": true,
+			"heightMinCm": 250,
+			"heightMaxCm": 350,
+			"wikiTitle": "Birnen",
+			"sourceRef": "BZfE, Praxis",
+			"routes": [
+				{
+					"slug": "herbst",
+					"nameDe": "Pflanzung im Herbst",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "PLANT_OUT",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "10-15",
+							"offsetStartDays": 0,
+							"offsetEndDays": 46,
+							"labelDe": "Birne pflanzen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "PRUNE",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "02-01",
+							"offsetStartDays": 0,
+							"offsetEndDays": 42,
+							"labelDe": "Birnbaum schneiden (Winterschnitt)",
+							"sourceRef": "Praxis"
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "08-01",
+							"offsetStartDays": 0,
+							"offsetEndDays": 75,
+							"labelDe": "Birne ernten",
+							"sourceRef": "Praxis"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "kirsche",
+			"nameDe": "Kirsche",
+			"nameLat": "Prunus avium",
+			"family": "rosen",
+			"feedingType": "MEDIUM",
+			"lifecycle": "PERENNIAL",
+			"lifespanYears": 30,
+			"rowSpacingCm": 300,
+			"inRowSpacingCm": 200,
+			"toxicityLevel": "CAUTION",
+			"toxicityDe": "Fruchtfleisch essbar; Kerne enthalten Amygdalin (Blausäure) – nicht zerbeißen, Hunde und Katzen fernhalten.",
+			"careDe": "Schwach wachsende Unterlage (GiSelA 5). Sommerschnitt direkt nach der Ernte – Wunden heilen dann besser. Sauerkirschen sind selbstfruchtbar. Düngung: Kompost 3 l/m² auf die Baumscheibe im März, Baumscheibe frei halten.",
+			"storageDe": "Kaum lagerfähig: im Kühlschrank 2–3 Tage, einkochen oder einfrieren.",
+			"defaultSourcing": "SEEDLING",
+			"outdoor": true,
+			"heightMinCm": 250,
+			"heightMaxCm": 400,
+			"wikiTitle": "Süßkirsche",
+			"sourceRef": "BZfE, Praxis",
+			"routes": [
+				{
+					"slug": "herbst",
+					"nameDe": "Pflanzung im Herbst",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "PLANT_OUT",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "10-15",
+							"offsetStartDays": 0,
+							"offsetEndDays": 46,
+							"labelDe": "Kirsche pflanzen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "PRUNE",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "08-01",
+							"offsetStartDays": 0,
+							"offsetEndDays": 30,
+							"labelDe": "Kirsche nach der Ernte schneiden",
+							"sourceRef": "Praxis"
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "06-01",
+							"offsetStartDays": 0,
+							"offsetEndDays": 60,
+							"labelDe": "Kirsche ernten",
+							"sourceRef": "BZfE"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "pflaume",
+			"nameDe": "Pflaume",
+			"nameLat": "Prunus domestica",
+			"family": "rosen",
+			"feedingType": "MEDIUM",
+			"lifecycle": "PERENNIAL",
+			"lifespanYears": 30,
+			"rowSpacingCm": 200,
+			"inRowSpacingCm": 200,
+			"toxicityLevel": "CAUTION",
+			"toxicityDe": "Fruchtfleisch essbar; Kerne enthalten Amygdalin (Blausäure) – nicht zerbeißen, Hunde und Katzen fernhalten.",
+			"careDe": "Gilt auch für Zwetschgen. Spindel auf schwacher Unterlage. Wurzelausläufer der Unterlage entfernen. Düngung: Kompost 3 l/m² auf die Baumscheibe im März, Baumscheibe frei halten.",
+			"storageDe": "Im Kühlschrank wenige Tage; einkochen, einfrieren oder backen.",
+			"defaultSourcing": "SEEDLING",
+			"outdoor": true,
+			"heightMinCm": 250,
+			"heightMaxCm": 350,
+			"wikiTitle": "Pflaume",
+			"sourceRef": "BZfE, Praxis",
+			"routes": [
+				{
+					"slug": "herbst",
+					"nameDe": "Pflanzung im Herbst",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "PLANT_OUT",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "10-15",
+							"offsetStartDays": 0,
+							"offsetEndDays": 46,
+							"labelDe": "Pflaume pflanzen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "PRUNE",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "08-15",
+							"offsetStartDays": 0,
+							"offsetEndDays": 31,
+							"labelDe": "Pflaumenbaum nach der Ernte auslichten",
+							"sourceRef": "Praxis"
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "08-01",
+							"offsetStartDays": 0,
+							"offsetEndDays": 60,
+							"labelDe": "Pflaume ernten",
+							"sourceRef": "Praxis"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "mirabelle",
+			"nameDe": "Mirabelle",
+			"nameLat": "Prunus domestica subsp. syriaca",
+			"family": "rosen",
+			"feedingType": "MEDIUM",
+			"lifecycle": "PERENNIAL",
+			"lifespanYears": 30,
+			"rowSpacingCm": 300,
+			"inRowSpacingCm": 300,
+			"toxicityLevel": "CAUTION",
+			"toxicityDe": "Fruchtfleisch essbar; Kerne enthalten Amygdalin (Blausäure) – nicht zerbeißen, Hunde und Katzen fernhalten.",
+			"careDe": "Wärmeliebend, selbstfruchtbar. Wenig Schnitt nötig. Düngung: Kompost 3 l/m² auf die Baumscheibe im März, Baumscheibe frei halten.",
+			"storageDe": "Kaum lagerfähig: rasch verbrauchen, einkochen oder einfrieren.",
+			"defaultSourcing": "SEEDLING",
+			"outdoor": true,
+			"heightMinCm": 300,
+			"heightMaxCm": 400,
+			"wikiTitle": "Mirabelle",
+			"sourceRef": "Praxis",
+			"routes": [
+				{
+					"slug": "herbst",
+					"nameDe": "Pflanzung im Herbst",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "PLANT_OUT",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "10-15",
+							"offsetStartDays": 0,
+							"offsetEndDays": 46,
+							"labelDe": "Mirabelle pflanzen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "PRUNE",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "08-15",
+							"offsetStartDays": 0,
+							"offsetEndDays": 31,
+							"labelDe": "Mirabelle nach der Ernte auslichten",
+							"sourceRef": "Praxis"
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "08-01",
+							"offsetStartDays": 0,
+							"offsetEndDays": 45,
+							"labelDe": "Mirabelle ernten",
+							"sourceRef": "Praxis"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "pfirsich",
+			"nameDe": "Pfirsich",
+			"nameLat": "Prunus persica",
+			"family": "rosen",
+			"feedingType": "MEDIUM",
+			"lifecycle": "PERENNIAL",
+			"lifespanYears": 30,
+			"rowSpacingCm": 300,
+			"inRowSpacingCm": 300,
+			"toxicityLevel": "CAUTION",
+			"toxicityDe": "Fruchtfleisch essbar; Kerne enthalten Amygdalin (Blausäure) – nicht zerbeißen, Hunde und Katzen fernhalten.",
+			"careDe": "Kräuselkrankheit: resistente Sorten wählen, regengeschützt pflanzen. Trägt am einjährigen Holz, daher jährlich schneiden. Düngung: Kompost 3 l/m² auf die Baumscheibe im März, Baumscheibe frei halten.",
+			"storageDe": "Im Kühlschrank 2–3 Tage; einkochen.",
+			"defaultSourcing": "SEEDLING",
+			"outdoor": true,
+			"heightMinCm": 250,
+			"heightMaxCm": 350,
+			"wikiTitle": "Pfirsich",
+			"sourceRef": "Praxis",
+			"routes": [
+				{
+					"slug": "herbst",
+					"nameDe": "Pflanzung im Herbst",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "PLANT_OUT",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "10-15",
+							"offsetStartDays": 0,
+							"offsetEndDays": 46,
+							"labelDe": "Pfirsich pflanzen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "PRUNE",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "03-15",
+							"offsetStartDays": 0,
+							"offsetEndDays": 46,
+							"labelDe": "Pfirsich zur Blüte schneiden",
+							"sourceRef": "Praxis"
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "07-15",
+							"offsetStartDays": 0,
+							"offsetEndDays": 62,
+							"labelDe": "Pfirsich ernten",
+							"sourceRef": "Praxis"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "petersilie",
+			"nameDe": "Petersilie",
+			"nameLat": "Petroselinum crispum",
+			"family": "doldenbluetler",
+			"feedingType": "MEDIUM",
+			"lifecycle": "ANNUAL",
+			"rowSpacingCm": 20,
+			"inRowSpacingCm": 5,
+			"toxicityLevel": "NONE",
+			"toxicityDe": "In Küchenmengen unbedenklich. Nicht mit Hundspetersilie verwechseln (giftig).",
+			"careDe": "Keimt langsam (3–4 Wochen). Zweijährig: im 2. Jahr schießt sie. Mit sich selbst unverträglich – jedes Jahr neuer Platz. Düngung: Kompost 2 l/m² vor der Saat.",
+			"storageDe": "Frisch in Wasser; gehackt einfrieren.",
+			"defaultSourcing": "SEED",
+			"outdoor": true,
+			"heightMinCm": 20,
+			"heightMaxCm": 30,
+			"wikiTitle": "Petersilie",
+			"sourceRef": "BZfE, Praxis",
+			"routes": [
+				{
+					"slug": "direktsaat",
+					"nameDe": "Direktsaat",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "DIRECT_SOW",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -75,
+							"offsetEndDays": 16,
+							"labelDe": "Petersilie säen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "FIRST_FROST",
+							"offsetStartDays": -153,
+							"offsetEndDays": 61,
+							"labelDe": "Petersilie ernten",
+							"sourceRef": "BZfE",
+							"isPlantingEnd": true
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "schnittlauch",
+			"nameDe": "Schnittlauch",
+			"nameLat": "Allium schoenoprasum",
+			"family": "lauch",
+			"feedingType": "LIGHT",
+			"lifecycle": "PERENNIAL",
+			"lifespanYears": 5,
+			"rowSpacingCm": 25,
+			"inRowSpacingCm": 20,
+			"toxicityLevel": "CAUTION",
+			"toxicityDe": "Für Menschen unbedenklich; für Hunde und Katzen in größeren Mengen giftig (Schwefelverbindungen).",
+			"careDe": "Alle 3–4 Jahre teilen. Blüten sind essbar, aber zum Ernten der Halme Blütenknospen ausschneiden. Düngung: Kompost 2 l/m² im Frühjahr.",
+			"storageDe": "Geschnitten einfrieren – trocknen lohnt nicht.",
+			"defaultSourcing": "SEEDLING",
+			"outdoor": true,
+			"heightMinCm": 20,
+			"heightMaxCm": 40,
+			"wikiTitle": "Schnittlauch",
+			"sourceRef": "BZfE, Praxis",
+			"routes": [
+				{
+					"slug": "pflanzung",
+					"nameDe": "Pflanzung",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "PLANT_OUT",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "04-01",
+							"offsetStartDays": 0,
+							"offsetEndDays": 60,
+							"labelDe": "Schnittlauch pflanzen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "05-01",
+							"offsetStartDays": 0,
+							"offsetEndDays": 198,
+							"labelDe": "Schnittlauch ernten",
+							"sourceRef": "BZfE"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "basilikum",
+			"minTempC": 8,
+			"nameDe": "Basilikum",
+			"nameLat": "Ocimum basilicum",
+			"family": "lippenbluetler",
+			"feedingType": "MEDIUM",
+			"lifecycle": "ANNUAL",
+			"rowSpacingCm": 25,
+			"inRowSpacingCm": 25,
+			"toxicityLevel": "NONE",
+			"toxicityDe": "Unbedenklich.",
+			"careDe": "Sehr kälteempfindlich, erst ab Mitte Mai raus. Triebspitzen ernten statt einzelner Blätter, Blüten auskneifen. Düngung: Kompost 2 l/m², im Sommer alle 4 Wochen leicht nachdüngen.",
+			"storageDe": "Nicht in den Kühlschrank; in Öl oder als Pesto einfrieren.",
+			"defaultSourcing": "SEEDLING",
+			"outdoor": true,
+			"germTempMinC": 20,
+			"germTempMaxC": 25,
+			"heightMinCm": 20,
+			"heightMaxCm": 50,
+			"wikiTitle": "Basilikum",
+			"sourceRef": "BZfE, Praxis",
+			"routes": [
+				{
+					"slug": "vorkultur",
+					"nameDe": "Vorkultur → Pflanzung",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "PRESOW",
+							"location": "WINDOWSILL",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -61,
+							"offsetEndDays": -30,
+							"labelDe": "Basilikum vorziehen",
+							"sourceRef": "BZfE"
+						},
+						{
+							"type": "PLANT_OUT",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": 0,
+							"offsetEndDays": 31,
+							"labelDe": "Basilikum auspflanzen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": 17,
+							"offsetEndDays": 138,
+							"labelDe": "Basilikum ernten",
+							"sourceRef": "BZfE",
+							"isPlantingEnd": true
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "dill",
+			"nameDe": "Dill",
+			"nameLat": "Anethum graveolens",
+			"family": "doldenbluetler",
+			"feedingType": "LIGHT",
+			"lifecycle": "ANNUAL",
+			"rowSpacingCm": 30,
+			"inRowSpacingCm": 30,
+			"toxicityLevel": "NONE",
+			"toxicityDe": "Unbedenklich.",
+			"careDe": "Verträgt kein Umpflanzen: direkt säen. Alle 3–4 Wochen nachsäen. Fördert Keimung von Möhren. Düngung: Keine Düngung nötig.",
+			"storageDe": "Gehackt einfrieren; Samen trocknen.",
+			"defaultSourcing": "SEED",
+			"outdoor": true,
+			"heightMinCm": 60,
+			"heightMaxCm": 120,
+			"wikiTitle": "Dill",
+			"sourceRef": "BZfE, Praxis",
+			"routes": [
+				{
+					"slug": "direktsaat",
+					"nameDe": "Direktsaat",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "DIRECT_SOW",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -44,
+							"offsetEndDays": 92,
+							"labelDe": "Dill säen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "PREV_STEP",
+							"offsetStartDays": 42,
+							"offsetEndDays": 60,
+							"labelDe": "Dill ernten",
+							"sourceRef": "BZfE",
+							"isPlantingEnd": true
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "thymian",
+			"nameDe": "Thymian",
+			"nameLat": "Thymus vulgaris",
+			"family": "lippenbluetler",
+			"feedingType": "LIGHT",
+			"lifecycle": "PERENNIAL",
+			"lifespanYears": 5,
+			"rowSpacingCm": 20,
+			"inRowSpacingCm": 20,
+			"toxicityLevel": "NONE",
+			"toxicityDe": "Unbedenklich.",
+			"careDe": "Halbstrauch: im Frühjahr um ein Drittel zurückschneiden, nicht ins alte Holz. Keine Staunässe. Düngung: Keine Düngung nötig, magerer Boden steigert das Aroma.",
+			"storageDe": "Zweige getrocknet aufbewahren.",
+			"defaultSourcing": "SEEDLING",
+			"outdoor": true,
+			"heightMinCm": 15,
+			"heightMaxCm": 30,
+			"wikiTitle": "Echter Thymian",
+			"sourceRef": "BZfE, Praxis",
+			"routes": [
+				{
+					"slug": "pflanzung",
+					"nameDe": "Pflanzung",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "PLANT_OUT",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "04-15",
+							"offsetStartDays": 0,
+							"offsetEndDays": 46,
+							"labelDe": "Thymian pflanzen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "05-01",
+							"offsetStartDays": 0,
+							"offsetEndDays": 122,
+							"labelDe": "Thymian ernten",
+							"sourceRef": "BZfE"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "salbei",
+			"nameDe": "Salbei",
+			"nameLat": "Salvia officinalis",
+			"family": "lippenbluetler",
+			"feedingType": "LIGHT",
+			"lifecycle": "PERENNIAL",
+			"lifespanYears": 6,
+			"rowSpacingCm": 30,
+			"inRowSpacingCm": 40,
+			"toxicityLevel": "NONE",
+			"toxicityDe": "In Küchenmengen unbedenklich; ätherisches Öl (Thujon) nicht hoch dosieren.",
+			"careDe": "Halbstrauch: im April um ein Drittel zurückschneiden, damit er nicht verholzt. Junge Pflanzen im Winter mit Reisig schützen. Düngung: Kompost 1 l/m² im Frühjahr genügt.",
+			"storageDe": "Blätter trocknen.",
+			"defaultSourcing": "SEEDLING",
+			"outdoor": true,
+			"heightMinCm": 40,
+			"heightMaxCm": 60,
+			"wikiTitle": "Echter Salbei",
+			"sourceRef": "BZfE, Praxis",
+			"routes": [
+				{
+					"slug": "pflanzung",
+					"nameDe": "Pflanzung",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "PLANT_OUT",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "05-15",
+							"offsetStartDays": 0,
+							"offsetEndDays": 46,
+							"labelDe": "Salbei pflanzen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "PRUNE",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "04-01",
+							"offsetStartDays": 0,
+							"offsetEndDays": 29,
+							"labelDe": "Salbei zurückschneiden",
+							"sourceRef": "Praxis"
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "05-01",
+							"offsetStartDays": 0,
+							"offsetEndDays": 183,
+							"labelDe": "Salbei ernten",
+							"sourceRef": "BZfE"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "rosmarin",
+			"nameDe": "Rosmarin",
+			"nameLat": "Salvia rosmarinus",
+			"family": "lippenbluetler",
+			"feedingType": "LIGHT",
+			"lifecycle": "PERENNIAL",
+			"lifespanYears": 10,
+			"rowSpacingCm": 50,
+			"inRowSpacingCm": 50,
+			"toxicityLevel": "NONE",
+			"toxicityDe": "Unbedenklich.",
+			"careDe": "Nur wenige Sorten sind bedingt winterhart. Im Topf hell und kühl (5–10 °C) überwintern, kaum gießen. Düngung: Mai 1× Kräuterdünger nach Packung, sonst nichts.",
+			"storageDe": "Zweige trocknen oder frisch einfrieren.",
+			"defaultSourcing": "SEEDLING",
+			"outdoor": true,
+			"heightMinCm": 50,
+			"heightMaxCm": 100,
+			"wikiTitle": "Rosmarin",
+			"sourceRef": "BZfE, Praxis",
+			"routes": [
+				{
+					"slug": "pflanzung",
+					"nameDe": "Pflanzung",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "PLANT_OUT",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "04-20",
+							"offsetStartDays": 0,
+							"offsetEndDays": 86,
+							"labelDe": "Rosmarin pflanzen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "04-15",
+							"offsetStartDays": 0,
+							"offsetEndDays": 168,
+							"labelDe": "Rosmarin ernten",
+							"sourceRef": "BZfE"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "oregano",
+			"nameDe": "Oregano",
+			"nameLat": "Origanum vulgare",
+			"family": "lippenbluetler",
+			"feedingType": "LIGHT",
+			"lifecycle": "PERENNIAL",
+			"lifespanYears": 5,
+			"rowSpacingCm": 20,
+			"inRowSpacingCm": 15,
+			"toxicityLevel": "NONE",
+			"toxicityDe": "Unbedenklich.",
+			"careDe": "Winterhart. Nach der Blüte zurückschneiden. Bienenweide. Düngung: Keine Düngung nötig.",
+			"storageDe": "Kurz vor der Blüte ernten und trocknen – getrocknet aromatischer.",
+			"defaultSourcing": "SEEDLING",
+			"outdoor": true,
+			"heightMinCm": 30,
+			"heightMaxCm": 60,
+			"wikiTitle": "Oregano",
+			"sourceRef": "BZfE, Praxis",
+			"routes": [
+				{
+					"slug": "pflanzung",
+					"nameDe": "Pflanzung",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "PLANT_OUT",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "05-01",
+							"offsetStartDays": 0,
+							"offsetEndDays": 60,
+							"labelDe": "Oregano pflanzen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "06-01",
+							"offsetStartDays": 0,
+							"offsetEndDays": 91,
+							"labelDe": "Oregano ernten",
+							"sourceRef": "BZfE"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "zitronenmelisse",
+			"nameDe": "Zitronenmelisse",
+			"nameLat": "Melissa officinalis",
+			"family": "lippenbluetler",
+			"feedingType": "LIGHT",
+			"lifecycle": "PERENNIAL",
+			"lifespanYears": 8,
+			"rowSpacingCm": 30,
+			"inRowSpacingCm": 30,
+			"toxicityLevel": "NONE",
+			"toxicityDe": "Unbedenklich.",
+			"careDe": "Sät sich stark aus: Blüten vor der Samenreife abschneiden. Nach der ersten Ernte bodennah schneiden, treibt neu aus. Düngung: Kompost 1–2 l/m² im Frühjahr.",
+			"storageDe": "Blätter trocknen (verlieren Aroma) oder frisch einfrieren.",
+			"defaultSourcing": "SEEDLING",
+			"outdoor": true,
+			"heightMinCm": 50,
+			"heightMaxCm": 80,
+			"wikiTitle": "Zitronenmelisse",
+			"sourceRef": "BZfE, Praxis",
+			"routes": [
+				{
+					"slug": "pflanzung",
+					"nameDe": "Pflanzung",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "PLANT_OUT",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "05-15",
+							"offsetStartDays": 0,
+							"offsetEndDays": 138,
+							"labelDe": "Zitronenmelisse pflanzen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "06-15",
+							"offsetStartDays": 0,
+							"offsetEndDays": 107,
+							"labelDe": "Zitronenmelisse ernten",
+							"sourceRef": "BZfE"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "pfefferminze",
+			"nameDe": "Pfefferminze",
+			"nameLat": "Mentha × piperita",
+			"family": "lippenbluetler",
+			"feedingType": "LIGHT",
+			"lifecycle": "PERENNIAL",
+			"lifespanYears": 5,
+			"rowSpacingCm": 30,
+			"inRowSpacingCm": 30,
+			"toxicityLevel": "NONE",
+			"toxicityDe": "Unbedenklich.",
+			"careDe": "Bildet lange Ausläufer: Wurzelsperre oder Topf. Alle 3–4 Jahre an neuen Platz (Minzrost). Düngung: Kompost 2 l/m² im Frühjahr.",
+			"storageDe": "Blätter trocknen für Tee.",
+			"defaultSourcing": "SEEDLING",
+			"outdoor": true,
+			"heightMinCm": 30,
+			"heightMaxCm": 80,
+			"wikiTitle": "Pfeffer-Minze",
+			"sourceRef": "BZfE, Praxis",
+			"routes": [
+				{
+					"slug": "pflanzung",
+					"nameDe": "Pflanzung",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "PLANT_OUT",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "04-01",
+							"offsetStartDays": 0,
+							"offsetEndDays": 60,
+							"labelDe": "Pfefferminze pflanzen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "06-01",
+							"offsetStartDays": 0,
+							"offsetEndDays": 152,
+							"labelDe": "Pfefferminze ernten",
+							"sourceRef": "BZfE"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "liebstoeckel",
+			"nameDe": "Liebstöckel",
+			"nameLat": "Levisticum officinale",
+			"family": "doldenbluetler",
+			"feedingType": "MEDIUM",
+			"lifecycle": "PERENNIAL",
+			"lifespanYears": 10,
+			"rowSpacingCm": 50,
+			"inRowSpacingCm": 50,
+			"toxicityLevel": "NONE",
+			"toxicityDe": "Unbedenklich.",
+			"careDe": "Wird sehr groß – eine Pflanze reicht. Steht gern am Beetrand, nicht zwischen Gemüse. Düngung: Kompost 3 l/m² im Frühjahr.",
+			"storageDe": "Blätter trocknen oder einfrieren.",
+			"defaultSourcing": "SEEDLING",
+			"outdoor": true,
+			"heightMinCm": 100,
+			"heightMaxCm": 200,
+			"wikiTitle": "Liebstöckel",
+			"sourceRef": "BZfE, Praxis",
+			"routes": [
+				{
+					"slug": "pflanzung",
+					"nameDe": "Pflanzung",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "PLANT_OUT",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "03-15",
+							"offsetStartDays": 0,
+							"offsetEndDays": 46,
+							"labelDe": "Liebstöckel pflanzen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "05-15",
+							"offsetStartDays": 0,
+							"offsetEndDays": 138,
+							"labelDe": "Liebstöckel ernten",
+							"sourceRef": "BZfE"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "bohnenkraut",
+			"nameDe": "Bohnenkraut",
+			"nameLat": "Satureja hortensis",
+			"family": "lippenbluetler",
+			"feedingType": "LIGHT",
+			"lifecycle": "ANNUAL",
+			"rowSpacingCm": 25,
+			"inRowSpacingCm": 25,
+			"toxicityLevel": "NONE",
+			"toxicityDe": "Unbedenklich.",
+			"careDe": "Lichtkeimer, nur andrücken. Klassischer Nachbar der Bohnen – soll Bohnenblattläuse fernhalten. Düngung: Keine Düngung nötig.",
+			"storageDe": "Kurz vor der Blüte ernten und trocknen.",
+			"defaultSourcing": "SEED",
+			"outdoor": true,
+			"heightMinCm": 20,
+			"heightMaxCm": 40,
+			"wikiTitle": "Sommer-Bohnenkraut",
+			"sourceRef": "BZfE, Praxis",
+			"routes": [
+				{
+					"slug": "direktsaat",
+					"nameDe": "Direktsaat",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "DIRECT_SOW",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": 0,
+							"offsetEndDays": 31,
+							"labelDe": "Bohnenkraut säen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "PREV_STEP",
+							"offsetStartDays": 45,
+							"offsetEndDays": 90,
+							"labelDe": "Bohnenkraut ernten",
+							"sourceRef": "BZfE",
+							"isPlantingEnd": true
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "majoran",
+			"minTempC": 3,
+			"nameDe": "Majoran",
+			"nameLat": "Origanum majorana",
+			"family": "lippenbluetler",
+			"feedingType": "LIGHT",
+			"lifecycle": "ANNUAL",
+			"rowSpacingCm": 20,
+			"inRowSpacingCm": 20,
+			"toxicityLevel": "NONE",
+			"toxicityDe": "Unbedenklich.",
+			"careDe": "Nicht winterhart, wird einjährig kultiviert. Lichtkeimer, keimt langsam. Düngung: Kompost 1 l/m², sonst keine Düngung.",
+			"storageDe": "Zur Blüte ernten und trocknen.",
+			"defaultSourcing": "SEEDLING",
+			"outdoor": true,
+			"germTempMinC": 15,
+			"germTempMaxC": 20,
+			"heightMinCm": 20,
+			"heightMaxCm": 40,
+			"wikiTitle": "Majoran",
+			"sourceRef": "Praxis",
+			"routes": [
+				{
+					"slug": "vorkultur",
+					"nameDe": "Vorkultur → Pflanzung",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "PRESOW",
+							"location": "WINDOWSILL",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -75,
+							"offsetEndDays": -30,
+							"labelDe": "Majoran vorziehen",
+							"sourceRef": "Praxis"
+						},
+						{
+							"type": "PLANT_OUT",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": 0,
+							"offsetEndDays": 31,
+							"labelDe": "Majoran auspflanzen",
+							"sourceRef": "Praxis",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": 47,
+							"offsetEndDays": 138,
+							"labelDe": "Majoran ernten",
+							"sourceRef": "Praxis",
+							"isPlantingEnd": true
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "borretsch",
+			"nameDe": "Borretsch",
+			"nameLat": "Borago officinalis",
+			"family": "raublatt",
+			"feedingType": "LIGHT",
+			"lifecycle": "ANNUAL",
+			"rowSpacingCm": 40,
+			"inRowSpacingCm": 40,
+			"toxicityLevel": "CAUTION",
+			"toxicityDe": "Enthält Pyrrolizidinalkaloide: Blätter und Blüten nur gelegentlich und in kleinen Mengen essen.",
+			"careDe": "Bienenmagnet, sät sich selbst aus. Verträgt kein Umpflanzen. Düngung: Keine Düngung nötig.",
+			"storageDe": "Frisch verwenden.",
+			"defaultSourcing": "SEED",
+			"outdoor": true,
+			"heightMinCm": 40,
+			"heightMaxCm": 80,
+			"wikiTitle": "Borretsch",
+			"sourceRef": "Praxis",
+			"routes": [
+				{
+					"slug": "direktsaat",
+					"nameDe": "Direktsaat",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "DIRECT_SOW",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -30,
+							"offsetEndDays": 46,
+							"labelDe": "Borretsch säen",
+							"sourceRef": "Praxis",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "PREV_STEP",
+							"offsetStartDays": 42,
+							"offsetEndDays": 70,
+							"labelDe": "Borretsch ernten",
+							"sourceRef": "Praxis",
+							"isPlantingEnd": true
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "lavendel",
+			"nameDe": "Lavendel",
+			"nameLat": "Lavandula angustifolia",
+			"family": "lippenbluetler",
+			"feedingType": "LIGHT",
+			"lifecycle": "PERENNIAL",
+			"lifespanYears": 10,
+			"rowSpacingCm": 40,
+			"inRowSpacingCm": 40,
+			"toxicityLevel": "CAUTION",
+			"toxicityDe": "Für Menschen unbedenklich; ätherisches Öl ist für Katzen schädlich – Blüten nicht fressen lassen.",
+			"careDe": "Echter Lavendel ist winterhart. Im Frühjahr um ein Drittel und nach der Blüte leicht zurückschneiden, nie ins alte Holz. Düngung: Keine Düngung nötig.",
+			"storageDe": "Blütenstände kopfüber trocknen.",
+			"defaultSourcing": "SEEDLING",
+			"outdoor": true,
+			"heightMinCm": 40,
+			"heightMaxCm": 60,
+			"wikiTitle": "Echter Lavendel",
+			"sourceRef": "Praxis",
+			"routes": [
+				{
+					"slug": "pflanzung",
+					"nameDe": "Pflanzung",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "PLANT_OUT",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "04-15",
+							"offsetStartDays": 0,
+							"offsetEndDays": 46,
+							"labelDe": "Lavendel pflanzen",
+							"sourceRef": "Praxis",
+							"isPlantingStart": true
+						},
+						{
+							"type": "PRUNE",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "03-15",
+							"offsetStartDays": 0,
+							"offsetEndDays": 31,
+							"labelDe": "Lavendel um ein Drittel zurückschneiden",
+							"sourceRef": "Praxis"
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "FIXED_MMDD",
+							"fixedMmdd": "06-20",
+							"offsetStartDays": 0,
+							"offsetEndDays": 41,
+							"labelDe": "Lavendelblüten ernten",
+							"sourceRef": "Praxis"
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "ringelblume",
+			"nameDe": "Ringelblume",
+			"nameLat": "Calendula officinalis",
+			"family": "korbbluetler",
+			"feedingType": "LIGHT",
+			"lifecycle": "ANNUAL",
+			"rowSpacingCm": 30,
+			"inRowSpacingCm": 25,
+			"toxicityLevel": "NONE",
+			"toxicityDe": "Unbedenklich, Blüten essbar.",
+			"careDe": "Bienenweide, lockt Nützlinge an und soll Nematoden im Boden mindern. Sät sich selbst aus. Verblühtes abschneiden verlängert die Blüte. Düngung: Keine Düngung nötig.",
+			"storageDe": "Blüten trocknen (Tee, Salbe).",
+			"defaultSourcing": "SEED",
+			"outdoor": true,
+			"heightMinCm": 30,
+			"heightMaxCm": 60,
+			"wikiTitle": "Ringelblume",
+			"sourceRef": "Praxis",
+			"routes": [
+				{
+					"slug": "direktsaat",
+					"nameDe": "Direktsaat",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "DIRECT_SOW",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -44,
+							"offsetEndDays": 31,
+							"labelDe": "Ringelblumen säen",
+							"sourceRef": "Praxis",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "PREV_STEP",
+							"offsetStartDays": 50,
+							"offsetEndDays": 70,
+							"labelDe": "Ringelblumenblüten ernten",
+							"sourceRef": "Praxis",
+							"isPlantingEnd": true
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "kapuzinerkresse",
+			"minTempC": 2,
+			"nameDe": "Kapuzinerkresse",
+			"nameLat": "Tropaeolum majus",
+			"family": "kapuzinerkresse",
+			"feedingType": "LIGHT",
+			"lifecycle": "ANNUAL",
+			"rowSpacingCm": 30,
+			"inRowSpacingCm": 30,
+			"toxicityLevel": "NONE",
+			"toxicityDe": "Unbedenklich, Blätter, Blüten und Knospen essbar (scharf).",
+			"careDe": "Frostempfindlich. Lockt Blattläuse von Nachbarn weg (Fangpflanze). Passt als Bodendecker unter Obst und Beeren. Düngung: Keine Düngung – sonst viel Laub, wenig Blüten.",
+			"storageDe": "Frisch verwenden; Knospen wie Kapern einlegen.",
+			"defaultSourcing": "SEED",
+			"outdoor": true,
+			"heightMinCm": 20,
+			"heightMaxCm": 30,
+			"wikiTitle": "Große Kapuzinerkresse",
+			"sourceRef": "BZfE, Praxis",
+			"routes": [
+				{
+					"slug": "direktsaat",
+					"nameDe": "Direktsaat",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "DIRECT_SOW",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -14,
+							"offsetEndDays": 31,
+							"labelDe": "Kapuzinerkresse säen",
+							"sourceRef": "BZfE",
+							"isPlantingStart": true
+						},
+						{
+							"type": "HARVEST",
+							"location": "BED",
+							"anchor": "PREV_STEP",
+							"offsetStartDays": 42,
+							"offsetEndDays": 60,
+							"labelDe": "Kapuzinerkresse ernten",
+							"sourceRef": "BZfE",
+							"isPlantingEnd": true
+						}
+					]
+				}
+			]
+		},
+		{
+			"slug": "tagetes",
+			"minTempC": 2,
+			"nameDe": "Tagetes",
+			"nameLat": "Tagetes patula",
+			"family": "korbbluetler",
+			"feedingType": "LIGHT",
+			"lifecycle": "ANNUAL",
+			"rowSpacingCm": 25,
+			"inRowSpacingCm": 25,
+			"toxicityLevel": "CAUTION",
+			"toxicityDe": "Pflanzensaft kann Haut reizen; nicht essen. Für Haustiere leicht giftig.",
+			"careDe": "Frostempfindlich. Wurzeln sollen bodenbürtige Nematoden mindern – dafür dicht und ganze Saison pflanzen. Zieht Schnecken an (Lockpflanze). Düngung: Keine Düngung nötig.",
+			"defaultSourcing": "SEEDLING",
+			"outdoor": true,
+			"heightMinCm": 20,
+			"heightMaxCm": 50,
+			"wikiTitle": "Tagetes",
+			"sourceRef": "Praxis",
+			"routes": [
+				{
+					"slug": "vorkultur",
+					"nameDe": "Vorkultur → Pflanzung",
+					"isDefault": true,
+					"steps": [
+						{
+							"type": "PRESOW",
+							"location": "WINDOWSILL",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": -61,
+							"offsetEndDays": -30,
+							"labelDe": "Tagetes vorziehen",
+							"sourceRef": "Praxis"
+						},
+						{
+							"type": "PLANT_OUT",
+							"location": "BED",
+							"anchor": "LAST_FROST",
+							"offsetStartDays": 0,
+							"offsetEndDays": 21,
+							"labelDe": "Tagetes auspflanzen",
+							"sourceRef": "Praxis",
+							"isPlantingStart": true
+						}
+					]
+				}
+			]
+		}
+	],
+	"companions": [
+		{
+			"a": "tomate",
+			"b": "moehre",
+			"relation": "GOOD",
+			"sourceRef": "BUND"
+		},
+		{
+			"a": "tomate",
+			"b": "salat",
+			"relation": "GOOD",
+			"sourceRef": "BUND"
+		},
+		{
+			"a": "tomate",
+			"b": "radieschen",
+			"relation": "GOOD",
+			"sourceRef": "BUND"
+		},
+		{
+			"a": "tomate",
+			"b": "paprika",
+			"relation": "GOOD",
+			"sourceRef": "Hornbach"
+		},
+		{
+			"a": "tomate",
+			"b": "kartoffel",
+			"relation": "BAD",
+			"sourceRef": "BUND"
+		},
+		{
+			"a": "tomate",
+			"b": "gurke",
+			"relation": "BAD",
+			"sourceRef": "Hornbach"
+		},
+		{
+			"a": "gurke",
+			"b": "zwiebel",
+			"relation": "GOOD",
+			"sourceRef": "BUND"
+		},
+		{
+			"a": "gurke",
+			"b": "salat",
+			"relation": "GOOD",
+			"sourceRef": "BUND"
+		},
+		{
+			"a": "gurke",
+			"b": "paprika",
+			"relation": "GOOD",
+			"sourceRef": "BUND"
+		},
+		{
+			"a": "gurke",
+			"b": "radieschen",
+			"relation": "BAD",
+			"sourceRef": "BUND"
+		},
+		{
+			"a": "salat",
+			"b": "zwiebel",
+			"relation": "GOOD",
+			"sourceRef": "BUND"
+		},
+		{
+			"a": "salat",
+			"b": "radieschen",
+			"relation": "GOOD",
+			"sourceRef": "BUND"
+		},
+		{
+			"a": "salat",
+			"b": "erdbeere",
+			"relation": "GOOD",
+			"sourceRef": "BUND"
+		},
+		{
+			"a": "radieschen",
+			"b": "moehre",
+			"relation": "GOOD",
+			"sourceRef": "BUND"
+		},
+		{
+			"a": "radieschen",
+			"b": "erdbeere",
+			"relation": "GOOD",
+			"sourceRef": "BUND"
+		},
+		{
+			"a": "zwiebel",
+			"b": "moehre",
+			"relation": "GOOD",
+			"sourceRef": "BUND"
+		},
+		{
+			"a": "zwiebel",
+			"b": "erdbeere",
+			"relation": "GOOD",
+			"sourceRef": "BUND"
+		},
+		{
+			"a": "moehre",
+			"b": "paprika",
+			"relation": "GOOD",
+			"sourceRef": "BUND"
+		},
+		{
+			"a": "erdbeere",
+			"b": "kartoffel",
+			"relation": "BAD",
+			"sourceRef": "BUND"
+		},
+		{
+			"a": "erdbeere",
+			"b": "tomate",
+			"relation": "BAD",
+			"sourceRef": "BUND"
+		},
+		{
+			"a": "erdbeere",
+			"b": "himbeere",
+			"relation": "BAD",
+			"sourceRef": "BUND"
+		},
+		{
+			"a": "himbeere",
+			"b": "kartoffel",
+			"relation": "BAD",
+			"sourceRef": "Praxis"
+		},
+		{
+			"a": "himbeere",
+			"b": "tomate",
+			"relation": "BAD",
+			"sourceRef": "Praxis"
+		},
+		{
+			"a": "erdbeere",
+			"b": "sommerhimbeere",
+			"relation": "BAD",
+			"sourceRef": "BUND"
+		},
+		{
+			"a": "sommerhimbeere",
+			"b": "kartoffel",
+			"relation": "BAD",
+			"sourceRef": "Praxis"
+		},
+		{
+			"a": "sommerhimbeere",
+			"b": "tomate",
+			"relation": "BAD",
+			"sourceRef": "Praxis"
+		},
+		{
+			"a": "erdbeere",
+			"b": "paprika",
+			"relation": "GOOD",
+			"sourceRef": "BUND"
+		},
+		{
+			"a": "zwiebel",
+			"b": "paprika",
+			"relation": "GOOD",
+			"sourceRef": "BUND"
+		},
+		{
+			"a": "chili",
+			"b": "tomate",
+			"relation": "GOOD",
+			"sourceRef": "Hornbach"
+		},
+		{
+			"a": "chili",
+			"b": "moehre",
+			"relation": "GOOD",
+			"sourceRef": "BUND"
+		},
+		{
+			"a": "chili",
+			"b": "zwiebel",
+			"relation": "GOOD",
+			"sourceRef": "BUND"
+		},
+		{
+			"a": "chili",
+			"b": "gurke",
+			"relation": "GOOD",
+			"sourceRef": "BUND"
+		},
+		{
+			"a": "chili",
+			"b": "erdbeere",
+			"relation": "GOOD",
+			"sourceRef": "BUND"
+		},
+		{
+			"a": "basilikum",
+			"b": "gurke",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "basilikum",
+			"b": "mangold",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "basilikum",
+			"b": "paprika",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "basilikum",
+			"b": "rosmarin",
+			"relation": "BAD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "basilikum",
+			"b": "tomate",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "basilikum",
+			"b": "zucchini",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "bohnenkraut",
+			"b": "buschbohne",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "borretsch",
+			"b": "erdbeere",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "borretsch",
+			"b": "kuerbis",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "borretsch",
+			"b": "tomate",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "buschbohne",
+			"b": "erbse",
+			"relation": "BAD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "buschbohne",
+			"b": "erdbeere",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "buschbohne",
+			"b": "gurke",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "buschbohne",
+			"b": "kartoffel",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "buschbohne",
+			"b": "knoblauch",
+			"relation": "BAD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "buschbohne",
+			"b": "kohlrabi",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "buschbohne",
+			"b": "kopfkohl",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "buschbohne",
+			"b": "kuerbis",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "buschbohne",
+			"b": "lauch",
+			"relation": "BAD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "buschbohne",
+			"b": "mangold",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "buschbohne",
+			"b": "oregano",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "buschbohne",
+			"b": "radieschen",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "buschbohne",
+			"b": "rhabarber",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "buschbohne",
+			"b": "rosmarin",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "buschbohne",
+			"b": "rote-bete",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "buschbohne",
+			"b": "salat",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "buschbohne",
+			"b": "schnittlauch",
+			"relation": "BAD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "buschbohne",
+			"b": "spinat",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "buschbohne",
+			"b": "zucchini",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "buschbohne",
+			"b": "zwiebel",
+			"relation": "BAD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "dill",
+			"b": "erbse",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "dill",
+			"b": "gurke",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "dill",
+			"b": "kopfkohl",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "dill",
+			"b": "kuerbis",
+			"relation": "BAD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "dill",
+			"b": "moehre",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "dill",
+			"b": "petersilie",
+			"relation": "BAD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "dill",
+			"b": "rote-bete",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "dill",
+			"b": "salat",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "dill",
+			"b": "zwiebel",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "erbse",
+			"b": "gurke",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "erbse",
+			"b": "kartoffel",
+			"relation": "BAD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "erbse",
+			"b": "knoblauch",
+			"relation": "BAD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "erbse",
+			"b": "kohlrabi",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "erbse",
+			"b": "kopfkohl",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "erbse",
+			"b": "lauch",
+			"relation": "BAD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "erbse",
+			"b": "moehre",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "erbse",
+			"b": "paprika",
+			"relation": "BAD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "erbse",
+			"b": "radieschen",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "erbse",
+			"b": "salat",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "erbse",
+			"b": "salbei",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "erbse",
+			"b": "schnittlauch",
+			"relation": "BAD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "erbse",
+			"b": "tomate",
+			"relation": "BAD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "erbse",
+			"b": "zwiebel",
+			"relation": "BAD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "erdbeere",
+			"b": "knoblauch",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "erdbeere",
+			"b": "kopfkohl",
+			"relation": "BAD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "erdbeere",
+			"b": "lauch",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "erdbeere",
+			"b": "petersilie",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "erdbeere",
+			"b": "schnittlauch",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "erdbeere",
+			"b": "spinat",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "erdbeere",
+			"b": "thymian",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "erdbeere",
+			"b": "zitronenmelisse",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "gurke",
+			"b": "kapuzinerkresse",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "gurke",
+			"b": "knoblauch",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "gurke",
+			"b": "kopfkohl",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "gurke",
+			"b": "kuerbis",
+			"relation": "BAD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "gurke",
+			"b": "oregano",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "gurke",
+			"b": "rosmarin",
+			"relation": "BAD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "gurke",
+			"b": "salbei",
+			"relation": "BAD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "gurke",
+			"b": "zitronenmelisse",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "gurke",
+			"b": "zucchini",
+			"relation": "BAD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "himbeere",
+			"b": "knoblauch",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "himbeere",
+			"b": "ringelblume",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "kapuzinerkresse",
+			"b": "kartoffel",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "kapuzinerkresse",
+			"b": "kopfkohl",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "kapuzinerkresse",
+			"b": "kuerbis",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "kapuzinerkresse",
+			"b": "paprika",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "kapuzinerkresse",
+			"b": "radieschen",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "kapuzinerkresse",
+			"b": "tomate",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "kapuzinerkresse",
+			"b": "zucchini",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "kartoffel",
+			"b": "kohlrabi",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "kartoffel",
+			"b": "kopfkohl",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "kartoffel",
+			"b": "kuerbis",
+			"relation": "BAD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "kartoffel",
+			"b": "rhabarber",
+			"relation": "BAD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "kartoffel",
+			"b": "rote-bete",
+			"relation": "BAD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "kartoffel",
+			"b": "spinat",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "kartoffel",
+			"b": "zucchini",
+			"relation": "BAD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "knoblauch",
+			"b": "kopfkohl",
+			"relation": "BAD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "knoblauch",
+			"b": "lauch",
+			"relation": "BAD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "knoblauch",
+			"b": "moehre",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "knoblauch",
+			"b": "petersilie",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "knoblauch",
+			"b": "tomate",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "knoblauch",
+			"b": "zwiebel",
+			"relation": "BAD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "kohlrabi",
+			"b": "lauch",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "kohlrabi",
+			"b": "pfefferminze",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "kohlrabi",
+			"b": "rote-bete",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "kohlrabi",
+			"b": "salat",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "kohlrabi",
+			"b": "spinat",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "kopfkohl",
+			"b": "mangold",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "kopfkohl",
+			"b": "pfefferminze",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "kopfkohl",
+			"b": "rhabarber",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "kopfkohl",
+			"b": "rote-bete",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "kopfkohl",
+			"b": "salat",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "kopfkohl",
+			"b": "salbei",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "kopfkohl",
+			"b": "schnittlauch",
+			"relation": "BAD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "kopfkohl",
+			"b": "spinat",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "kopfkohl",
+			"b": "thymian",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "kopfkohl",
+			"b": "zitronenmelisse",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "kopfkohl",
+			"b": "zwiebel",
+			"relation": "BAD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "kuerbis",
+			"b": "oregano",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "kuerbis",
+			"b": "thymian",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "kuerbis",
+			"b": "zucchini",
+			"relation": "BAD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "lauch",
+			"b": "moehre",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "lauch",
+			"b": "rote-bete",
+			"relation": "BAD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "lauch",
+			"b": "tomate",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "mangold",
+			"b": "moehre",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "mangold",
+			"b": "radieschen",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "mangold",
+			"b": "rote-bete",
+			"relation": "BAD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "mangold",
+			"b": "salat",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "mangold",
+			"b": "spinat",
+			"relation": "BAD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "mangold",
+			"b": "zucchini",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "moehre",
+			"b": "petersilie",
+			"relation": "BAD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "moehre",
+			"b": "rosmarin",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "moehre",
+			"b": "rote-bete",
+			"relation": "BAD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "moehre",
+			"b": "salbei",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "moehre",
+			"b": "schnittlauch",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "oregano",
+			"b": "zucchini",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "petersilie",
+			"b": "pfefferminze",
+			"relation": "BAD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "petersilie",
+			"b": "radieschen",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "petersilie",
+			"b": "salat",
+			"relation": "BAD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "petersilie",
+			"b": "tomate",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "petersilie",
+			"b": "zwiebel",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "pfefferminze",
+			"b": "tomate",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "radieschen",
+			"b": "spinat",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "rhabarber",
+			"b": "salat",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "rhabarber",
+			"b": "spinat",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "rosmarin",
+			"b": "salbei",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "rosmarin",
+			"b": "thymian",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "rote-bete",
+			"b": "salat",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "rote-bete",
+			"b": "spinat",
+			"relation": "BAD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "rote-bete",
+			"b": "tomate",
+			"relation": "BAD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "rote-bete",
+			"b": "zwiebel",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "salat",
+			"b": "schnittlauch",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "salat",
+			"b": "thymian",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "salat",
+			"b": "zitronenmelisse",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "salbei",
+			"b": "thymian",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "salbei",
+			"b": "zwiebel",
+			"relation": "BAD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "schnittlauch",
+			"b": "tomate",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "spinat",
+			"b": "tomate",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "tomate",
+			"b": "zitronenmelisse",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		},
+		{
+			"a": "zucchini",
+			"b": "zwiebel",
+			"relation": "GOOD",
+			"sourceRef": "Mischkultur"
+		}
+	]
+}

@@ -16,6 +16,6 @@ export default async function setup() {
 	const db = drizzle(client, { schema });
 	await migrate(db, { migrationsFolder: 'drizzle' });
 	await seedPlants(db);
-	await seedGardenStarter(db);
+	await seedGardenStarter(db, '2027-05-12'); // seasons 2026 + 2027, as the tests expect
 	await client.end();
 }

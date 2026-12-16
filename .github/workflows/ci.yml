@@ -95,7 +95,7 @@ jobs:
           echo "species=$species beds=$beds seasons=$seasons"
           [ "$species" -gt 0 ] && [ "$beds" -gt 0 ] && [ "$seasons" -gt 0 ]
       - name: Set password with the container's own tool
-        run: printf '%s\n%s\n' "$E2E_PASSWORD" "$E2E_PASSWORD" | docker compose exec -T app node --experimental-strip-types scripts/set-password.ts
+        run: printf '%s\n%s\n' "$E2E_PASSWORD" "$E2E_PASSWORD" | docker compose exec -T app reset-password
       - name: E2E tests
         run: pnpm e2e
       - name: No errors in app log

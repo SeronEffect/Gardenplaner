@@ -1,5 +1,5 @@
-# Local development: `docker compose up -d db`
-# Full stack (app + db): `docker compose up -d --build`
+# Development: `docker compose up -d db` (database only) or `docker compose up -d --build` (app + db).
+# Self-hosting with the released image: selbst-hosten/docker-compose.yml
 services:
   db:
     image: postgres:16-alpine
@@ -18,15 +18,14 @@ services:
       retries: 10
 
   app:
-    build:
-      context: .
-      args:
-        # Public URL of the app – baked in at build time (adapter-node 6 ignores ORIGIN at runtime)
-        ORIGIN: ${ORIGIN:-http://localhost:3000}
+    build: .
     restart: unless-stopped
     environment:
       DATABASE_URL: postgres://garden:${POSTGRES_PASSWORD}@db:5432/garden
+      ORIGIN: ${ORIGIN:-}
       VAPID_SUBJECT: ${VAPID_SUBJECT:-}
+    volumes:
+      - backups:/backups
     ports:
       - '127.0.0.1:3000:3000'
     depends_on:
@@ -35,3 +34,4 @@ services:
 
 volumes:
   pgdata:
+  backups:

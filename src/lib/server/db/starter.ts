@@ -2,15 +2,19 @@
 // Beds as described (04.11.2026); sizes/positions marked "prüfen" are placeholders to adjust in the app.
 import type { Db } from './index.ts';
 import * as t from './schema.ts';
+import { todayIso } from '../../rules/weeks.ts';
 
 const CHECK = 'Maße und Position bitte prüfen (Platzhalter).';
 
-export async function seedGardenStarter(db: Db): Promise<void> {
+export async function seedGardenStarter(db: Db, today = todayIso()): Promise<void> {
 	const seasons = await db.select({ id: t.seasons.id }).from(t.seasons).limit(1);
 	if (seasons.length === 0) {
+		// Last year as history, this year to plan (from autumn on, already the next one)
+		const [y, m] = today.split('-').map(Number);
+		const plan = m >= 9 ? y + 1 : y;
 		await db.insert(t.seasons).values([
-			{ year: 2026, status: 'HISTORY' },
-			{ year: 2027, status: 'PLANNING' }
+			{ year: plan - 1, status: 'HISTORY' },
+			{ year: plan, status: 'PLANNING' }
 		]);
 	}
 

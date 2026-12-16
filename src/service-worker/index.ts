@@ -59,7 +59,7 @@ sw.addEventListener('fetch', (event) => {
 	const { request } = event;
 	if (request.method !== 'GET') return;
 	const url = new URL(request.url);
-	if (url.origin !== sw.location.origin || url.pathname.startsWith('/anmelden')) return;
+	if (url.origin !== sw.location.origin || url.pathname.startsWith('/anmelden') || url.pathname.startsWith('/einrichtung')) return;
 	if (ASSETS.has(url.pathname)) {
 		event.respondWith(caches.match(request).then((hit) => hit ?? fetch(request)));
 		return;

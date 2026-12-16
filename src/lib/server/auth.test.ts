@@ -52,7 +52,7 @@ describe('LoginThrottle', () => {
 
 describe('isPublicPath', () => {
 	it('lets the login page and app shell files through', () => {
-		for (const p of ['/anmelden', '/manifest.webmanifest', '/service-worker.js', '/favicon.png', '/icons/icon-192.png', '/_app/immutable/x.js', '/robots.txt']) {
+		for (const p of ['/anmelden', '/einrichtung', '/manifest.webmanifest', '/service-worker.js', '/favicon.png', '/icons/icon-192.png', '/_app/immutable/x.js', '/robots.txt']) {
 			expect(isPublicPath(p), p).toBe(true);
 		}
 		for (const p of ['/', '/garten', '/tagebuch', '/anmelden-x', '/gartenplan/beet/1']) expect(isPublicPath(p), p).toBe(false);
