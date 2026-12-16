@@ -1,7 +1,6 @@
 <script lang="ts">
-	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { SEASON_STATUS } from '#lib/i18n/de.ts';
+	import SeasonSwitch from '#lib/components/SeasonSwitch.svelte';
 	import type { LayoutProps } from './$types';
 
 	let { data, children }: LayoutProps = $props();
@@ -9,9 +8,6 @@
 	const year = $derived(data.season?.year ?? null);
 	const onShopping = $derived(page.url.pathname.startsWith('/saisonplanung/einkaufsliste'));
 
-	function changeSeason(e: Event) {
-		goto(`${page.url.pathname}?jahr=${(e.currentTarget as HTMLSelectElement).value}`);
-	}
 </script>
 
 <svelte:head>
@@ -21,12 +17,7 @@
 <div class="head">
 	<h1>Saisonplanung</h1>
 	{#if data.seasons.length}
-		<label for="saison" class="muted">Saison</label>
-		<select id="saison" value={String(year)} onchange={changeSeason}>
-			{#each data.seasons as s (s.id)}
-				<option value={String(s.year)}>{s.year} ({SEASON_STATUS[s.status]})</option>
-			{/each}
-		</select>
+		<SeasonSwitch seasons={data.seasons} {year} />
 	{/if}
 </div>
 
@@ -57,13 +48,6 @@
 	}
 	.head h1 {
 		margin-right: auto;
-	}
-	select {
-		min-height: 40px;
-		padding: 6px 10px;
-		border-radius: 8px;
-		border: 1px solid var(--line);
-		background: var(--field);
 	}
 	.tabs {
 		display: flex;

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Choice from '#lib/components/Choice.svelte';
 	import { enhance } from '$app/forms';
 	import { page } from '$app/state';
 	import { formatIsoDate } from '#lib/i18n/de.ts';
@@ -31,17 +32,8 @@
 <div class="head">
 	<h1>Tagebuch</h1>
 	<form method="GET" class="filter">
-		<label>Jahr
-			<select name="jahr" value={String(data.year)} onchange={(e) => e.currentTarget.form?.requestSubmit()}>
-				{#each data.years as y (y)}<option value={String(y)}>{y}</option>{/each}
-			</select>
-		</label>
-		<label>Beet
-			<select name="beet" value={data.bedId ? String(data.bedId) : ''} onchange={(e) => e.currentTarget.form?.requestSubmit()}>
-				<option value="">alle</option>
-				{#each data.beds as b (b.id)}<option value={String(b.id)}>{b.name}</option>{/each}
-			</select>
-		</label>
+		<Choice name="jahr" label="Jahr" variant="chips" value={data.year} options={data.years.map((y): [number, string] => [y, String(y)])} onchange={(e) => e.currentTarget.form?.requestSubmit()} />
+		<Choice name="beet" label="Beet" variant="chips" value={data.bedId ?? ''} options={[['', 'alle'], ...data.beds.map((b): [number, string] => [b.id, b.name])]} onchange={(e) => e.currentTarget.form?.requestSubmit()} />
 		<noscript><button class="btn" type="submit">Filtern</button></noscript>
 	</form>
 </div>
@@ -84,9 +76,7 @@
 			{#if type === 'HARVEST'}
 				<div class="row2">
 					<label>Menge <input name="amount" inputmode="decimal" required /></label>
-					<label>Einheit
-						<select name="unit">{#each HARVEST_UNITS as u (u)}<option value={u}>{u}</option>{/each}</select>
-					</label>
+					<Choice name="unit" label="Einheit" value={HARVEST_UNITS[0]} options={HARVEST_UNITS.map((u): [string, string] => [u, u])} />
 				</div>
 			{/if}
 			<label>Notiz {type === 'HARVEST' ? '(optional)' : ''}<textarea name="text" rows="3" maxlength="1000"></textarea></label>
@@ -149,14 +139,10 @@
 	}
 	.filter {
 		display: flex;
-		gap: 12px;
-	}
-	.filter label {
-		display: flex;
-		gap: 6px;
-		align-items: center;
-		font-size: 13px;
-		color: var(--muted);
+		gap: 12px 24px;
+		flex-wrap: wrap;
+		min-width: 0;
+		max-width: 100%;
 	}
 	select,
 	input,

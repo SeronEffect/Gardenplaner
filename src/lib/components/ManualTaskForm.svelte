@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Choice from './Choice.svelte';
 	import { enhance } from '$app/forms';
 	import { page } from '$app/state';
 
@@ -18,13 +19,7 @@
 		<label>Fällig ab <input name="dueStart" type="date" required value={defaultDate} /></label>
 		<label>bis (optional) <input name="dueEnd" type="date" /></label>
 	</div>
-	<label
-		>Beet (optional)
-		<select name="bedId">
-			<option value="">– keins –</option>
-			{#each beds as b (b.id)}<option value={b.id}>{b.name}</option>{/each}
-		</select>
-	</label>
+	<Choice name="bedId" label="Beet (optional)" variant="chips" options={[['', 'keins'], ...beds.map((b): [number, string] => [b.id, b.name])]} />
 	<label>Notiz <input name="notes" maxlength="500" /></label>
 	<button class="btn primary" type="submit">Aufgabe anlegen</button>
 </form>
@@ -43,8 +38,7 @@
 		font-size: 13px;
 		font-weight: 600;
 	}
-	input,
-	select {
+	input {
 		font-weight: 400;
 		font-size: 15px;
 		padding: 8px 10px;
