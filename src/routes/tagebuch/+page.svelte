@@ -9,9 +9,14 @@
 
 	let { data, form }: PageProps = $props();
 
-	let type = $state<'HARVEST' | 'NOTE'>('HARVEST');
+	let type = $state<string>('HARVEST');
 	// svelte-ignore state_referenced_locally
 	let plantingId = $state(data.plantingId ? String(data.plantingId) : '');
+	// svelte-ignore state_referenced_locally
+	let bedId = $state(String(data.plantings.find((p) => String(p.id) === plantingId)?.bedId ?? ''));
+	let speciesName = $state('');
+	const bedRows = $derived(data.plantings.filter((p) => String(p.bedId) === bedId));
+	const speciesId = $derived(data.species.find((s) => s.nameDe.toLowerCase() === speciesName.trim().toLowerCase())?.id ?? '');
 	const act = (name: string) => `?/${name}&${page.url.searchParams.toString()}`;
 	const fmt = (n: number) => n.toLocaleString('de-DE', { maximumFractionDigits: 2 });
 	/** Keep type, date and row for the next entry; only clear amount and note after saving. */
@@ -44,34 +49,18 @@
 		{#if form?.errors?.length}<ul class="err" role="alert">{#each form.errors as e, n (n)}<li>{e}</li>{/each}</ul>{/if}
 		{#if form?.saved}<p class="ok" role="status">✓ Gespeichert.</p>{/if}
 		<form method="POST" action={act('neu')} use:enhance={keepChoices} class="entry">
-			<fieldset class="types">
-				<legend class="visually-hidden">Art</legend>
-				<label><input type="radio" name="type" value="HARVEST" bind:group={type} /> Ernte</label>
-				<label><input type="radio" name="type" value="NOTE" bind:group={type} /> Notiz</label>
-			</fieldset>
+			<Choice name="type" label="Art" hideLabel bind:value={type} options={[['HARVEST', 'Ernte'], ['NOTE', 'Notiz']]} />
 			<label>Datum <input type="date" name="date" value={data.today} required /></label>
-			<label
-				>Reihe {type === 'NOTE' ? '(optional)' : ''}
-				<select name="plantingId" bind:value={plantingId}>
-					<option value="">– keine bestimmte Reihe –</option>
-					{#each data.plantings as p (p.id)}<option value={String(p.id)}>{p.labelDe}</option>{/each}
-				</select>
-			</label>
+			<Choice name="bedId" label="Beet" variant="chips" bind:value={bedId} onchange={() => (plantingId = '')} options={[['', 'kein Beet'], ...data.beds.map((b): [string, string] => [String(b.id), b.name])]} />
+			{#if bedRows.length}
+				<Choice name="plantingId" label="Reihe {type === 'NOTE' ? '(optional)' : ''}" variant="chips" bind:value={plantingId} options={[['', 'keine bestimmte'], ...bedRows.map((p): [string, string] => [String(p.id), p.shortDe])]} />
+			{/if}
 			{#if !plantingId}
-				<div class="row2">
-					<label>Beet
-						<select name="bedId">
-							<option value="">–</option>
-							{#each data.beds as b (b.id)}<option value={String(b.id)}>{b.name}</option>{/each}
-						</select>
-					</label>
-					<label>Kultur
-						<select name="speciesId">
-							<option value="">–</option>
-							{#each data.species as s (s.id)}<option value={String(s.id)}>{s.nameDe}</option>{/each}
-						</select>
-					</label>
-				</div>
+				<label>Kultur
+					<input list="kulturen" bind:value={speciesName} placeholder="Name eintippen …" autocomplete="off" />
+					<datalist id="kulturen">{#each data.species as s (s.id)}<option value={s.nameDe}></option>{/each}</datalist>
+					<input type="hidden" name="speciesId" value={speciesId} />
+				</label>
 			{/if}
 			{#if type === 'HARVEST'}
 				<div class="row2">
@@ -144,7 +133,6 @@
 		min-width: 0;
 		max-width: 100%;
 	}
-	select,
 	input,
 	textarea {
 		min-height: 40px;
@@ -184,23 +172,9 @@
 		gap: 4px;
 		font-size: 13px;
 	}
-	.types {
-		border: 0;
-		padding: 0;
-		margin: 0;
-		display: flex;
-		gap: 16px;
-	}
-	.types label {
-		display: flex;
-		gap: 6px;
-		align-items: center;
-		font-size: 15px;
-		min-height: 40px;
-	}
 	.row2 {
 		display: grid;
-		grid-template-columns: 1fr 1fr;
+		grid-template-columns: minmax(0, 1fr) auto;
 		gap: 10px;
 	}
 	table {

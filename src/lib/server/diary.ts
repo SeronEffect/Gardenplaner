@@ -38,7 +38,8 @@ export async function plantingChoices(year: number) {
 	return rows.map((p) => ({
 		id: p.id,
 		bedId: p.bedId,
-		labelDe: `${name.get(p.bedId) ?? 'Beet'} · ${p.speciesDe} (${p.offsetCm}–${p.offsetCm + p.widthCm} cm)`
+		labelDe: `${name.get(p.bedId) ?? 'Beet'} · ${p.speciesDe} (${p.offsetCm}–${p.offsetCm + p.widthCm} cm)`,
+		shortDe: `${p.speciesDe} · ${p.offsetCm}–${p.offsetCm + p.widthCm} cm`
 	}));
 }
 
