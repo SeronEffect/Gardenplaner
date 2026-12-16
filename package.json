@@ -11,6 +11,7 @@
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json && tsc -p src/service-worker",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"test": "vitest run",
+		"e2e": "playwright test",
 		"db:generate": "node --env-file-if-exists=.env node_modules/drizzle-kit/bin.cjs generate",
 		"db:studio": "node --env-file-if-exists=.env node_modules/drizzle-kit/bin.cjs studio",
 		"images:fetch": "tsx --env-file=.env scripts/fetch-images.ts",
@@ -18,6 +19,8 @@
 		"passwort": "node --env-file-if-exists=.env --experimental-strip-types --no-warnings scripts/set-password.ts"
 	},
 	"devDependencies": {
+		"@axe-core/playwright": "4.14.1",
+		"@playwright/test": "1.66.0",
 		"@sveltejs/adapter-node": "^6.0.1",
 		"@sveltejs/kit": "^3.0.0",
 		"@sveltejs/vite-plugin-svelte": "^7.2.0",

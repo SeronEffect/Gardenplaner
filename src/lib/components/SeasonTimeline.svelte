@@ -281,7 +281,7 @@
 		transform: translateY(-50%);
 		font-size: 11px;
 		font-family: var(--mono);
-		color: var(--idle);
+		color: var(--idle-ink);
 	}
 	.legend {
 		list-style: none;

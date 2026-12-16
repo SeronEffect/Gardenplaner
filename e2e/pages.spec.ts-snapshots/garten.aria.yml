@@ -1,0 +1,25 @@
+- main:
+  - heading /Garten · KW \d+/ [level=1]
+  - paragraph: /\d+\.\d+\.\d+ · 0 offen/
+  - paragraph: Diese Woche ist nichts mehr offen. 🌱
+  - region "Notiz":
+    - heading "Notiz" [level=2]
+    - textbox "z. B. Schnecken an den Salaten" [required]
+    - group "Beet":
+      - text: ""
+      - radio "keins" [checked]
+      - text: keins
+      - radio "Beet 1"
+      - text: Beet 1
+      - radio "Beet 2"
+      - text: Beet 2
+      - radio "Gewächshaus"
+      - text: Gewächshaus
+      - radio "Erdbeerbeet (Zaun)"
+      - text: Erdbeerbeet (Zaun)
+      - radio "Himbeeren (Zaun)"
+      - text: Himbeeren (Zaun)
+    - button "Speichern"
+    - paragraph:
+      - link "Zum Tagebuch":
+        - /url: /tagebuch

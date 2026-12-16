@@ -1,0 +1,383 @@
+- main:
+  - heading "Saisonplanung" [level=1]
+  - navigation "Saison wechseln":
+    - strong: /\d+/
+    - text: in Planung
+  - navigation "Saisonplanung":
+    - link "Vorschläge":
+      - /url: /saisonplanung?jahr=2027
+    - link "Einkaufsliste":
+      - /url: /saisonplanung/einkaufsliste?jahr=2027
+  - complementary "Wunschliste":
+    - heading "Wunschliste" [level=2]
+    - paragraph: /Welche Kulturen möchtest du \d+ anbauen\? Gilt nur für diese Ansicht\./
+    - list:
+      - listitem:
+        - checkbox "Apfel"
+        - text: Apfel
+      - listitem:
+        - checkbox "Aronia"
+        - text: Aronia
+      - listitem:
+        - checkbox "Basilikum"
+        - text: Basilikum
+      - listitem:
+        - checkbox "Birne"
+        - text: Birne
+      - listitem:
+        - checkbox "Bohnenkraut"
+        - text: Bohnenkraut
+      - listitem:
+        - checkbox "Borretsch"
+        - text: Borretsch
+      - listitem:
+        - checkbox "Brombeere"
+        - text: Brombeere
+      - listitem:
+        - checkbox "Buschbohne"
+        - text: Buschbohne
+      - listitem:
+        - checkbox "Chili"
+        - text: Chili
+      - listitem:
+        - checkbox "Dill"
+        - text: Dill
+      - listitem:
+        - checkbox "Erbse"
+        - text: Erbse
+      - listitem:
+        - checkbox "Erdbeere"
+        - text: Erdbeere
+      - listitem:
+        - checkbox "Gurke"
+        - text: Gurke
+      - listitem:
+        - checkbox "Heidelbeere"
+        - text: Heidelbeere
+      - listitem:
+        - checkbox "Himbeere (Herbst)"
+        - text: Himbeere (Herbst)
+      - listitem:
+        - checkbox "Himbeere (Sommer)"
+        - text: Himbeere (Sommer)
+      - listitem:
+        - checkbox "Johannisbeere"
+        - text: Johannisbeere
+      - listitem:
+        - checkbox "Jostabeere"
+        - text: Jostabeere
+      - listitem:
+        - checkbox "Kapuzinerkresse"
+        - text: Kapuzinerkresse
+      - listitem:
+        - checkbox "Karotte"
+        - text: Karotte
+      - listitem:
+        - checkbox "Kartoffel"
+        - text: Kartoffel
+      - listitem:
+        - checkbox "Kirsche"
+        - text: Kirsche
+      - listitem:
+        - checkbox "Knoblauch"
+        - text: Knoblauch
+      - listitem:
+        - checkbox "Kohlrabi"
+        - text: Kohlrabi
+      - listitem:
+        - checkbox "Kopfkohl (Weiß-/Rotkohl)"
+        - text: Kopfkohl (Weiß-/Rotkohl)
+      - listitem:
+        - checkbox "Kürbis"
+        - text: Kürbis
+      - listitem:
+        - checkbox "Lauch"
+        - text: Lauch
+      - listitem:
+        - checkbox "Lavendel"
+        - text: Lavendel
+      - listitem:
+        - checkbox "Liebstöckel"
+        - text: Liebstöckel
+      - listitem:
+        - checkbox "Majoran"
+        - text: Majoran
+      - listitem:
+        - checkbox "Mangold"
+        - text: Mangold
+      - listitem:
+        - checkbox "Mirabelle"
+        - text: Mirabelle
+      - listitem:
+        - checkbox "Oregano"
+        - text: Oregano
+      - listitem:
+        - checkbox "Paprika"
+        - text: Paprika
+      - listitem:
+        - checkbox "Petersilie"
+        - text: Petersilie
+      - listitem:
+        - checkbox "Pfefferminze"
+        - text: Pfefferminze
+      - listitem:
+        - checkbox "Pfirsich"
+        - text: Pfirsich
+      - listitem:
+        - checkbox "Pflaume"
+        - text: Pflaume
+      - listitem:
+        - checkbox "Radieschen"
+        - text: Radieschen
+      - listitem:
+        - checkbox "Rhabarber"
+        - text: Rhabarber
+      - listitem:
+        - checkbox "Ringelblume"
+        - text: Ringelblume
+      - listitem:
+        - checkbox "Rosmarin"
+        - text: Rosmarin
+      - listitem:
+        - checkbox "Rote Bete"
+        - text: Rote Bete
+      - listitem:
+        - checkbox "Rucola"
+        - text: Rucola
+      - listitem:
+        - checkbox "Salat"
+        - text: Salat
+      - listitem:
+        - checkbox "Salbei"
+        - text: Salbei
+      - listitem:
+        - checkbox "Schlehe"
+        - text: Schlehe
+      - listitem:
+        - checkbox "Schnittlauch"
+        - text: Schnittlauch
+      - listitem:
+        - checkbox "Spinat"
+        - text: Spinat
+      - listitem:
+        - checkbox "Stachelbeere"
+        - text: Stachelbeere
+      - listitem:
+        - checkbox "Stangenbohne"
+        - text: Stangenbohne
+      - listitem:
+        - checkbox "Tagetes"
+        - text: Tagetes
+      - listitem:
+        - checkbox "Thymian"
+        - text: Thymian
+      - listitem:
+        - checkbox "Tomate"
+        - text: Tomate
+      - listitem:
+        - checkbox "Zitronenmelisse"
+        - text: Zitronenmelisse
+      - listitem:
+        - checkbox "Zucchini"
+        - text: Zucchini
+      - listitem:
+        - checkbox "Zwiebel"
+        - text: Zwiebel
+    - paragraph: Nichts angehakt = alle Kulturen.
+    - button "Vorschläge zeigen"
+  - paragraph: Für jeden freien Platz die passendsten Kulturen – bewertet nach Fruchtfolge, Nährstofffolge, Nachbarn und Höhe. Das Gewächshaus ist fest belegt und wird nicht vorgeschlagen. 4 freie Plätze.
+  - region "Beet 1 4 × 4 m":
+    - heading "Beet 1 4 × 4 m" [level=2]:
+      - link "Beet 1":
+        - /url: /gartenplan/beet/1?jahr=2027
+      - text: ""
+    - heading "Freier Platz ab 0 cm" [level=3]
+    - list:
+      - listitem:
+        - text: "1"
+        - strong: Erbse
+        - text: /\+1 \d+\.\d+\.–\d+\.\d+\.\d+/
+        - list:
+          - listitem: /Hohe Kultur \(bis \d+ cm\) am Nordrand – beschattet keine anderen Reihen\./
+        - group "Reihen":
+          - text: ""
+          - 'button "Reihen: weniger" [disabled]': −
+          - status:
+            - strong: "1"
+            - text: /\(\d+ cm\)/
+          - 'button "Reihen: mehr"': +
+        - button "Übernehmen"
+      - listitem:
+        - text: "2"
+        - strong: Liebstöckel
+        - text: /\+1 \d+\.\d+\.–\d+\.\d+\.\d+/
+        - list:
+          - listitem: /Hohe Kultur \(bis \d+ cm\) am Nordrand – beschattet keine anderen Reihen\./
+        - group "Reihen":
+          - text: ""
+          - 'button "Reihen: weniger" [disabled]': −
+          - status:
+            - strong: "1"
+            - text: /\(\d+ cm\)/
+          - 'button "Reihen: mehr"': +
+        - button "Übernehmen"
+      - listitem:
+        - text: "3"
+        - strong: Dill
+        - text: /\+1 \d+\.\d+\.–\d+\.\d+\.\d+/
+        - list:
+          - listitem: /Hohe Kultur \(bis \d+ cm\) am Nordrand – beschattet keine anderen Reihen\./
+        - group "Reihen":
+          - text: ""
+          - 'button "Reihen: weniger" [disabled]': −
+          - status:
+            - strong: "1"
+            - text: /\(\d+ cm\)/
+          - 'button "Reihen: mehr"': +
+        - button "Übernehmen"
+    - paragraph: /\d+ weitere Kulturen passen hier\./
+  - region "Beet 2 4 × 4 m":
+    - heading "Beet 2 4 × 4 m" [level=2]:
+      - link "Beet 2":
+        - /url: /gartenplan/beet/2?jahr=2027
+      - text: ""
+    - heading "Freier Platz ab 0 cm" [level=3]
+    - list:
+      - listitem:
+        - text: "1"
+        - strong: Erbse
+        - text: /\+1 \d+\.\d+\.–\d+\.\d+\.\d+/
+        - list:
+          - listitem: /Hohe Kultur \(bis \d+ cm\) am Nordrand – beschattet keine anderen Reihen\./
+        - group "Reihen":
+          - text: ""
+          - 'button "Reihen: weniger" [disabled]': −
+          - status:
+            - strong: "1"
+            - text: /\(\d+ cm\)/
+          - 'button "Reihen: mehr"': +
+        - button "Übernehmen"
+      - listitem:
+        - text: "2"
+        - strong: Liebstöckel
+        - text: /\+1 \d+\.\d+\.–\d+\.\d+\.\d+/
+        - list:
+          - listitem: /Hohe Kultur \(bis \d+ cm\) am Nordrand – beschattet keine anderen Reihen\./
+        - group "Reihen":
+          - text: ""
+          - 'button "Reihen: weniger" [disabled]': −
+          - status:
+            - strong: "1"
+            - text: /\(\d+ cm\)/
+          - 'button "Reihen: mehr"': +
+        - button "Übernehmen"
+      - listitem:
+        - text: "3"
+        - strong: Dill
+        - text: /\+1 \d+\.\d+\.–\d+\.\d+\.\d+/
+        - list:
+          - listitem: /Hohe Kultur \(bis \d+ cm\) am Nordrand – beschattet keine anderen Reihen\./
+        - group "Reihen":
+          - text: ""
+          - 'button "Reihen: weniger" [disabled]': −
+          - status:
+            - strong: "1"
+            - text: /\(\d+ cm\)/
+          - 'button "Reihen: mehr"': +
+        - button "Übernehmen"
+    - paragraph: /\d+ weitere Kulturen passen hier\./
+  - region "Erdbeerbeet (Zaun) 4 × 0.9 m":
+    - heading "Erdbeerbeet (Zaun) 4 × 0.9 m" [level=2]:
+      - link "Erdbeerbeet (Zaun)":
+        - /url: /gartenplan/beet/4?jahr=2027
+      - text: ""
+    - heading "Freier Platz ab 0 cm" [level=3]
+    - list:
+      - listitem:
+        - text: "1"
+        - strong: Dill
+        - text: /\+1 \d+\.\d+\.–\d+\.\d+\.\d+/
+        - list:
+          - listitem: /Hohe Kultur \(bis \d+ cm\) am Nordrand – beschattet keine anderen Reihen\./
+        - group "Reihen":
+          - text: ""
+          - 'button "Reihen: weniger" [disabled]': −
+          - status:
+            - strong: "1"
+            - text: /\(\d+ cm\)/
+          - 'button "Reihen: mehr"': +
+        - button "Übernehmen"
+      - listitem:
+        - text: "2"
+        - strong: Radieschen
+        - text: /0 \d+\.\d+\.–\d+\.\d+\.\d+/
+        - paragraph: Keine Fruchtfolge- oder Nachbarhinweise.
+        - group "Reihen":
+          - text: ""
+          - 'button "Reihen: weniger" [disabled]': −
+          - status:
+            - strong: "1"
+            - text: /\(\d+ cm\)/
+          - 'button "Reihen: mehr"': +
+        - button "Übernehmen"
+      - listitem:
+        - text: "3"
+        - strong: Karotte
+        - text: /0 \d+\.\d+\.–\d+\.\d+\.\d+/
+        - paragraph: Keine Fruchtfolge- oder Nachbarhinweise.
+        - group "Reihen":
+          - text: ""
+          - 'button "Reihen: weniger" [disabled]': −
+          - status:
+            - strong: "1"
+            - text: /\(\d+ cm\)/
+          - 'button "Reihen: mehr"': +
+        - button "Übernehmen"
+    - paragraph: /\d+ weitere Kulturen passen hier\./
+  - region "Himbeeren (Zaun) 3 × 0.6 m":
+    - heading "Himbeeren (Zaun) 3 × 0.6 m" [level=2]:
+      - link "Himbeeren (Zaun)":
+        - /url: /gartenplan/beet/5?jahr=2027
+      - text: ""
+    - heading "Freier Platz ab 0 cm" [level=3]
+    - list:
+      - listitem:
+        - text: "1"
+        - strong: Radieschen
+        - text: /0 \d+\.\d+\.–\d+\.\d+\.\d+/
+        - paragraph: Keine Fruchtfolge- oder Nachbarhinweise.
+        - group "Reihen":
+          - text: ""
+          - 'button "Reihen: weniger" [disabled]': −
+          - status:
+            - strong: "1"
+            - text: /\(\d+ cm\)/
+          - 'button "Reihen: mehr"': +
+        - button "Übernehmen"
+      - listitem:
+        - text: "2"
+        - strong: Karotte
+        - text: /0 \d+\.\d+\.–\d+\.\d+\.\d+/
+        - paragraph: Keine Fruchtfolge- oder Nachbarhinweise.
+        - group "Reihen":
+          - text: ""
+          - 'button "Reihen: weniger" [disabled]': −
+          - status:
+            - strong: "1"
+            - text: /\(\d+ cm\)/
+          - 'button "Reihen: mehr"': +
+        - button "Übernehmen"
+      - listitem:
+        - text: "3"
+        - strong: Petersilie
+        - text: /0 \d+\.\d+\.–\d+\.\d+\.\d+/
+        - paragraph: Keine Fruchtfolge- oder Nachbarhinweise.
+        - group "Reihen":
+          - text: ""
+          - 'button "Reihen: weniger" [disabled]': −
+          - status:
+            - strong: "1"
+            - text: /\(\d+ cm\)/
+          - 'button "Reihen: mehr"': +
+        - button "Übernehmen"
+    - paragraph: /\d+ weitere Kulturen passen hier\./

@@ -1,0 +1,393 @@
+- main:
+  - heading "Pflanzen" [level=1]
+  - text: Suche
+  - searchbox "Suche"
+  - group "Nährstoffbedarf":
+    - text: ""
+    - radio "alle" [checked]
+    - text: alle
+    - radio "Starkzehrer"
+    - text: Starkzehrer
+    - radio "Mittelzehrer"
+    - text: Mittelzehrer
+    - radio "Schwachzehrer"
+    - text: Schwachzehrer
+    - radio "Gründüngung"
+    - text: Gründüngung
+  - group "Familie":
+    - text: ""
+    - radio "alle" [checked]
+    - text: alle
+    - radio "Doldenblütler · 4"
+    - text: Doldenblütler · 4
+    - radio "Fuchsschwanzgewächse · 3"
+    - text: Fuchsschwanzgewächse · 3
+    - radio "Heidekrautgewächse · 1"
+    - text: Heidekrautgewächse · 1
+    - radio "Hülsenfrüchtler · 3"
+    - text: Hülsenfrüchtler · 3
+    - radio "Kapuzinerkressengewächse · 1"
+    - text: Kapuzinerkressengewächse · 1
+    - radio "Knöterichgewächse · 1"
+    - text: Knöterichgewächse · 1
+    - radio "Korbblütler · 3"
+    - text: Korbblütler · 3
+    - radio "Kreuzblütler · 5"
+    - text: Kreuzblütler · 5
+    - radio "Kürbisgewächse · 3"
+    - text: Kürbisgewächse · 3
+    - radio "Lauchgewächse · 4"
+    - text: Lauchgewächse · 4
+    - radio /Lippenblütler · \d+/
+    - text: /Lippenblütler · \d+/
+    - radio "Nachtschattengewächse · 4"
+    - text: Nachtschattengewächse · 4
+    - radio "Raublattgewächse · 2"
+    - text: Raublattgewächse · 2
+    - radio /Rosengewächse · \d+/
+    - text: /Rosengewächse · \d+/
+    - radio "Stachelbeergewächse · 3"
+    - text: Stachelbeergewächse · 3
+  - list "Pflanzenliste":
+    - listitem:
+      - link "Apfel Malus domestica Mittelzehrer":
+        - /url: /pflanzen/apfel
+    - listitem:
+      - link "Aronia Aronia melanocarpa Schwachzehrer":
+        - /url: /pflanzen/aronia
+    - listitem:
+      - link "Basilikum Ocimum basilicum Mittelzehrer":
+        - /url: /pflanzen/basilikum
+    - listitem:
+      - link "Birne Pyrus communis Mittelzehrer":
+        - /url: /pflanzen/birne
+    - listitem:
+      - link "Bohnenkraut Satureja hortensis Schwachzehrer":
+        - /url: /pflanzen/bohnenkraut
+    - listitem:
+      - link "Borretsch Borago officinalis Schwachzehrer":
+        - /url: /pflanzen/borretsch
+    - listitem:
+      - link "Brombeere Rubus sect. Rubus Mittelzehrer":
+        - /url: /pflanzen/brombeere
+    - listitem:
+      - link "Buschbohne Phaseolus vulgaris var. nanus Schwachzehrer":
+        - /url: /pflanzen/buschbohne
+    - listitem:
+      - link "Chili Capsicum spp. Starkzehrer":
+        - /url: /pflanzen/chili
+    - listitem:
+      - link "Dill Anethum graveolens Schwachzehrer":
+        - /url: /pflanzen/dill
+    - listitem:
+      - link "Erbse Pisum sativum Schwachzehrer":
+        - /url: /pflanzen/erbse
+    - listitem:
+      - link "Erdbeere Fragaria × ananassa Mittelzehrer":
+        - /url: /pflanzen/erdbeere
+    - listitem:
+      - link "Gurke Cucumis sativus Starkzehrer":
+        - /url: /pflanzen/gurke
+    - listitem:
+      - link "Heidelbeere Vaccinium corymbosum Schwachzehrer":
+        - /url: /pflanzen/heidelbeere
+    - listitem:
+      - link "Himbeere (Herbst) Rubus idaeus Mittelzehrer":
+        - /url: /pflanzen/himbeere
+    - listitem:
+      - link "Himbeere (Sommer) Rubus idaeus Mittelzehrer":
+        - /url: /pflanzen/sommerhimbeere
+    - listitem:
+      - link "Johannisbeere Ribes rubrum / Ribes nigrum Mittelzehrer":
+        - /url: /pflanzen/johannisbeere
+    - listitem:
+      - link "Jostabeere Ribes × nidigrolaria Mittelzehrer":
+        - /url: /pflanzen/jostabeere
+    - listitem:
+      - link "Kapuzinerkresse Tropaeolum majus Schwachzehrer":
+        - /url: /pflanzen/kapuzinerkresse
+    - listitem:
+      - link "Karotte Daucus carota subsp. sativus Mittelzehrer":
+        - /url: /pflanzen/moehre
+    - listitem:
+      - link "Kartoffel Solanum tuberosum Starkzehrer":
+        - /url: /pflanzen/kartoffel
+    - listitem:
+      - link "Kirsche Prunus avium Mittelzehrer":
+        - /url: /pflanzen/kirsche
+    - listitem:
+      - link "Knoblauch Allium sativum Mittelzehrer":
+        - /url: /pflanzen/knoblauch
+    - listitem:
+      - link "Kohlrabi Brassica oleracea var. gongylodes Mittelzehrer":
+        - /url: /pflanzen/kohlrabi
+    - listitem:
+      - link "Kopfkohl (Weiß-/Rotkohl) Brassica oleracea var. capitata Starkzehrer":
+        - /url: /pflanzen/kopfkohl
+    - listitem:
+      - link "Kürbis Cucurbita maxima Starkzehrer":
+        - /url: /pflanzen/kuerbis
+    - listitem:
+      - link "Lauch Allium porrum Starkzehrer":
+        - /url: /pflanzen/lauch
+    - listitem:
+      - link "Lavendel Lavandula angustifolia Schwachzehrer":
+        - /url: /pflanzen/lavendel
+    - listitem:
+      - link "Liebstöckel Levisticum officinale Mittelzehrer":
+        - /url: /pflanzen/liebstoeckel
+    - listitem:
+      - link "Majoran Origanum majorana Schwachzehrer":
+        - /url: /pflanzen/majoran
+    - listitem:
+      - link "Mangold Beta vulgaris subsp. vulgaris var. flavescens Mittelzehrer":
+        - /url: /pflanzen/mangold
+    - listitem:
+      - link "Mirabelle Prunus domestica subsp. syriaca Mittelzehrer":
+        - /url: /pflanzen/mirabelle
+    - listitem:
+      - link "Oregano Origanum vulgare Schwachzehrer":
+        - /url: /pflanzen/oregano
+    - listitem:
+      - link "Paprika Capsicum annuum Starkzehrer":
+        - /url: /pflanzen/paprika
+    - listitem:
+      - link "Petersilie Petroselinum crispum Mittelzehrer":
+        - /url: /pflanzen/petersilie
+    - listitem:
+      - link "Pfefferminze Mentha × piperita Schwachzehrer":
+        - /url: /pflanzen/pfefferminze
+    - listitem:
+      - link "Pfirsich Prunus persica Mittelzehrer":
+        - /url: /pflanzen/pfirsich
+    - listitem:
+      - link "Pflaume Prunus domestica Mittelzehrer":
+        - /url: /pflanzen/pflaume
+    - listitem:
+      - link "Radieschen Raphanus sativus var. sativus Schwachzehrer":
+        - /url: /pflanzen/radieschen
+    - listitem:
+      - link "Rhabarber Rheum rhabarbarum Starkzehrer":
+        - /url: /pflanzen/rhabarber
+    - listitem:
+      - link "Ringelblume Calendula officinalis Schwachzehrer":
+        - /url: /pflanzen/ringelblume
+    - listitem:
+      - link "Rosmarin Salvia rosmarinus Schwachzehrer":
+        - /url: /pflanzen/rosmarin
+    - listitem:
+      - link "Rote Bete Beta vulgaris subsp. vulgaris var. conditiva Mittelzehrer":
+        - /url: /pflanzen/rote-bete
+    - listitem:
+      - link "Rucola Eruca vesicaria subsp. sativa Schwachzehrer":
+        - /url: /pflanzen/rucola
+    - listitem:
+      - link "Salat Lactuca sativa Schwachzehrer":
+        - /url: /pflanzen/salat
+    - listitem:
+      - link "Salbei Salvia officinalis Schwachzehrer":
+        - /url: /pflanzen/salbei
+    - listitem:
+      - link "Schlehe Prunus spinosa Schwachzehrer":
+        - /url: /pflanzen/schlehe
+    - listitem:
+      - link "Schnittlauch Allium schoenoprasum Schwachzehrer":
+        - /url: /pflanzen/schnittlauch
+    - listitem:
+      - link "Spinat Spinacia oleracea Mittelzehrer":
+        - /url: /pflanzen/spinat
+    - listitem:
+      - link "Stachelbeere Ribes uva-crispa Mittelzehrer":
+        - /url: /pflanzen/stachelbeere
+    - listitem:
+      - link "Stangenbohne Phaseolus vulgaris var. vulgaris Schwachzehrer":
+        - /url: /pflanzen/stangenbohne
+    - listitem:
+      - link "Tagetes Tagetes patula Schwachzehrer":
+        - /url: /pflanzen/tagetes
+    - listitem:
+      - link "Thymian Thymus vulgaris Schwachzehrer":
+        - /url: /pflanzen/thymian
+    - listitem:
+      - link "Tomate Solanum lycopersicum Starkzehrer":
+        - /url: /pflanzen/tomate
+    - listitem:
+      - link "Zitronenmelisse Melissa officinalis Schwachzehrer":
+        - /url: /pflanzen/zitronenmelisse
+    - listitem:
+      - link "Zucchini Cucurbita pepo subsp. pepo Starkzehrer":
+        - /url: /pflanzen/zucchini
+    - listitem:
+      - link "Zwiebel Allium cepa Schwachzehrer":
+        - /url: /pflanzen/zwiebel
+    - listitem:
+      - link "Gelbsenf Sinapis alba Gründüngung":
+        - /url: /pflanzen/gelbsenf
+    - listitem:
+      - link "Phacelia Phacelia tanacetifolia Gründüngung":
+        - /url: /pflanzen/phacelia
+  - article "Tomate":
+    - figure:
+      - text: Noch kein Bild –
+      - code: pnpm images:fetch
+      - text: lädt es von Wikimedia Commons.
+    - heading "Tomate" [level=2]
+    - paragraph: Solanum lycopersicum
+    - text: Nachtschattengewächse einjährig Freiland Gewächshaus
+    - term: Höhe
+    - definition: /\d+–\d+ cm \(Richtwert\)/
+    - term: Abstand
+    - definition: /\d+ × \d+ cm/
+    - term: Nährstoffbedarf
+    - definition: Starkzehrer
+    - term: Keimtemperatur
+    - definition: /\d+–\d+ °C/
+    - term: Bezug
+    - definition: Saatgut
+    - term: Fruchtfolge
+    - definition: 3 Jahre Pause
+    - paragraph: "Abstand: zwischen den Reihen × in der Reihe"
+    - note:
+      - strong: "Vorsicht:"
+      - text: Blätter, Stängel und unreife grüne Früchte enthalten Solanin und Tomatin – nur reife Früchte essen. Der grüne Stielansatz ist laut BZfE unbedenklich. Für Hunde und Katzen sind die grünen Pflanzenteile giftig.
+    - heading "Jahresverlauf" [level=3]
+    - table "Jahresverlauf":
+      - row "Schritt J F M A M J J A S O N D":
+        - columnheader "Schritt"
+        - columnheader "J"
+        - columnheader "F"
+        - columnheader "M"
+        - columnheader "A"
+        - columnheader "M"
+        - columnheader "J"
+        - columnheader "J"
+        - columnheader "A"
+        - columnheader "S"
+        - columnheader "O"
+        - columnheader "N"
+        - columnheader "D"
+      - 'row "Fensterbank Fensterbank: März, April"':
+        - rowheader "Fensterbank"
+        - 'cell "Fensterbank: März, April"'
+      - 'row "Gewächshaus Gewächshaus: April, Mai"':
+        - rowheader "Gewächshaus"
+        - 'cell "Gewächshaus: April, Mai"'
+      - 'row "Auspflanzen Auspflanzen: Mai, Juni"':
+        - rowheader "Auspflanzen"
+        - 'cell "Auspflanzen: Mai, Juni"'
+      - 'row "Ernte Ernte: Juli, August, September, Oktober"':
+        - rowheader "Ernte"
+        - 'cell "Ernte: Juli, August, September, Oktober"'
+    - paragraph: /Bezogen auf den letzten Frost am \d+\.\d+\. und den ersten Frost am \d+\.\d+\./
+    - heading "Nachbarn" [level=3]
+    - list:
+      - listitem:
+        - link "✓ Basilikum":
+          - /url: /pflanzen/basilikum
+      - listitem:
+        - link "✓ Borretsch":
+          - /url: /pflanzen/borretsch
+      - listitem:
+        - link "✓ Chili":
+          - /url: /pflanzen/chili
+      - listitem:
+        - link "✓ Kapuzinerkresse":
+          - /url: /pflanzen/kapuzinerkresse
+      - listitem:
+        - link "✓ Karotte":
+          - /url: /pflanzen/moehre
+      - listitem:
+        - link "✓ Knoblauch":
+          - /url: /pflanzen/knoblauch
+      - listitem:
+        - link "✓ Lauch":
+          - /url: /pflanzen/lauch
+      - listitem:
+        - link "✓ Paprika":
+          - /url: /pflanzen/paprika
+      - listitem:
+        - link "✓ Petersilie":
+          - /url: /pflanzen/petersilie
+      - listitem:
+        - link "✓ Pfefferminze":
+          - /url: /pflanzen/pfefferminze
+      - listitem:
+        - link "✓ Radieschen":
+          - /url: /pflanzen/radieschen
+      - listitem:
+        - link "✓ Salat":
+          - /url: /pflanzen/salat
+      - listitem:
+        - link "✓ Schnittlauch":
+          - /url: /pflanzen/schnittlauch
+      - listitem:
+        - link "✓ Spinat":
+          - /url: /pflanzen/spinat
+      - listitem:
+        - link "✓ Zitronenmelisse":
+          - /url: /pflanzen/zitronenmelisse
+      - listitem:
+        - link "✕ Erbse":
+          - /url: /pflanzen/erbse
+      - listitem:
+        - link "✕ Erdbeere":
+          - /url: /pflanzen/erdbeere
+      - listitem:
+        - link "✕ Gurke":
+          - /url: /pflanzen/gurke
+      - listitem:
+        - link "✕ Himbeere (Herbst)":
+          - /url: /pflanzen/himbeere
+      - listitem:
+        - link "✕ Himbeere (Sommer)":
+          - /url: /pflanzen/sommerhimbeere
+      - listitem:
+        - link "✕ Kartoffel":
+          - /url: /pflanzen/kartoffel
+      - listitem:
+        - link "✕ Rote Bete":
+          - /url: /pflanzen/rote-bete
+    - paragraph: ✓ gute Nachbarn · ✕ schlechte Nachbarn
+    - heading "Pflege" [level=3]
+    - paragraph: /Vorziehen bei \d+–\d+ °C, nach dem Pikieren kühler und hell\. Ab Mitte Mai ins Freiland, ins Gewächshaus ab Ende April\. Wöchentlich ausgeizen und aufbinden\./
+    - heading "Lagerung" [level=3]
+    - paragraph: Nicht in den Kühlschrank (Aromaverlust). Getrennt von anderem Obst und Gemüse lagern – Tomaten geben Ethylen ab. Grüne Früchte vor dem Frost ernten und warm nachreifen lassen.
+    - heading "Anbauwege & Termine" [level=3]
+    - group:
+      - text: Vorkultur Fensterbank → Freiland (Standard)
+      - list:
+        - listitem: /\d+\.\d+\. – \d+\.\d+\. Tomaten auf der Fensterbank säen Fensterbank/
+        - listitem: /\d+\.\d+\. – \d+\.\d+\. Tomaten pikieren Fensterbank/
+        - listitem: /\d+\.\d+\. – \d+\.\d+\. Tomaten abhärten \(tagsüber raus\) Fensterbank/
+        - listitem: /\d+\.\d+\. – \d+\.\d+\. Tomaten auspflanzen Beet/
+        - listitem: /\d+\.\d+\. – \d+\.\d+\. Tomaten ausgeizen und aufbinden \(alle 7 Tage\) Beet/
+        - listitem: /\d+\.\d+\. – \d+\.\d+\. Tomaten ernten Beet/
+    - group: Vorkultur Fensterbank → Gewächshaus
+    - heading "Quellen" [level=3]
+    - list:
+      - listitem:
+        - link "BZfE / BLE – Tabelle Aussaat- und Pflanzzeiten":
+          - /url: https://www.bzfe.de/fileadmin/resources/Bildung/Tabelle_Aussaat_und_Pflanzzeiten.pdf
+      - listitem:
+        - 'link "BUND – Mischkultur: gute und schlechte Nachbarn"':
+          - /url: https://www.bund.net/fileadmin/user_upload_bund/publikationen/naturnahes-gaertnern/Mischkultur-Gemuese-BUND.pdf
+      - listitem:
+        - link "Plantura – Gurken, Chili, Tomaten im Gewächshaus":
+          - /url: https://www.plantura.garden/gemuese/gurken/gurken-pflanzen
+      - listitem:
+        - link "Öko-Test – Gemüse lagern, Kartoffeln vorkeimen, Tomatenstrunk (BZfE)":
+          - /url: https://www.oekotest.de/freizeit-technik/Kartoffeln-anbauen-So-klappt-es-mit-der-eigenen-Ernte_15259_1.html
+      - listitem:
+        - link "Verbraucherzentrale NRW – Obst und Gemüse richtig lagern":
+          - /url: https://www.verbraucherzentrale.nrw/node/26426
+      - listitem:
+        - link "BMLUK (AT) – Tipps zur Lagerung, Ethylen":
+          - /url: https://www.bmluk.gv.at/themen/abfall-und-kreislaufwirtschaft/abfallvermeidung/lebensmittel/tipps/lagerung2.html
+      - listitem:
+        - link /Keimzeit – Tomatenkatalog \d+ \(Wuchshöhen Stabtomaten\)/:
+          - /url: https://www.keimzeit-saatgut.de/media/pdf/70/32/44/tomaten-2026.pdf
+      - listitem: Allgemeine Gartenpraxis (noch nicht einzeln belegt)
+      - listitem: Mischkultur-Tabelle der Steckbrief-Skill (gartenweiser.de, biogartenbedarf.de, Hornbach)
+      - listitem:
+        - link "Hornbach – Mischkultur im Garten":
+          - /url: https://www.hornbach.at/projekte/mischkultur-im-garten/

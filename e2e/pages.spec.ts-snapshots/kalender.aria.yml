@@ -1,0 +1,24 @@
+- main:
+  - heading /Kalender · KW \d+/ [level=1]
+  - text: /\d+\.–\d+\.\d+\.\d+ · 0 offen/
+  - navigation "Woche wechseln":
+    - link "Vorige Woche":
+      - /url: "?woche=2027-W18"
+      - text: ‹
+    - link "Heute":
+      - /url: "?woche=2027-W19"
+    - link "Nächste Woche":
+      - /url: "?woche=2027-W20"
+      - text: ›
+  - group "Filter nach Art":
+    - button "Säen" [pressed]
+    - button "Pflanzen" [pressed]
+    - button "Pflege" [pressed]
+    - button "Düngen" [pressed]
+    - button "Ernte" [pressed]
+    - button "Nachsorge" [pressed]
+    - button "Eigene" [pressed]
+    - checkbox "Erledigte zeigen" [checked]
+    - text: Erledigte zeigen
+  - paragraph: Keine Aufgaben in dieser Woche.
+  - group: + Eigene Aufgabe

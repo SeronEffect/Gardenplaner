@@ -1,0 +1,68 @@
+- main:
+  - heading "Tagebuch" [level=1]
+  - group "Jahr":
+    - text: ""
+    - radio /\d+/ [checked]
+    - text: /\d+/
+    - radio /\d+/
+    - text: /\d+/
+  - group "Beet":
+    - text: ""
+    - radio "alle" [checked]
+    - text: alle
+    - radio "Beet 1"
+    - text: Beet 1
+    - radio "Beet 2"
+    - text: Beet 2
+    - radio "Gewächshaus"
+    - text: Gewächshaus
+    - radio "Erdbeerbeet (Zaun)"
+    - text: Erdbeerbeet (Zaun)
+    - radio "Himbeeren (Zaun)"
+    - text: Himbeeren (Zaun)
+  - region "Neuer Eintrag":
+    - heading "Neuer Eintrag" [level=2]
+    - group "Art":
+      - text: ""
+      - radio "Ernte" [checked]
+      - text: Ernte
+      - radio "Notiz"
+      - text: Notiz
+    - text: Datum
+    - textbox "Datum" [required]: /\d+-\d+-\d+/
+    - group "Beet":
+      - text: ""
+      - radio "kein Beet" [checked]
+      - text: kein Beet
+      - radio "Beet 1"
+      - text: Beet 1
+      - radio "Beet 2"
+      - text: Beet 2
+      - radio "Gewächshaus"
+      - text: Gewächshaus
+      - radio "Erdbeerbeet (Zaun)"
+      - text: Erdbeerbeet (Zaun)
+      - radio "Himbeeren (Zaun)"
+      - text: Himbeeren (Zaun)
+    - text: Kultur
+    - combobox "Kultur"
+    - text: Menge
+    - textbox "Menge" [required]
+    - group "Einheit":
+      - text: ""
+      - radio "kg" [checked]
+      - text: kg
+      - radio "Stück"
+      - text: Stück
+      - radio "Bund"
+      - text: Bund
+    - text: Notiz (optional)
+    - textbox "Notiz (optional)"
+    - button "Speichern"
+  - region /Ernte \d+/:
+    - heading /Ernte \d+/ [level=2]
+    - paragraph: Noch keine Ernte eingetragen.
+  - region "Einträge":
+    - heading "Einträge" [level=2]
+    - paragraph: /Keine Einträge für \d+\./
+    - list

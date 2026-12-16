@@ -1,0 +1,125 @@
+- main:
+  - heading "Gartenplan" [level=1]
+  - navigation "Saison wechseln":
+    - link /Saison \d+/:
+      - /url: /gartenplan/beet/1?jahr=2026
+      - text: ‹
+    - strong: /\d+/
+    - text: in Planung
+  - button /\+ Saison \d+/
+  - region "Lageplan":
+    - text: "Stand:"
+    - strong: /\d+\. Mai \d+/
+    - 'slider /Stand: \d+\. Mai \d+/': /\d+/
+    - text: 0 Reihe(n) belegt
+    - button "Beet zeichnen"
+    - button "Reihenrichtung drehen"
+    - button "↶ Rückgängig" [disabled]
+    - button "↷ Wiederholen" [disabled]
+    - searchbox "Pflanze suchen"
+    - text: Pflanze anklicken und im Beet eine Reihe aufziehen – oder direkt auf ein Beet ziehen.
+    - group "Pflanzen für neue Reihen":
+      - text: Doldenblütler
+      - button "Dill"
+      - button "Karotte"
+      - button "Liebstöckel"
+      - button "Petersilie"
+      - text: Fuchsschwanzgewächse
+      - button "Mangold"
+      - button "Rote Bete"
+      - button "Spinat"
+      - text: Heidekrautgewächse
+      - button "Heidelbeere"
+      - text: Hülsenfrüchtler
+      - button "Buschbohne"
+      - button "Erbse"
+      - button "Stangenbohne"
+      - text: Kapuzinerkressengewächse
+      - button "Kapuzinerkresse"
+      - text: Knöterichgewächse
+      - button "Rhabarber"
+      - text: Korbblütler
+      - button "Ringelblume"
+      - button "Salat"
+      - button "Tagetes"
+      - text: Kreuzblütler
+      - button "Kohlrabi"
+      - button "Kopfkohl (Weiß-/Rotkohl)"
+      - button "Radieschen"
+      - button "Rucola"
+      - button "Gelbsenf"
+      - text: Kürbisgewächse
+      - button "Gurke"
+      - button "Kürbis"
+      - button "Zucchini"
+      - text: Lauchgewächse
+      - button "Knoblauch"
+      - button "Lauch"
+      - button "Schnittlauch"
+      - button "Zwiebel"
+      - text: Lippenblütler
+      - button "Basilikum"
+      - button "Bohnenkraut"
+      - button "Lavendel"
+      - button "Majoran"
+      - button "Oregano"
+      - button "Pfefferminze"
+      - button "Rosmarin"
+      - button "Salbei"
+      - button "Thymian"
+      - button "Zitronenmelisse"
+      - text: Nachtschattengewächse
+      - button "Chili"
+      - button "Kartoffel"
+      - button "Paprika"
+      - button "Tomate"
+      - text: Raublattgewächse
+      - button "Borretsch"
+      - button "Phacelia"
+      - text: Rosengewächse
+      - button "Apfel"
+      - button "Aronia"
+      - button "Birne"
+      - button "Brombeere"
+      - button "Erdbeere"
+      - button "Himbeere (Herbst)"
+      - button "Himbeere (Sommer)"
+      - button "Kirsche"
+      - button "Mirabelle"
+      - button "Pfirsich"
+      - button "Pflaume"
+      - button "Schlehe"
+      - text: Stachelbeergewächse
+      - button "Johannisbeere"
+      - button "Jostabeere"
+      - button "Stachelbeere"
+    - status
+    - application /Lageplan mit 5 Beeten\. Beet anklicken, dann mit den Pfeiltasten um \d+ cm verschieben, mit Umschalt um 1 m\. R dreht die Reihenrichtung, B zeichnet ein neues Beet, Strg\+Z macht rückgängig\./:
+      - text: 1 Kästchen = 1 m
+      - link "Beet Beet 1 öffnen":
+        - /url: /gartenplan/beet/1?jahr=2027
+        - text: ""
+      - link "Beet Beet 2 öffnen":
+        - /url: /gartenplan/beet/2?jahr=2027
+        - text: ""
+      - link "Beet Gewächshaus öffnen":
+        - /url: /gartenplan/beet/3?jahr=2027
+        - text: ""
+      - link "Beet Erdbeerbeet (Zaun) öffnen":
+        - /url: /gartenplan/beet/4?jahr=2027
+        - text: ""
+      - link "Beet Himbeeren (Zaun) öffnen":
+        - /url: /gartenplan/beet/5?jahr=2027
+        - text: ""
+    - paragraph: Beet anklicken zum Bearbeiten, mit der Maus verschieben, an der grünen Ecke die Größe ändern. „Beet zeichnen“ (B) und ein Rechteck aufziehen legt ein neues Beet an. Für eine Reihe oben eine Pflanze wählen, im Beet auf den Startpunkt klicken und ziehen; Reihen lassen sich danach verschieben. Reihen zeigen, was am gewählten Tag im Beet steht.
+  - link "← Alle Beete":
+    - /url: /gartenplan?jahr=2027
+  - heading "Beet 1" [level=2]
+  - paragraph: "/Flachbeet · \\d+,\\d+ m × \\d+,\\d+ m · sonnig · Fruchtfolge: streng \\(gleiche Familie gesperrt\\)/"
+  - paragraph: Position bitte prüfen.
+  - heading /Reihen \d+/ [level=3]
+  - paragraph: /In \d+ ist hier noch nichts geplant\./
+  - paragraph: "Neue Reihen legst du auf der Karte an: Pflanze in der Palette anklicken und im Beet aufziehen oder direkt aufs Beet ziehen. Zum Ändern (Daten, Status, Satzfolge) eine Reihe anklicken."
+  - heading "Historie" [level=3]
+  - paragraph: /Noch keine Einträge\. Trage hier ein, was \d+ im Beet stand – das ist die Grundlage für die Fruchtfolge\./
+  - group: Beet bearbeiten

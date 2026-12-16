@@ -31,6 +31,7 @@
 	--warn-ink: #f5c89a;
 	--info-ink: #9ac8f5;
 	--idle: #5e6b62;
+	--idle-ink: #879389; /* --idle as text: 4.5:1 on --card (axe) */
 	/* Year strip / season timeline – distinguishable by lightness too */
 	--c-windowsill: #5b9be6;
 	--c-greenhouse: #a88beb;

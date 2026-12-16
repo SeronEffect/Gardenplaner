@@ -47,7 +47,7 @@
 		color: var(--ink);
 	}
 	.arrow.off {
-		color: var(--idle);
+		color: var(--idle-ink);
 	}
 	.cur {
 		display: inline-flex;
