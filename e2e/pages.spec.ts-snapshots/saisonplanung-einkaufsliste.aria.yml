@@ -8,7 +8,7 @@
       - /url: /saisonplanung?jahr=2027
     - link "Einkaufsliste":
       - /url: /saisonplanung/einkaufsliste?jahr=2027
-  - paragraph: /Was du für \d+ kaufen musst – berechnet aus allen geplanten Reihen der Saison \(ohne Vorrat\)\. Ändert sich der Plan, passt sich die Liste an; Haken und eigene Einträge bleiben\./
+  - paragraph: /Was du für \d+ kaufen musst – berechnet aus allen geplanten Reihen der Saison\. „Habe ich“ markiert, was schon da ist; bei Saatgut gilt das auch in der nächsten Saison\. Ändert sich der Plan, passt sich die Liste an; Haken und eigene Einträge bleiben\./
   - paragraph: /Noch nichts zu kaufen – plane zuerst Reihen für \d+ \(Vorschläge oder Gartenplan\)\./
   - region "Eigenen Eintrag hinzufügen":
     - heading "Eigenen Eintrag hinzufügen" [level=2]
