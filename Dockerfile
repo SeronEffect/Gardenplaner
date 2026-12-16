@@ -7,8 +7,8 @@ RUN pnpm install --frozen-lockfile
 COPY . .
 RUN pnpm build && pnpm prune --prod
 
-FROM mirror.gcr.io/library/node:22-alpine
-# pg_dump for the backup before migrations (must match the Postgres 16 server)
+FROM mirror.gcr.io/library/node:22-alpine3.23
+# pg_dump for the backup before migrations (must match the Postgres 16 server; alpine 3.23 still has it, in community)
 RUN apk add --no-cache postgresql16-client \
 	&& printf '#!/bin/sh\ncd /app && exec node --experimental-strip-types --no-warnings scripts/set-password.ts "$@"\n' > /usr/local/bin/reset-password \
 	&& chmod +x /usr/local/bin/reset-password
