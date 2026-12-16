@@ -4,6 +4,7 @@ import { FormReader } from '#lib/server/forms.ts';
 import { listBeds } from '#lib/server/garden.ts';
 import { taskActions } from '#lib/server/task-actions.ts';
 import { overdueTasks, tasksBetween } from '#lib/server/tasks.ts';
+import { getFrostWarning } from '#lib/server/weather.ts';
 import { HARVEST_UNITS } from '#lib/rules/diary.ts';
 import { addDaysIso, isoWeek, mondayOf, todayIso } from '#lib/rules/weeks.ts';
 import type { Actions, PageServerLoad } from './$types';
@@ -13,16 +14,18 @@ export const load: PageServerLoad = async () => {
 	const today = todayIso();
 	const monday = mondayOf(today);
 	const sunday = addDaysIso(monday, 6);
-	const [week, overdue, beds] = await Promise.all([
+	const [week, overdue, beds, frostWarning] = await Promise.all([
 		tasksBetween(monday, sunday),
 		overdueTasks(addDaysIso(monday, -21), monday),
-		listBeds()
+		listBeds(),
+		getFrostWarning(today)
 	]);
 	return {
 		today,
 		week: isoWeek(today).week,
 		tasks: week,
 		overdue,
+		frostWarning,
 		beds: beds.map((b) => ({ id: b.id, name: b.name }))
 	};
 };

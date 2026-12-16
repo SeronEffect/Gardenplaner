@@ -56,7 +56,21 @@ export const settings = pgTable('settings', {
 	/** MM-DD */
 	firstFrost: text('first_frost').notNull().default('10-15'),
 	/** scrypt hash (spec §4.10); null = no login. Set with `pnpm passwort`, never via the web page. */
-	passwordHash: text('password_hash')
+	passwordHash: text('password_hash'),
+	/** Web Push (VAPID) key pair, created on first start (see server/push.ts) */
+	vapidPublicKey: text('vapid_public_key'),
+	vapidPrivateKey: text('vapid_private_key'),
+	/** Day the daily task / frost push was last sent (ISO date), so a restart does not send twice */
+	pushTasksSent: date('push_tasks_sent', { mode: 'string' }),
+	pushFrostSent: date('push_frost_sent', { mode: 'string' })
+});
+
+/** Phones that subscribed to push notifications in the installed app */
+export const pushSubscriptions = pgTable('push_subscriptions', {
+	id: serial('id').primaryKey(),
+	endpoint: text('endpoint').notNull().unique(),
+	p256dh: text('p256dh').notNull(),
+	auth: text('auth').notNull()
 });
 
 export const families = pgTable('families', {
@@ -315,6 +329,8 @@ export const shoppingItems = pgTable(
 		unit: text('unit'),
 		detailDe: text('detail_de'),
 		bought: boolean('bought').notNull().default(false),
+		/** "habe ich": already in stock, nothing to buy. Seed lines carry it into the next season. */
+		inStock: boolean('in_stock').notNull().default(false),
 		/** `<speciesId>:<kind>` for generated lines (see rules/shopping.ts); null = added by hand */
 		generatedKey: text('generated_key')
 	},

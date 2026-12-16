@@ -1,5 +1,7 @@
 <script lang="ts">
 	import Choice from '#lib/components/Choice.svelte';
+	import FrostBanner from '#lib/components/FrostBanner.svelte';
+	import PushToggle from '#lib/components/PushToggle.svelte';
 	import { enhance } from '$app/forms';
 	import TaskItem from '#lib/components/TaskItem.svelte';
 	import { formatIsoDate, taskPlace } from '#lib/i18n/de.ts';
@@ -31,6 +33,8 @@
 	<h1>Garten · KW {data.week}</h1>
 	<p class="muted">{formatIsoDate(data.today)} · {open.length + data.overdue.length} offen</p>
 </header>
+
+<FrostBanner warning={data.frostWarning} />
 
 {#each sections as s (s.id)}
 	<section class="card" class:warn={s.id === 'over'} aria-labelledby="g-{s.id}">
@@ -84,6 +88,8 @@
 		</ul>
 	</details>
 {/if}
+
+<PushToggle />
 
 <style>
 	.head {

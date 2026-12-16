@@ -78,3 +78,29 @@ sw.addEventListener('message', (event) => {
 		event.waitUntil(fetch(url).then((r) => store(url, r)).catch(() => {}));
 	}
 });
+
+// Push notifications (server/push.ts): show them like any app notification; a tap opens the page
+// in the app – an open window is reused.
+sw.addEventListener('push', (event) => {
+	const msg = (event.data?.json() ?? {}) as { title?: string; body?: string; url?: string; tag?: string };
+	event.waitUntil(
+		sw.registration.showNotification(msg.title ?? 'Gardenplaner', {
+			body: msg.body,
+			tag: msg.tag,
+			data: { url: msg.url ?? '/garten' },
+			icon: '/icons/icon-192.png',
+			badge: '/icons/icon-192.png'
+		})
+	);
+});
+
+sw.addEventListener('notificationclick', (event) => {
+	event.notification.close();
+	const url = new URL((event.notification.data as { url?: string } | null)?.url ?? '/garten', sw.location.origin).href;
+	event.waitUntil(
+		sw.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((wins) => {
+			const win = wins[0];
+			return win ? win.navigate(url).then((w) => (w ?? win).focus()) : sw.clients.openWindow(url);
+		})
+	);
+});
