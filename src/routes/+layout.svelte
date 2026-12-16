@@ -157,7 +157,7 @@
 		font-weight: 500;
 	}
 	.soon {
-		color: var(--idle);
+		color: var(--idle-ink);
 		cursor: default;
 	}
 	.soon small {

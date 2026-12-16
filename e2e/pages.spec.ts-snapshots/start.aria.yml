@@ -1,0 +1,102 @@
+- main:
+  - paragraph: /\d+\.\d+\.\d+ · Saison \d+ \(in Planung\)/
+  - heading /Übersicht · KW \d+ \d+\.–\d+\.\d+\.\d+/ [level=1]
+  - link "Kalender":
+    - /url: /kalender
+  - region "Beete":
+    - link /Beet 1 Flachbeet frei Größe \d+,\d+ m × \d+,\d+ m Diese Woche 0 offen Sensor ab P7/:
+      - /url: /gartenplan/beet/1
+      - heading "Beet 1" [level=2]
+      - text: ""
+      - paragraph: frei
+      - term: Größe
+      - definition: /\d+,\d+ m × \d+,\d+ m/
+      - term: Diese Woche
+      - definition: 0 offen
+      - term: Sensor
+      - definition: ab P7
+    - link /Beet 2 Flachbeet frei Größe \d+,\d+ m × \d+,\d+ m Diese Woche 0 offen Sensor ab P7/:
+      - /url: /gartenplan/beet/2
+      - heading "Beet 2" [level=2]
+      - text: ""
+      - paragraph: frei
+      - term: Größe
+      - definition: /\d+,\d+ m × \d+,\d+ m/
+      - term: Diese Woche
+      - definition: 0 offen
+      - term: Sensor
+      - definition: ab P7
+    - link /Gewächshaus Gewächshaus frei Größe \d+,\d+ m × \d+,\d+ m Diese Woche 0 offen Sensor ab P7/:
+      - /url: /gartenplan/beet/3
+      - heading "Gewächshaus" [level=2]
+      - text: ""
+      - paragraph: frei
+      - term: Größe
+      - definition: /\d+,\d+ m × \d+,\d+ m/
+      - term: Diese Woche
+      - definition: 0 offen
+      - term: Sensor
+      - definition: ab P7
+    - link /Erdbeerbeet \(Zaun\) Flachbeet frei Größe \d+,\d+ m × \d+,\d+ m Diese Woche 0 offen Sensor ab P7/:
+      - /url: /gartenplan/beet/4
+      - heading "Erdbeerbeet (Zaun)" [level=2]
+      - text: ""
+      - paragraph: frei
+      - term: Größe
+      - definition: /\d+,\d+ m × \d+,\d+ m/
+      - term: Diese Woche
+      - definition: 0 offen
+      - term: Sensor
+      - definition: ab P7
+    - link /Himbeeren \(Zaun\) Flachbeet frei Größe \d+,\d+ m × \d+,\d+ m Diese Woche 0 offen Sensor ab P7/:
+      - /url: /gartenplan/beet/5
+      - heading "Himbeeren (Zaun)" [level=2]
+      - text: ""
+      - paragraph: frei
+      - term: Größe
+      - definition: /\d+,\d+ m × \d+,\d+ m/
+      - term: Diese Woche
+      - definition: 0 offen
+      - term: Sensor
+      - definition: ab P7
+  - region /Saison \d+ auf einen Blick/:
+    - heading /Saison \d+ auf einen Blick/ [level=2]
+    - text: 0 Reihen · 0 / 5 Beete
+    - link "Zeitachse öffnen →":
+      - /url: /saison?jahr=2027
+    - table /Saison \d+/:
+      - row "Beet Jan Feb Mär Apr Mai Jun Jul Aug Sep Okt Nov Dez ❄ ❄ heute":
+        - columnheader "Beet"
+        - columnheader "Jan Feb Mär Apr Mai Jun Jul Aug Sep Okt Nov Dez ❄ ❄ heute"
+      - row "Beet 1 frei":
+        - rowheader "Beet 1"
+        - cell "frei"
+      - row "Beet 2 frei":
+        - rowheader "Beet 2"
+        - cell "frei"
+      - row "Gewächshaus frei":
+        - rowheader "Gewächshaus"
+        - cell "frei"
+      - row "Erdbeerbeet (Zaun) frei":
+        - rowheader "Erdbeerbeet (Zaun)"
+        - cell "frei"
+      - row "Himbeeren (Zaun) frei":
+        - rowheader "Himbeeren (Zaun)"
+        - cell "frei"
+    - list "Legende":
+      - listitem: Vorkultur
+      - listitem: im Beet
+      - listitem: Ernte
+      - listitem: Gründüngung
+      - listitem: Gründüngung möglich
+      - listitem: /❄ Frost-Anker \d+\.\d+\. \/ \d+\.\d+\./
+  - region /Aufgaben KW \d+ · 0 offen/:
+    - heading /Aufgaben KW \d+ · 0 offen/ [level=2]
+    - paragraph: Diese Woche steht nichts an. Plane im Gartenplan Reihen – daraus entstehen die Aufgaben.
+  - region "Erntereif":
+    - heading "Erntereif" [level=2]
+    - paragraph: Gerade nichts zu ernten.
+  - region "Nächste Woche":
+    - heading "Nächste Woche" [level=2]
+    - paragraph: Noch nichts geplant.
+  - group: + Eigene Aufgabe

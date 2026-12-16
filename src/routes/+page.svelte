@@ -214,7 +214,7 @@
 		text-align: right;
 	}
 	dd.idle {
-		color: var(--idle);
+		color: var(--idle-ink);
 	}
 	.strip {
 		padding: 14px 16px;

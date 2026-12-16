@@ -1,0 +1,6 @@
+# E2E tests only (CI): `docker compose -f docker-compose.yml -f docker-compose.e2e.yml up -d --build --wait`
+services:
+  app:
+    environment:
+      # Fixed "today" so week, overdue and harvest views are the same on every run
+      GARDEN_TODAY: '2027-05-12'

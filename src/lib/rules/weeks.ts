@@ -40,8 +40,10 @@ export function mondayOfWeekId(id: string): string | null {
 	return isoWeek(monday).year === year ? monday : null;
 }
 
-/** Today in Germany (the server may run in UTC). */
+/** Today in Germany (the server may run in UTC). `GARDEN_TODAY=YYYY-MM-DD` fixes the date for E2E tests. */
 export function todayIso(timeZone = 'Europe/Berlin'): string {
+	const fixed = globalThis.process?.env?.GARDEN_TODAY;
+	if (fixed && /^\d{4}-\d{2}-\d{2}$/.test(fixed)) return fixed;
 	return new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 }
 

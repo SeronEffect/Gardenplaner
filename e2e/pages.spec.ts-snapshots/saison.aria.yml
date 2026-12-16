@@ -1,0 +1,76 @@
+- main:
+  - heading /Saison \d+ · in Planung/ [level=1]
+  - navigation "Saison wählen":
+    - link /\d+/:
+      - /url: "?jahr=2026"
+    - link /\d+/:
+      - /url: "?jahr=2027"
+  - link "Gartenplan":
+    - /url: /gartenplan?jahr=2027
+  - region "Zeitachse":
+    - heading "Zeitachse" [level=2]
+    - table /Saison \d+/:
+      - row "Beet · Reihe Jan Feb Mär Apr Mai Jun Jul Aug Sep Okt Nov Dez ❄ ❄ heute":
+        - columnheader "Beet · Reihe"
+        - columnheader "Jan Feb Mär Apr Mai Jun Jul Aug Sep Okt Nov Dez ❄ ❄ heute"
+      - row "Beet 1":
+        - rowheader "Beet 1":
+          - link "Beet 1":
+            - /url: /gartenplan/beet/1?jahr=2027
+        - cell
+      - row "keine Reihen":
+        - rowheader "keine Reihen"
+        - cell
+      - row "Beet 2":
+        - rowheader "Beet 2":
+          - link "Beet 2":
+            - /url: /gartenplan/beet/2?jahr=2027
+        - cell
+      - row "keine Reihen":
+        - rowheader "keine Reihen"
+        - cell
+      - row "Gewächshaus":
+        - rowheader "Gewächshaus":
+          - link "Gewächshaus":
+            - /url: /gartenplan/beet/3?jahr=2027
+        - cell
+      - row "keine Reihen":
+        - rowheader "keine Reihen"
+        - cell
+      - row "Erdbeerbeet (Zaun)":
+        - rowheader "Erdbeerbeet (Zaun)":
+          - link "Erdbeerbeet (Zaun)":
+            - /url: /gartenplan/beet/4?jahr=2027
+        - cell
+      - row "keine Reihen":
+        - rowheader "keine Reihen"
+        - cell
+      - row "Himbeeren (Zaun)":
+        - rowheader "Himbeeren (Zaun)":
+          - link "Himbeeren (Zaun)":
+            - /url: /gartenplan/beet/5?jahr=2027
+        - cell
+      - row "keine Reihen":
+        - rowheader "keine Reihen"
+        - cell
+    - list "Legende":
+      - listitem: Vorkultur
+      - listitem: im Beet
+      - listitem: Ernte
+      - listitem: Gründüngung
+      - listitem: Gründüngung möglich
+      - listitem: /❄ Frost-Anker \d+\.\d+\. \/ \d+\.\d+\./
+  - complementary:
+    - region "Überblick":
+      - heading "Überblick" [level=2]
+      - term: Reihen
+      - definition: "0"
+      - term: Beete belegt
+      - definition: 0 / 5
+      - paragraph: Klick auf einen Balken öffnet die Reihe. Termine ändern sich im Reihenformular, nicht durch Ziehen.
+    - region "Lücken für Gründüngung":
+      - heading "Lücken für Gründüngung" [level=2]
+      - paragraph: Keine Lücken ≥ 6 Wochen.
+    - region "Sensoren":
+      - heading "Sensoren" [level=2]
+      - paragraph: Ab P7 zeigt jedes Beet hier Bodentemperatur und -feuchte; Direktsaaten werden freigegeben, sobald der Boden warm genug ist.
