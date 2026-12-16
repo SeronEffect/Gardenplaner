@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { boxOf, boxesOverlap, drawnBox, geometryOf, movedBox, newBedGeometry, resizedBox, rotatedGeometry } from './bed-layout.ts';
+import { boxOf, boxesOverlap, drawnBox, geometryOf, movedBox, newBedGeometry, resizedBox, rotatedGeometry, rulerRow, toBed } from './bed-layout.ts';
 
 const h = { xCm: 100, yCm: 0, lengthCm: 400, widthCm: 120, rowDirection: 'HORIZONTAL' as const };
 const v = { ...h, rowDirection: 'VERTICAL' as const };
@@ -37,5 +37,25 @@ describe('bed layout', () => {
 	it('rotating keeps the rectangle on the map', () => {
 		expect(boxOf(rotatedGeometry(h))).toEqual(boxOf(h));
 		expect(rotatedGeometry(h).rowDirection).toBe('VERTICAL');
+	});
+
+	it('converts map points into bed coordinates', () => {
+		expect(toBed(h, { x: 150, y: 30 })).toEqual({ a: 50, c: 30 });
+		expect(toBed(v, { x: 150, y: 30 })).toEqual({ a: 30, c: 50 });
+	});
+
+	describe('ruler', () => {
+		const bed = { lengthCm: 400, widthCm: 120 };
+		it('length snaps to whole plants and stays in the bed', () => {
+			expect(rulerRow(bed, { a: 100, c: 30 }, { a: 240, c: 30 }, 50, 60)).toEqual({ startCm: 100, lengthCm: 150, offsetCm: 0, widthCm: 60, rows: 1 });
+			expect(rulerRow(bed, { a: 300, c: 30 }, { a: 900, c: 30 }, 50, 60).lengthCm).toBe(100);
+		});
+		it('can be drawn backwards', () => {
+			expect(rulerRow(bed, { a: 200, c: 30 }, { a: 60, c: 30 }, 50, 60)).toMatchObject({ startCm: 100, lengthCm: 150 });
+		});
+		it('dragging across adds parallel rows', () => {
+			expect(rulerRow(bed, { a: 0, c: 15 }, { a: 100, c: 50 }, 10, 30)).toMatchObject({ rows: 2, widthCm: 60, offsetCm: 0 });
+			expect(rulerRow(bed, { a: 0, c: 15 }, { a: 100, c: 500 }, 10, 30).rows).toBe(4);
+		});
 	});
 });

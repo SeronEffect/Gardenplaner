@@ -1,5 +1,6 @@
 import { fail, redirect } from '@sveltejs/kit';
-import { addNextSeason, listBeds, placeBed, rotateBed, saveBed } from '#lib/server/garden.ts';
+import { addNextSeason, deletePlanting, getPlanting, listBeds, placeBed, rotateBed, saveBed, savePlanting } from '#lib/server/garden.ts';
+import { readPlantingForm } from '#lib/server/garden-forms.ts';
 import { FormReader } from '#lib/server/forms.ts';
 import { newBedGeometry } from '#lib/rules/bed-layout.ts';
 import type { Actions } from './$types';
@@ -46,5 +47,48 @@ export const actions: Actions = {
 		if (!id) return fail(400, { errors: ['Beet fehlt.'] });
 		const res = await rotateBed(id);
 		return res.ok ? { ok: true } : fail(400, { errors: res.errors });
+	},
+	/** Row drawn with the ruler; dates come from the culture route like in the row form */
+	reiheNeu: async ({ request }) => {
+		const fd = await request.formData();
+		const bedId = new FormReader(fd).int('bedId', 'Beet', { required: true, min: 1 });
+		const { values, errors } = readPlantingForm(fd, bedId ?? 0);
+		if (!values || !bedId) return fail(400, { errors });
+		const res = await savePlanting(null, values);
+		return res.ok ? { id: res.id } : fail(400, { errors: res.issues.map((i) => i.messageDe) });
+	},
+	/** Row dragged to a new place in its bed (same checks as the row form) */
+	reiheLage: async ({ request }) => {
+		const f = new FormReader(await request.formData());
+		const id = f.int('id', 'Reihe', { required: true, min: 1 });
+		const offsetCm = f.int('offsetCm', 'Position', { required: true, min: 0, max: 10_000 });
+		const startCm = f.int('startCm', 'Start', { required: true, min: 0, max: 10_000 });
+		const p = id ? await getPlanting(id) : null;
+		if (f.errors.length || !p || offsetCm === null || startCm === null) return fail(400, { errors: [...f.errors, ...(p ? [] : ['Reihe nicht gefunden.'])] });
+		const res = await savePlanting(p.id, {
+			seasonId: p.seasonId,
+			bedId: p.bedId,
+			speciesId: p.speciesId,
+			routeId: p.routeId,
+			offsetCm,
+			widthCm: p.widthCm,
+			startCm,
+			lengthCm: p.lengthCm,
+			rowSpacingCm: p.ownRowSpacingCm,
+			quantityMode: p.quantityMode,
+			count: p.count,
+			startDate: p.startDate,
+			endDate: p.endDate,
+			sourcing: p.sourcing,
+			status: p.status,
+			notesDe: p.notesDe
+		});
+		return res.ok ? { ok: true } : fail(400, { errors: res.issues.map((i) => i.messageDe) });
+	},
+	/** Undo of a drawn row */
+	reiheEntfernen: async ({ request }) => {
+		const id = new FormReader(await request.formData()).int('id', 'Reihe', { required: true, min: 1 });
+		if (id) await deletePlanting(id);
+		return { ok: true };
 	}
 };

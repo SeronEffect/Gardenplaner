@@ -1,8 +1,36 @@
+<script lang="ts" module>
+	/** A species for the row ruler, with the dates of its default culture route */
+	export interface RulerSpecies {
+		id: number;
+		slug: string;
+		nameDe: string;
+		rowSpacingCm: number | null;
+		inRowSpacingCm: number | null;
+		startDate: string | null;
+		endDate: string | null;
+		/** Form fields for the new row (season, route, sourcing …) */
+		fields: Record<string, string | number>;
+	}
+</script>
+
 <script lang="ts">
 	import { plantColor } from '../data/colors.ts';
 	import { formatIsoDate } from '../i18n/de.ts';
-	import { rowsInWidth } from '../rules/space.ts';
-	import { MIN_BED_CM, boxOf, boxesOverlap, drawnBox, geometryOf, movedBox, resizedBox, type Box } from '../rules/bed-layout.ts';
+	import { rowsInWidth, rowsOverlap } from '../rules/space.ts';
+	import {
+		MIN_BED_CM,
+		boxOf,
+		boxesOverlap,
+		drawnBox,
+		geometryOf,
+		movedBox,
+		resizedBox,
+		rulerRow,
+		snap,
+		toBed,
+		type Box,
+		type RulerRow
+	} from '../rules/bed-layout.ts';
 
 	interface Bed {
 		id: number;
@@ -30,28 +58,35 @@
 		startDate: string;
 		endDate: string;
 	}
+	type Post = (action: string, fields: Record<string, string | number>) => Promise<{ error: string | null; data?: Record<string, unknown> }>;
 
 	let {
 		beds,
 		rows,
 		selectedId = null,
 		hrefFor,
-		post
+		post,
+		planned = [],
+		species = []
 	}: {
 		beds: Bed[];
 		rows: Row[];
+		/** All rows of the season (collision check while drawing or moving rows) */
+		planned?: Row[];
+		species?: RulerSpecies[];
 		selectedId?: number | null;
 		hrefFor: (bedId: number) => string;
 		/** Enables editing with mouse and keyboard: calls a form action of /gartenplan, resolves to an error message or null */
-		post?: (action: 'beetLage' | 'beetNeu' | 'beetDrehen', fields: Record<string, number>) => Promise<string | null>;
+		post?: Post;
 	} = $props();
 
 	// ── Editing (desktop: mouse + keyboard; touch only views) ──
-	type Edit = { id: number; from: Box; to: Box };
+	type Edit = { undo: () => Promise<string | null>; redo: () => Promise<string | null> };
 	let svg = $state<SVGSVGElement>();
 	let drag = $state<{ id: number; mode: 'move' | 'resize'; p0: DOMPoint; from: Box; box: Box; moved: boolean } | null>(null);
 	/** Box shown until the saved data comes back, so the bed does not jump */
 	let pending = $state<{ id: number; box: Box } | null>(null);
+	let busy = $state(false);
 	let message = $state('');
 	const undo = $state<Edit[]>([]);
 	const redo = $state<Edit[]>([]);
@@ -60,6 +95,16 @@
 	let drawing = $state<{ p0: DOMPoint; box: Box } | null>(null);
 	const selected = $derived(beds.find((b) => b.id === selectedId));
 
+	// Row ruler: pick a species, click a start point in a bed and drag
+	let rulerId = $state(0);
+	let ownSpacing = $state<number | null>(null);
+	const ruler = $derived(species.find((s) => s.id === rulerId));
+	const inRow = $derived(ruler?.inRowSpacingCm || 10);
+	const spacing = $derived(ownSpacing || ruler?.rowSpacingCm || 30);
+	let draft = $state<{ bed: Bed; from: { a: number; c: number }; row: RulerRow } | null>(null);
+	/** Existing row being dragged inside its bed */
+	let rowDrag = $state<{ row: Row; bed: Bed; p0: DOMPoint; moved: boolean; offsetCm: number; startCm: number } | null>(null);
+
 	const shown = (b: Bed): Bed => {
 		const box = drag?.id === b.id ? drag.box : pending?.id === b.id ? pending.box : null;
 		return box ? { ...b, ...geometryOf(b, box) } : b;
@@ -67,42 +112,105 @@
 	const shownBeds = $derived(beds.map(shown));
 	const invalid = (id: number, box: Box) => beds.some((o) => o.id !== id && boxesOverlap(box, boxOf(o)));
 
+	/** Other row of the season that shares ground and time, if any */
+	function clash(bedId: number, r: Pick<Row, 'offsetCm' | 'widthCm' | 'startCm' | 'lengthCm' | 'startDate' | 'endDate'>, id = 0) {
+		const row = { ...r, quantityMode: 'FULL_ROW' as const };
+		return planned.find((o) => o.bedId === bedId && o.id !== id && rowsOverlap(row, o));
+	}
+	const draftRow = $derived(
+		draft && ruler
+			? { ...draft.row, startDate: ruler.startDate ?? '', endDate: ruler.endDate ?? '', quantityMode: 'FULL_ROW' as const }
+			: null
+	);
+	const draftClash = $derived(draft && draftRow ? clash(draft.bed.id, draftRow) : undefined);
+
 	function point(e: PointerEvent) {
 		return new DOMPoint(e.clientX, e.clientY).matrixTransform(svg!.getScreenCTM()!.inverse());
 	}
 
-	async function apply(id: number, box: Box, history: Edit[] | null, from: Box) {
-		const bed = beds.find((b) => b.id === id);
-		if (!bed || !post) return false;
-		if (invalid(id, box)) {
-			message = 'Beete dürfen sich nicht überlappen.';
-			return false;
+	/** Runs an edit, keeps it for undo/redo when it worked */
+	async function record(doIt: () => Promise<string | null>, undoIt: () => Promise<string | null>) {
+		if (busy) return;
+		busy = true;
+		const err = await doIt();
+		busy = false;
+		message = err ?? message;
+		if (!err) {
+			undo.push({ undo: undoIt, redo: doIt });
+			redo.length = 0;
 		}
+	}
+
+	async function step(from: Edit[], to: Edit[], back: boolean) {
+		const e = from.pop();
+		if (!e || busy) return;
+		busy = true;
+		const err = await (back ? e.undo() : e.redo());
+		busy = false;
+		message = err ?? (back ? 'Rückgängig gemacht.' : 'Wiederholt.');
+		(err ? from : to).push(e);
+	}
+
+	async function saveBox(id: number, box: Box) {
+		const bed = beds.find((b) => b.id === id);
+		if (!bed || !post) return 'Beet nicht gefunden.';
+		if (invalid(id, box)) return 'Beete dürfen sich nicht überlappen.';
 		pending = { id, box };
 		const { xCm, yCm, lengthCm, widthCm } = geometryOf(bed, box);
-		const err = await post('beetLage', { id, xCm, yCm, lengthCm, widthCm });
+		const { error } = await post('beetLage', { id, xCm, yCm, lengthCm, widthCm });
 		pending = null;
-		message = err ?? '';
-		if (!err && history) history.push({ id, from, to: box });
-		return !err;
+		return error;
 	}
-
-	function step(from: Edit[], to: Edit[], back: boolean) {
-		const e = from.pop();
-		if (!e) return;
-		apply(e.id, back ? e.from : e.to, null, back ? e.to : e.from).then((ok) => (ok ? to.push(e) : from.push(e)));
-	}
+	const moveBed = (id: number, from: Box, to: Box) => {
+		message = '';
+		record(
+			() => saveBox(id, to),
+			() => saveBox(id, from)
+		);
+	};
 
 	/** Single call for actions without undo (new bed, rotate) */
-	async function run(action: 'beetNeu' | 'beetDrehen', fields: Record<string, number>) {
-		if (!post || pending) return;
-		message = 'Speichere …';
-		message = (await post(action, fields)) ?? '';
+	async function run(action: string, fields: Record<string, number>) {
+		if (!post || busy) return;
+		busy = true;
+		message = (await post(action, fields)).error ?? '';
+		busy = false;
 	}
 
 	function rotate() {
 		if (selected) run('beetDrehen', { id: selected.id });
 	}
+
+	const m = (cm: number) => `${(cm / 100).toLocaleString('de-DE')} m`;
+
+	function plantRow(bed: Bed, row: RulerRow) {
+		if (!post || !ruler) return;
+		const fields = {
+			...ruler.fields,
+			bedId: bed.id,
+			offsetCm: row.offsetCm,
+			widthCm: row.widthCm,
+			startCm: row.startCm,
+			lengthCm: row.lengthCm,
+			rowSpacingCm: spacing === ruler.rowSpacingCm ? '' : spacing
+		};
+		const plants = ruler.inRowSpacingCm ? ` · ${row.rows * (row.lengthCm / inRow)} Pflanzen` : '';
+		let id = 0;
+		message = '';
+		record(
+			async () => {
+				const r = await post('reiheNeu', fields);
+				if (r.error) return r.error;
+				id = Number(r.data?.id);
+				message = `${ruler.nameDe} gesetzt: ${m(row.lengthCm)}${plants}, ${ruler.startDate ? `im Beet ${formatIsoDate(ruler.startDate)} – ${formatIsoDate(ruler.endDate ?? '')}` : ''}.`;
+				return null;
+			},
+			async () => (await post('reiheEntfernen', { id })).error
+		);
+	}
+
+	const placeRow = (id: number, offsetCm: number, startCm: number) => async () =>
+		(await post!('reiheLage', { id, offsetCm, startCm })).error;
 
 	function onpointerdown(e: PointerEvent) {
 		if (!post || e.pointerType !== 'mouse' || e.button !== 0) return;
@@ -116,12 +224,38 @@
 			return;
 		}
 		if (!bed) return;
+		if (ruler) {
+			const from = toBed(bed, point(e));
+			draft = { bed, from, row: rulerRow(bed, from, from, inRow, spacing) };
+			svg!.setPointerCapture(e.pointerId);
+			swallowClick = true;
+			return;
+		}
+		const rowId = Number(el.closest('[data-row]')?.getAttribute('data-row'));
+		const row = rowId ? rows.find((r) => r.id === rowId) : undefined;
+		if (row) {
+			rowDrag = { row, bed, p0: point(e), moved: false, offsetCm: row.offsetCm, startCm: row.startCm };
+			return;
+		}
 		const from = boxOf(bed);
 		drag = { id, mode: el.hasAttribute('data-resize') ? 'resize' : 'move', p0: point(e), from, box: from, moved: false };
 	}
 
 	function onpointermove(e: PointerEvent) {
 		if (drawing) drawing.box = drawnBox(drawing.p0, point(e));
+		if (draft) draft.row = rulerRow(draft.bed, draft.from, toBed(draft.bed, point(e)), inRow, spacing);
+		if (rowDrag) {
+			const p = point(e);
+			const d = { x: p.x - rowDrag.p0.x, y: p.y - rowDrag.p0.y };
+			if (!rowDrag.moved && Math.hypot(d.x, d.y) < 15) return;
+			if (!rowDrag.moved) svg!.setPointerCapture(e.pointerId);
+			rowDrag.moved = true;
+			const { bed, row } = rowDrag;
+			const [da, dc] = bed.rowDirection === 'HORIZONTAL' ? [d.x, d.y] : [d.y, d.x];
+			const len = row.lengthCm ?? bed.lengthCm - row.startCm;
+			rowDrag.startCm = Math.min(Math.max(0, snap(row.startCm + da)), bed.lengthCm - len);
+			rowDrag.offsetCm = Math.min(Math.max(0, snap(row.offsetCm + dc, 5)), bed.widthCm - row.widthCm);
+		}
 		if (!drag) return;
 		const p = point(e);
 		const dx = p.x - drag.p0.x;
@@ -144,14 +278,33 @@
 			}
 			return;
 		}
+		if (draft) {
+			const { bed, row } = draft;
+			const other = draftClash;
+			draft = null;
+			if (other) message = `Nicht gesetzt: überschneidet sich mit ${other.speciesDe} (${formatIsoDate(other.startDate)} – ${formatIsoDate(other.endDate)}).`;
+			else plantRow(bed, row);
+			return;
+		}
+		if (rowDrag) {
+			const { row, moved, offsetCm, startCm, bed } = rowDrag;
+			rowDrag = null;
+			if (!moved) return;
+			swallowClick = true;
+			if (offsetCm === row.offsetCm && startCm === row.startCm) return;
+			const other = clash(bed.id, { ...row, offsetCm, startCm }, row.id);
+			if (other) message = `Geht nicht: überschneidet sich mit ${other.speciesDe}.`;
+			else {
+				message = '';
+				record(placeRow(row.id, offsetCm, startCm), placeRow(row.id, row.offsetCm, row.startCm));
+			}
+			return;
+		}
 		const d = drag;
 		drag = null;
 		if (!d?.moved) return;
 		swallowClick = true;
-		if (d.box.x !== d.from.x || d.box.y !== d.from.y || d.box.w !== d.from.w || d.box.h !== d.from.h) {
-			redo.length = 0;
-			apply(d.id, d.box, undo, d.from);
-		}
+		if (d.box.x !== d.from.x || d.box.y !== d.from.y || d.box.w !== d.from.w || d.box.h !== d.from.h) moveBed(d.id, d.from, d.box);
 	}
 
 	function onclick(e: MouseEvent) {
@@ -165,6 +318,8 @@
 		if (k === 'Escape') {
 			drawMode = false;
 			drawing = null;
+			draft = null;
+			rulerId = 0;
 			return;
 		}
 		if (e.ctrlKey || e.metaKey || e.altKey ? false : k === 'b' || k === 'r') {
@@ -181,11 +336,10 @@
 		const bed = beds.find((b) => b.id === selectedId);
 		const d = e.shiftKey ? 100 : 10;
 		const delta = { ArrowLeft: [-d, 0], ArrowRight: [d, 0], ArrowUp: [0, -d], ArrowDown: [0, d] }[k];
-		if (!bed || !delta || pending) return;
+		if (!bed || !delta || busy) return;
 		e.preventDefault();
 		const from = boxOf(bed);
-		redo.length = 0;
-		apply(bed.id, movedBox(from, delta[0], delta[1]), undo, from);
+		moveBed(bed.id, from, movedBox(from, delta[0], delta[1]));
 	}
 
 	const PAD = 40;
@@ -236,10 +390,28 @@
 	<div class="tools">
 		<button class="btn" type="button" aria-pressed={drawMode} onclick={() => (drawMode = !drawMode)}>Beet zeichnen</button>
 		<button class="btn" type="button" disabled={!selected || !!pending} onclick={rotate}>Reihenrichtung drehen</button>
-		<button class="btn" type="button" disabled={!undo.length || !!pending} onclick={() => step(undo, redo, true)}>↶ Rückgängig</button>
-		<button class="btn" type="button" disabled={!redo.length || !!pending} onclick={() => step(redo, undo, false)}>↷ Wiederholen</button>
-		<span class="muted" role="status">{message || (pending ? 'Speichere …' : '')}</span>
+		<button class="btn" type="button" disabled={!undo.length || busy} onclick={() => step(undo, redo, true)}>↶ Rückgängig</button>
+		<button class="btn" type="button" disabled={!redo.length || busy} onclick={() => step(redo, undo, false)}>↷ Wiederholen</button>
 	</div>
+	{#if species.length}
+		<div class="tools">
+			<label
+				>Reihe aufziehen:
+				<select bind:value={rulerId} onchange={() => (ownSpacing = null)}>
+					<option value={0}>– Pflanze wählen –</option>
+					{#each species as sp (sp.id)}<option value={sp.id}>{sp.nameDe}</option>{/each}
+				</select>
+			</label>
+			{#if ruler}
+				<label
+					>Reihenabstand
+					<input type="number" min="5" max="300" step="5" class="num" placeholder={String(ruler.rowSpacingCm ?? 30)} bind:value={ownSpacing} /> cm
+				</label>
+				<span class="muted">In der Reihe {inRow} cm · Startpunkt im Beet klicken und ziehen, Esc beendet</span>
+			{/if}
+		</div>
+	{/if}
+	<p class="muted status" role="status">{busy ? 'Speichere …' : message}</p>
 {/if}
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions, a11y_no_noninteractive_tabindex -->
 <svg
@@ -251,11 +423,15 @@
 		? `Lageplan mit ${beds.length} Beeten. Beet anklicken, dann mit den Pfeiltasten um 10 cm verschieben, mit Umschalt um 1 m. R dreht die Reihenrichtung, B zeichnet ein neues Beet, Strg+Z macht rückgängig.`
 		: `Lageplan des Gartens mit ${beds.length} Beeten`}
 	class:dragging={drag?.moved}
-	class:drawing={drawMode}
+	class:drawing={drawMode || !!ruler}
 	{onpointerdown}
 	{onpointermove}
 	{onpointerup}
-	onpointercancel={() => (drag = null)}
+	onpointercancel={() => {
+		drag = null;
+		draft = null;
+		rowDrag = null;
+	}}
 	{onkeydown}
 	onclickcapture={onclick}
 >
@@ -281,36 +457,49 @@
 				height={s.h}
 				rx="6"
 			/>
-			{#each rowsByBed.get(b.id) ?? [] as r (r.id)}
+			{#each rowsByBed.get(b.id) ?? [] as r0 (r0.id)}
+				{@const r = rowDrag?.moved && rowDrag.row.id === r0.id ? { ...r0, offsetCm: rowDrag.offsetCm, startCm: rowDrag.startCm } : r0}
 				{@const rr = rowRect(b, r)}
 				{@const c = plantColor(r.speciesSlug)}
-				<rect x={rr.x} y={rr.y} width={rr.w} height={rr.h} fill={c.bg} style="stroke: var(--card)" stroke-width="3">
-					<title>{r.speciesDe}: {formatIsoDate(r.startDate)} – {formatIsoDate(r.endDate)}</title>
-				</rect>
-				{#each dividers(rr, r) as l, k (k)}
-					<line {...l} style="stroke: var(--ink)" stroke-opacity="0.5" stroke-width="3" stroke-dasharray="12 8" />
-				{/each}
-				{#if (rr.vertical ? rr.w : rr.h) >= font * 1.3}
-					{#if rr.vertical}
-						<text
-							x={rr.x + rr.w / 2}
-							y={rr.y + rr.h / 2}
-							font-size={font * 0.85}
-							fill={c.fg}
-							text-anchor="middle"
-							dominant-baseline="central"
-							transform="rotate(-90 {rr.x + rr.w / 2} {rr.y + rr.h / 2})">{r.speciesDe}</text
-						>
-					{:else}
-						<text
-							x={rr.x + font * 0.5}
-							y={rr.y + rr.h / 2}
-							font-size={font * 0.85}
-							fill={c.fg}
-							dominant-baseline="central">{r.speciesDe}</text
-						>
+				<g data-row={r.id} class="row">
+					<rect
+						class="rowbox"
+						class:bad={rowDrag?.row.id === r.id && rowDrag.moved && !!clash(b.id, r, r.id)}
+						x={rr.x}
+						y={rr.y}
+						width={rr.w}
+						height={rr.h}
+						fill={c.bg}
+						style="stroke: var(--card)"
+						stroke-width="3"
+					>
+						<title>{r.speciesDe}: {formatIsoDate(r.startDate)} – {formatIsoDate(r.endDate)}</title>
+					</rect>
+					{#each dividers(rr, r) as l, k (k)}
+						<line {...l} style="stroke: var(--ink)" stroke-opacity="0.5" stroke-width="3" stroke-dasharray="12 8" />
+					{/each}
+					{#if (rr.vertical ? rr.w : rr.h) >= font * 1.3}
+						{#if rr.vertical}
+							<text
+								x={rr.x + rr.w / 2}
+								y={rr.y + rr.h / 2}
+								font-size={font * 0.85}
+								fill={c.fg}
+								text-anchor="middle"
+								dominant-baseline="central"
+								transform="rotate(-90 {rr.x + rr.w / 2} {rr.y + rr.h / 2})">{r.speciesDe}</text
+							>
+						{:else}
+							<text
+								x={rr.x + font * 0.5}
+								y={rr.y + rr.h / 2}
+								font-size={font * 0.85}
+								fill={c.fg}
+								dominant-baseline="central">{r.speciesDe}</text
+							>
+						{/if}
 					{/if}
-				{/if}
+				</g>
 			{/each}
 			<text class="label" x={b.xCm} y={b.yCm + s.h + font * 1.15} font-size={font}>{b.name}</text>
 			<path
@@ -333,6 +522,12 @@
 			{/if}
 		</a>
 	{/each}
+	{#if draft && draftRow && ruler}
+		{@const rr = rowRect(draft.bed, draftRow as unknown as Row)}
+		{@const label = `${m(draft.row.lengthCm)}${ruler.inRowSpacingCm ? ` · ${draft.row.rows * (draft.row.lengthCm / inRow)} Pflanzen` : ''}${draft.row.rows > 1 ? ` · ${draft.row.rows} Reihen` : ''}`}
+		<rect class="draft" class:bad={!!draftClash} x={rr.x} y={rr.y} width={rr.w} height={rr.h} />
+		<text class="ruler" x={rr.x + rr.w} y={rr.y - font * 0.4} font-size={font * 0.9} text-anchor="end">{label}</text>
+	{/if}
 	{#if drawing}
 		{@const d = drawing.box}
 		<rect class="draft" class:bad={d.w < MIN_BED_CM || d.h < MIN_BED_CM || invalid(0, d)} x={d.x} y={d.y} width={d.w} height={d.h} rx="6" />
@@ -404,6 +599,36 @@
 	}
 	.draft.bad {
 		stroke: var(--bad-line);
+	}
+	.ruler {
+		fill: var(--ink);
+		font-family: var(--mono);
+		paint-order: stroke;
+		stroke: var(--bg);
+		stroke-width: 6px;
+	}
+	.row {
+		cursor: grab;
+	}
+	.rowbox.bad {
+		stroke: var(--bad-line) !important;
+		stroke-width: 8;
+	}
+	.status {
+		min-height: 1.4em;
+		margin: 0 0 6px;
+	}
+	.num {
+		width: 5.5em;
+	}
+	.tools select,
+	.tools input {
+		padding: 6px 8px;
+		border-radius: 8px;
+		border: 1px solid var(--field-line);
+		background: var(--field);
+		min-height: 36px;
+		font-size: 14px;
 	}
 	.dir {
 		fill: none;
