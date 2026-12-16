@@ -12,7 +12,7 @@ const crop = (o: Partial<OutdoorCrop> = {}): OutdoorCrop => ({
 });
 const days = [
 	{ date: '2027-05-10', minC: -3 }, // today: ignored
-	{ date: '2027-05-11', minC: 2 },
+	{ date: '2027-05-11', minC: 4 },
 	{ date: '2027-05-12', minC: -1 },
 	{ date: '2027-05-13', minC: 0 }
 ];
@@ -35,7 +35,7 @@ describe('frostWarning', () => {
 	});
 
 	it('no warning without frost', () => {
-		expect(frostWarning([{ date: '2027-05-11', minC: 0.5 }], [crop()], '2027-05-10')).toBeNull();
+		expect(frostWarning([{ date: '2027-05-11', minC: 3.5 }], [crop()], '2027-05-10')).toBeNull();
 	});
 });
 
@@ -43,8 +43,12 @@ describe('frostMessage', () => {
 	it('names nights, lowest value and crops', () => {
 		const w = frostWarning(days, [crop()], '2027-05-10')!;
 		expect(frostMessage(w)).toEqual({
-			title: 'Frost bis −1 °C – Nacht zum 12.05., 13.05.',
+			title: 'Frostgefahr, bis −1 °C – Nacht zum 12.05., 13.05.',
 			body: 'Abdecken oder reinholen: Tomate (Beet 1)'
 		});
 	});
+});
+
+it('warns from 3 °C on (ground frost)', () => {
+	expect(frostWarning([{ date: '2027-05-11', minC: 3 }], [crop()], '2027-05-10')?.lowestC).toBe(3);
 });

@@ -1,8 +1,8 @@
 // Frost warning (before the P7 sensors): forecast lows of the next days against the frost-tender
 // crops that stand outside on those days. Pure function, the forecast comes from server/weather.ts.
 
-/** Warn at or below this forecast low (2 m air temperature) */
-export const FROST_AT_C = 0;
+/** Warn at or below this forecast low (2 m air temperature; ground frost is likely from about +3 °C) */
+export const FROST_AT_C = 3;
 /** How many days ahead (after today) are checked */
 export const FROST_DAYS = 3;
 
@@ -54,7 +54,7 @@ const deg = (c: number) => `${Math.round(c).toString().replace('-', '−')} °C`
 export function frostMessage(w: FrostWarning): { title: string; body: string } {
 	const when = w.nights.map((n) => day(n.date)).join(', ');
 	return {
-		title: `Frost bis ${deg(w.lowestC)} – Nacht zum ${when}`,
+		title: `Frostgefahr, bis ${deg(w.lowestC)} – Nacht zum ${when}`,
 		body: `Abdecken oder reinholen: ${w.crops.join(', ')}`
 	};
 }
