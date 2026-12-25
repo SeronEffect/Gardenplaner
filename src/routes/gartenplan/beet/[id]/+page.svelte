@@ -43,8 +43,8 @@
 	<title>{bed.name} – Gartenplan</title>
 </svelte:head>
 
-<a class="back" href="/gartenplan?{q}">← Alle Beete</a>
-<h2>{bed.name}</h2>
+<a class="back desktop-only" href="/gartenplan?{q}">← Alle Beete</a>
+<h2 class="desktop-only">{bed.name}</h2>
 <p class="muted">
 	{BED_TYPE[bed.type]} · {formatMetres(bed.lengthCm)} × {formatMetres(bed.widthCm)} · {SUN[bed.sun]} · Fruchtfolge:
 	{ROTATION_MODE[bed.rotationMode]}

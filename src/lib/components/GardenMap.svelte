@@ -401,7 +401,8 @@
 		const room = post ? 200 : 0; // free space right and below to draw new beds
 		return { x, y, w: Math.max(...xs) - x + PAD + room, h: Math.max(...ys) - y + PAD * 2 + room };
 	});
-	const font = $derived(Math.max(bounds.w, bounds.h * 1.6) / 70);
+	/** View only = phone: larger letters, the map is only about 350 px wide there */
+	const font = $derived(Math.max(bounds.w, bounds.h * 1.6) / (post ? 70 : 32));
 
 	/** Rectangle of a row in map coordinates */
 	function rowRect(b: Bed, r: Row) {
@@ -472,7 +473,7 @@
 <svg
 	bind:this={svg}
 	viewBox="{bounds.x} {bounds.y} {bounds.w} {bounds.h}"
-	role={post ? 'application' : 'img'}
+	role={post ? 'application' : 'group'}
 	tabindex={post ? 0 : undefined}
 	aria-label={post
 		? `Lageplan mit ${beds.length} Beeten. Beet anklicken, dann mit den Pfeiltasten um 10 cm verschieben, mit Umschalt um 1 m. R dreht die Reihenrichtung, B zeichnet ein neues Beet, Strg+Z macht rückgängig.`
@@ -498,7 +499,7 @@
 		</pattern>
 	</defs>
 	<rect x={bounds.x} y={bounds.y} width={bounds.w} height={bounds.h} fill="url(#grid)" />
-	<text x={bounds.x + 10} y={bounds.y + font * 1.2} font-size={font * 0.8} style="fill: var(--muted)">1 Kästchen = 1 m</text>
+	{#if post}<text x={bounds.x + 10} y={bounds.y + font * 1.2} font-size={font * 0.8} style="fill: var(--muted)">1 Kästchen = 1 m</text>{/if}
 
 	{#each shownBeds as b (b.id)}
 		{@const s = size(b)}
@@ -535,6 +536,7 @@
 					{#if (rr.vertical ? rr.w : rr.h) >= font * 1.3}
 						{#if rr.vertical}
 							<text
+								aria-hidden="true"
 								x={rr.x + rr.w / 2}
 								y={rr.y + rr.h / 2}
 								font-size={font * 0.85}
@@ -545,6 +547,7 @@
 							>
 						{:else}
 							<text
+								aria-hidden="true"
 								x={rr.x + font * 0.5}
 								y={rr.y + rr.h / 2}
 								font-size={font * 0.85}
@@ -747,7 +750,8 @@
 		flex-wrap: wrap;
 		margin-bottom: 8px;
 	}
-	@media (pointer: coarse) {
+	/* Phone: also hidden before the page knows its width (server renders the desktop version) */
+	@media (pointer: coarse), (max-width: 800px) {
 		.tools,
 		.palette,
 		.handle {

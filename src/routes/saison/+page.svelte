@@ -16,7 +16,7 @@
 </svelte:head>
 
 <div class="head">
-	<h1>Saison {data.season?.year ?? ''} <span class="muted mono">{data.season ? `· ${SEASON_STATUS[data.season.status]}` : ''}</span></h1>
+	<h1 class="desktop-only">Saison {data.season?.year ?? ''} <span class="muted mono">{data.season ? `· ${SEASON_STATUS[data.season.status]}` : ''}</span></h1>
 	<nav class="years" aria-label="Saison wählen">
 		{#each data.seasons as s (s.id)}
 			<a href="?jahr={s.year}" class:on={s.id === data.season?.id} aria-current={s.id === data.season?.id ? 'page' : undefined}>{s.year}</a>
@@ -41,7 +41,7 @@
 					<dt>Reihen</dt><dd class="mono">{laneCount}</dd>
 					<dt>Beete belegt</dt><dd class="mono">{usedBeds} / {data.beds.length}</dd>
 				</dl>
-				<p class="muted">Klick auf einen Balken öffnet die Reihe. Termine ändern sich im Reihenformular, nicht durch Ziehen.</p>
+				<p class="muted desktop-only">Klick auf einen Balken öffnet die Reihe. Termine ändern sich im Reihenformular, nicht durch Ziehen.</p>
 			</section>
 
 			{#if data.season.status !== 'HISTORY'}

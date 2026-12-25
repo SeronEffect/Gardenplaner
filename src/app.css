@@ -163,6 +163,28 @@ textarea {
 	color: var(--bad-ink);
 }
 
+/* Phone layout (Material 3, PhoneShell.svelte). `screen`: a printed page is narrow too, but keeps the desktop look. */
+@media not screen and (max-width: 800px) {
+	.phone-only {
+		display: none !important;
+	}
+}
+@media screen and (max-width: 800px) {
+	.desktop-only {
+		display: none !important;
+	}
+	/* Anchors and focused fields stay clear of the top app bar and the navigation bar */
+	html {
+		scroll-padding: 80px 0 96px;
+	}
+	.btn {
+		border-radius: 999px;
+		justify-content: center;
+		min-height: 44px;
+		padding-inline: 18px;
+	}
+}
+
 /* Shared card + status dot */
 .card {
 	background: var(--card);

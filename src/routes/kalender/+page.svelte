@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { afterNavigate } from '$app/navigation';
 	import ManualTaskForm from '#lib/components/ManualTaskForm.svelte';
 	import TaskItem from '#lib/components/TaskItem.svelte';
 	import { TASK_CATEGORY, WEEKDAYS_SHORT, formatWeekRange, taskPlace } from '#lib/i18n/de.ts';
@@ -9,6 +10,15 @@
 	let { data, form }: PageProps = $props();
 
 	const days = $derived(Array.from({ length: 7 }, (_, i) => addDaysIso(data.monday, i)));
+
+	// „Eigene Aufgabe“ in the phone's FAB menu
+	let own = $state<HTMLDetailsElement>();
+	afterNavigate(({ to }) => {
+		if (to?.url.hash !== '#aufgabe' || !own) return;
+		own.open = true;
+		own.scrollIntoView();
+		own.querySelector<HTMLInputElement>('input[name="title"]')?.focus();
+	});
 
 	// Filters (client-side)
 	let hidden = $state(new Set<TaskCategory>());
@@ -45,7 +55,7 @@
 </svelte:head>
 
 <div class="head">
-	<h1>Kalender · KW {data.week.week}</h1>
+	<h1 class="desktop-only">Kalender · KW {data.week.week}</h1>
 	<span class="muted">{formatWeekRange(data.monday, data.sunday)} · {open} offen</span>
 	<nav class="weeknav" aria-label="Woche wechseln">
 		<a class="btn" href="?woche={data.prev}" aria-label="Vorige Woche">‹</a>
@@ -100,7 +110,7 @@
 	{/each}
 </section>
 
-<details class="card own" open={form?.form === 'neu'}>
+<details class="card own" bind:this={own} open={form?.form === 'neu'}>
 	<summary>+ Eigene Aufgabe</summary>
 	<ManualTaskForm beds={data.beds} defaultDate={data.today >= data.monday && data.today <= data.sunday ? data.today : data.monday} errors={form?.form === 'neu' ? form.errors : []} />
 </details>

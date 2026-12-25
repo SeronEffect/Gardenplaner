@@ -13,8 +13,8 @@
 	<title>{p.speciesDe} bearbeiten – {data.bed.name}</title>
 </svelte:head>
 
-<a class="back" href="/gartenplan/beet/{data.bed.id}?{q}">← {data.bed.name}</a>
-<h2>{p.speciesDe} bearbeiten</h2>
+<a class="back desktop-only" href="/gartenplan/beet/{data.bed.id}?{q}">← {data.bed.name}</a>
+<h2 class="desktop-only">{p.speciesDe} bearbeiten</h2>
 <p class="muted">Geplant in Saison {p.seasonYear}</p>
 
 <PlantingForm

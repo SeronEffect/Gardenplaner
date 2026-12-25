@@ -50,7 +50,7 @@
 	<title>{sp.nameDe} – Gardenplaner</title>
 </svelte:head>
 
-<a class="back" href="/pflanzen" data-sveltekit-noscroll>← Alle Pflanzen</a>
+<a class="back desktop-only" href="/pflanzen" data-sveltekit-noscroll>← Alle Pflanzen</a>
 
 <article class="card" aria-labelledby="plant-name">
 	<figure class="pic">
@@ -70,7 +70,7 @@
 	</figure>
 
 	<div class="body">
-		<h2 id="plant-name" class="name">{sp.nameDe}</h2>
+		<h2 id="plant-name" class="name desktop-only">{sp.nameDe}</h2>
 		<p class="lat">{sp.nameLat}</p>
 		<div class="chips">
 			<span class="chip">{family.nameDe}</span>

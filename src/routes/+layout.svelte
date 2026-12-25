@@ -1,6 +1,7 @@
 <script lang="ts">
 	import '../app.css';
 	import { page } from '$app/state';
+	import PhoneShell from '#lib/components/PhoneShell.svelte';
 	import { NAV } from '#lib/i18n/de.ts';
 	import type { LayoutProps } from './$types';
 
@@ -36,11 +37,18 @@
 	<title>Gardenplaner</title>
 </svelte:head>
 
+{#snippet logout()}
+	{#if data.loggedIn}
+		<form method="POST" action="/abmelden" class="logout" onsubmit={() => navigator.serviceWorker?.controller?.postMessage('logout')}><button type="submit">Abmelden</button></form>
+	{/if}
+{/snippet}
+
 {#if bare}
 	{@render children()}
 {:else}
 <div class="app">
-	<header class="top">
+	<PhoneShell {logout} />
+	<header class="top desktop-only">
 		<a class="brand" href="/">gardenplaner<span aria-hidden="true">_</span></a>
 		<nav aria-label="Hauptnavigation">
 			{#each NAV as item (item.href)}
@@ -53,9 +61,7 @@
 				{/if}
 			{/each}
 		</nav>
-		{#if data.loggedIn}
-			<form method="POST" action="/abmelden" class="logout" onsubmit={() => navigator.serviceWorker?.controller?.postMessage('logout')}><button type="submit">Abmelden</button></form>
-		{/if}
+		{@render logout()}
 	</header>
 	<main class="main">
 		{#if !online}
@@ -183,7 +189,7 @@
 		border-color: #2f4a6b;
 		color: var(--info-ink);
 	}
-	.logout button {
+	.top .logout button {
 		background: none;
 		border: 0;
 		color: var(--muted);
@@ -192,26 +198,13 @@
 		min-height: 36px;
 		white-space: nowrap;
 	}
-	.logout button:hover {
+	.top .logout button:hover {
 		color: var(--ink);
 	}
 
-	@media (max-width: 800px) {
-		.top {
-			padding: 4px 8px;
-			gap: 8px;
-		}
-		nav {
-			flex-wrap: nowrap;
-			overflow-x: auto;
-			scrollbar-width: none;
-		}
-		/* Phone: only show what is usable */
-		.soon {
-			display: none;
-		}
+	@media screen and (max-width: 800px) {
 		.main {
-			padding: 16px 12px;
+			padding: 8px 12px 168px; /* room for navigation bar and FAB */
 		}
 	}
 </style>

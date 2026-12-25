@@ -60,10 +60,14 @@ Aus jeder Reihe entstehen automatisch Aufgaben wie Säen, Düngen und Ernten.
 
 ## 5. Im Garten: das Handy
 
-<img src="bilder/gartenmodus.webp" alt="Gartenmodus am Handy: fällige Aufgaben und Notizfeld" width="300">
+<img src="bilder/gartenmodus.webp" alt="Heute am Handy: Frostwarnung, fällige Aufgaben, Plus-Knopf und untere Leiste" width="300">
 
-Öffne Gardenplaner am Handy und wähle im Browsermenü **Zum Startbildschirm hinzufügen**. Die App startet dann im
-**Gartenmodus**: fällige Aufgaben abhaken, Ernte eintragen, Notiz schreiben. Ernten und Notizen landen im **Tagebuch**.
+Öffne Gardenplaner am Handy und wähle im Browsermenü **Zum Startbildschirm hinzufügen**. Die App startet dann mit
+**Heute**: fällige Aufgaben abhaken, Ernte eintragen, Notiz schreiben. Ernten und Notizen landen im **Tagebuch**.
+
+Unten wechselst du zwischen **Heute**, **Kalender**, **Beete**, **Pflanzen** und **Tagebuch**. Der **Plus-Knopf** legt
+Notiz, Ernte oder eigene Aufgabe an. Alles Weitere (Übersicht, Saison, Saisonplanung, Einkaufsliste) steckt oben
+rechts im Menü **⋮**. Den Gartenplan siehst du am Handy nur an, gezeichnet wird am Rechner.
 
 Ohne Netz siehst du den zuletzt geladenen Stand, Änderungen werden dann nicht gespeichert. Offline-Ansicht und
 Benachrichtigungen brauchen HTTPS, siehe

@@ -409,6 +409,7 @@
 	.three {
 		display: grid;
 		grid-template-columns: 1fr 0.7fr 1fr;
+		align-items: end;
 		gap: 10px;
 	}
 	.fill {

@@ -15,7 +15,7 @@
 </svelte:head>
 
 <div class="head">
-	<h1>Saisonplanung</h1>
+	<h1 class="desktop-only">Saisonplanung</h1>
 	{#if data.seasons.length}
 		<SeasonSwitch seasons={data.seasons} {year} />
 	{/if}

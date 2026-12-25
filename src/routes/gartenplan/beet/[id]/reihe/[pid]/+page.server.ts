@@ -34,7 +34,7 @@ export const load: PageServerLoad = async ({ params }) => {
 		companionList(),
 		followingCount(planting)
 	]);
-	return { bed, planting, history, species, companions, following };
+	return { title: `${planting.speciesDe} bearbeiten`, bed, planting, history, species, companions, following };
 };
 
 export const actions: Actions = {
