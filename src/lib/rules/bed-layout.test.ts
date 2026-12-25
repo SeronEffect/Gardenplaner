@@ -45,17 +45,26 @@ describe('bed layout', () => {
 	});
 
 	describe('ruler', () => {
-		const bed = { lengthCm: 400, widthCm: 120 };
-		it('length snaps to whole plants and stays in the bed', () => {
-			expect(rulerRow(bed, { a: 100, c: 30 }, { a: 240, c: 30 }, 50, 60)).toEqual({ startCm: 100, lengthCm: 150, offsetCm: 0, widthCm: 60, rows: 1 });
-			expect(rulerRow(bed, { a: 300, c: 30 }, { a: 900, c: 30 }, 50, 60).lengthCm).toBe(100);
+		const beet2 = { lengthCm: 400, widthCm: 400 };
+		it('takes exactly the marked area, whatever the plant spacing (potato 30 × 60)', () => {
+			expect(rulerRow(beet2, { a: 0, c: 0 }, { a: 400, c: 200 }, 30, 60)).toEqual({ startCm: 0, lengthCm: 400, offsetCm: 0, widthCm: 200 });
+			expect(rulerRow(beet2, { a: 0, c: 0 }, { a: 200, c: 400 }, 30, 60)).toEqual({ startCm: 0, lengthCm: 200, offsetCm: 0, widthCm: 400 });
 		});
-		it('can be drawn backwards', () => {
-			expect(rulerRow(bed, { a: 200, c: 30 }, { a: 60, c: 30 }, 50, 60)).toMatchObject({ startCm: 100, lengthCm: 150 });
+		it('catches the bed edge, so no strip stays free there', () => {
+			expect(rulerRow(beet2, { a: 9, c: 12 }, { a: 391, c: 387 }, 30, 60)).toEqual({ startCm: 0, lengthCm: 400, offsetCm: 0, widthCm: 400 });
 		});
-		it('dragging across adds parallel rows', () => {
-			expect(rulerRow(bed, { a: 0, c: 15 }, { a: 100, c: 50 }, 10, 30)).toMatchObject({ rows: 2, widthCm: 60, offsetCm: 0 });
-			expect(rulerRow(bed, { a: 0, c: 15 }, { a: 100, c: 500 }, 10, 30).rows).toBe(4);
+		it('two areas can touch without a gap', () => {
+			const left = rulerRow(beet2, { a: 2, c: 3 }, { a: 198, c: 390 }, 30, 60);
+			expect(rulerRow(beet2, { a: 203, c: 3 }, { a: 390, c: 390 }, 50, 60).startCm).toBe(left.startCm + left.lengthCm);
+		});
+		it('can be drawn backwards and stops at the bed edge', () => {
+			const bed = { lengthCm: 404, widthCm: 123 };
+			expect(rulerRow(bed, { a: 200, c: 100 }, { a: -60, c: 900 }, 50, 60)).toEqual({ startCm: 0, lengthCm: 200, offsetCm: 100, widthCm: 23 });
+			expect(rulerRow(bed, { a: 200, c: 0 }, { a: 900, c: 50 }, 50, 60)).toMatchObject({ startCm: 200, lengthCm: 204 });
+		});
+		it('a straight line is one row, a plain click one plant, both inside the bed', () => {
+			expect(rulerRow(beet2, { a: 0, c: 100 }, { a: 400, c: 101 }, 30, 60)).toEqual({ startCm: 0, lengthCm: 400, offsetCm: 70, widthCm: 60 });
+			expect(rulerRow(beet2, { a: 398, c: 398 }, { a: 398, c: 398 }, 30, 60)).toEqual({ startCm: 370, lengthCm: 30, offsetCm: 340, widthCm: 60 });
 		});
 	});
 });

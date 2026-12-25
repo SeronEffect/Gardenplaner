@@ -16,6 +16,8 @@ export interface Box {
 
 export const GRID_CM = 10;
 export const MIN_BED_CM = 50;
+/** Closer than this to the bed edge counts as the edge (a few pixels on screen) */
+const EDGE_CM = 15;
 
 export const snap = (cm: number, step = GRID_CM) => Math.round(cm / step) * step;
 
@@ -83,13 +85,22 @@ export interface RulerRow {
 	lengthCm: number;
 	offsetCm: number;
 	widthCm: number;
-	rows: number;
+}
+
+/** Start and size of a drag along one axis, inside 0…max. No extent = `fallback` cm centred on the start point. */
+function span(from: number, to: number, max: number, grid: number, fallback: number): [number, number] {
+	const inside = (v: number) => (v < EDGE_CM ? 0 : v > max - EDGE_CM ? max : snap(v, grid));
+	const lo = inside(Math.min(from, to));
+	const hi = inside(Math.max(from, to));
+	if (hi > lo) return [lo, hi - lo];
+	const size = Math.min(fallback, max);
+	return [Math.min(Math.max(0, snap(from - size / 2, grid)), max - size), size];
 }
 
 /**
- * Row drawn like a ruler from a start point to the pointer (both in bed coordinates).
- * Along the bed: length in whole plants (multiples of the in-row spacing), either direction.
- * Across: every `rowSpacing` of drag adds a parallel row; the first row is centred on the start point.
+ * Area drawn from a start point to the pointer (both in bed coordinates): exactly what was marked, on the
+ * grid (10 cm along, 5 cm across like the row spacings). Plant spacing only sizes a direction without drag,
+ * so a plain click gives one plant and a straight line one row.
  */
 export function rulerRow(
 	bed: { lengthCm: number; widthCm: number },
@@ -98,19 +109,7 @@ export function rulerRow(
 	inRow: number,
 	rowSpacing: number
 ): RulerRow {
-	const a0 = Math.min(Math.max(0, snap(from.a)), bed.lengthCm - inRow);
-	const da = to.a - a0;
-	const dc = to.c - from.c;
-	let length = Math.max(inRow, Math.round(Math.abs(da) / inRow) * inRow);
-	let start = da >= 0 ? a0 : a0 + inRow - length; // backwards: the start point stays inside the row
-	if (start < 0) {
-		length += start;
-		start = 0;
-	}
-	length = Math.max(inRow, Math.floor(Math.min(length, bed.lengthCm - start) / inRow) * inRow);
-	const rows = Math.max(1, Math.min(1 + Math.floor(Math.abs(dc) / rowSpacing), Math.floor(bed.widthCm / rowSpacing)));
-	const width = rows * rowSpacing;
-	const first = dc >= 0 ? from.c - rowSpacing / 2 : from.c + rowSpacing / 2 - width;
-	const offset = Math.min(Math.max(0, snap(first, 5)), Math.max(0, bed.widthCm - width));
-	return { startCm: start, lengthCm: length, offsetCm: offset, widthCm: width, rows };
+	const [startCm, lengthCm] = span(from.a, to.a, bed.lengthCm, GRID_CM, inRow);
+	const [offsetCm, widthCm] = span(from.c, to.c, bed.widthCm, 5, rowSpacing);
+	return { startCm, lengthCm, offsetCm, widthCm };
 }

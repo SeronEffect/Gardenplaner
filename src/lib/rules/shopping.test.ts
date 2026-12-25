@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { shoppingList, type ShoppingPlanting } from './shopping.ts';
 
 const base = {
-	bedLengthCm: 400,
+	lengthCm: 400,
 	quantityMode: 'FULL_ROW' as const,
 	count: null,
 	isGreenManure: false,

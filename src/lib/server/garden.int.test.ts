@@ -51,6 +51,23 @@ describe('Reihen und Aufgaben', () => {
 });
 
 describe('Einkaufsliste', () => {
+	it('rechnet mit der belegten Fläche und dem eigenen Reihenabstand, nicht mit der vollen Beetlänge', async () => {
+		const { season, bed } = await ids('kartoffel', 'Beet 2');
+		const area = { bedId: bed.id, startCm: 0, offsetCm: 0, lengthCm: 200, widthCm: 400, sourcing: 'SETS' as const };
+		const knollen = async () => {
+			await syncShoppingList(season.id);
+			return (await listShopping(season.id)).find((i) => i.kind === 'SETS' && i.labelDe.includes('Kartoffel'))?.detailDe;
+		};
+		const res = await savePlanting(null, await row('kartoffel', area));
+		expect(res.ok).toBe(true);
+		expect(await knollen()).toBe('≈ 36 Knollen'); // 6 rows × 6 plants on half of the 4 × 4 m bed
+		const { id } = res as { id: number };
+		await savePlanting(id, await row('kartoffel', { ...area, rowSpacingCm: 80 }));
+		expect(await knollen()).toBe('≈ 30 Knollen');
+		await savePlanting(id, await row('kartoffel', { ...area, startCm: 100, lengthCm: null, rowSpacingCm: null }));
+		expect(await knollen()).toBe('≈ 60 Knollen');
+	});
+
 	it('entsteht aus dem Plan; „habe ich“ beim Saatgut gilt auch in der nächsten Saison', async () => {
 		const s2027 = (await ids('salat')).season;
 		await savePlanting(null, await row('salat'));

@@ -17,7 +17,7 @@
     - button "↶ Rückgängig" [disabled]
     - button "↷ Wiederholen" [disabled]
     - searchbox "Pflanze suchen"
-    - text: Pflanze anklicken und im Beet eine Reihe aufziehen – oder direkt auf ein Beet ziehen.
+    - text: Pflanze anklicken und im Beet eine Fläche aufziehen – oder direkt auf ein Beet ziehen.
     - group "Pflanzen für neue Reihen":
       - text: Doldenblütler
       - button "Dill"

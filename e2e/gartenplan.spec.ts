@@ -67,3 +67,20 @@ test('Reihe mit dem Lineal: erscheint im Beet, in der Zeitachse und erzeugt Aufg
 	await page.goto('/saison?jahr=2027');
 	await expect(page.getByRole('main').getByText('Salat').first()).toBeVisible();
 });
+
+test('Markierte Fläche wird vollständig belegt, Nachbarkultur schließt lückenlos an', async ({ page }) => {
+	await openMap(page);
+	// Spacing 60 × 30 cm does not divide 4 × 2 m evenly – the area must not be rounded to rows or plants
+	await planRow(page, 'Kartoffel', 'Beet 2', { x: 0.02, y: 0.02 }, { x: 0.98, y: 0.5 });
+	await planRow(page, 'Salat', 'Beet 2', { x: 0.02, y: 0.5 }, { x: 0.98, y: 0.98 });
+	const areas = await sql`select start_cm, length_cm, offset_cm, width_cm from plantings order by offset_cm`;
+	expect(areas.map((a) => ({ ...a }))).toEqual([
+		{ start_cm: 0, length_cm: 400, offset_cm: 0, width_cm: 200 },
+		{ start_cm: 0, length_cm: 400, offset_cm: 200, width_cm: 200 }
+	]);
+	const bedRect = await bedBox(page, 'Beet 2');
+	const [first, second] = await Promise.all(
+		[0, 1].map((n) => page.getByRole('link', { name: 'Beet Beet 2 öffnen' }).locator('rect.rowbox').nth(n).boundingBox())
+	);
+	expect(first!.height + second!.height).toBeCloseTo(bedRect.height, -1);
+});
