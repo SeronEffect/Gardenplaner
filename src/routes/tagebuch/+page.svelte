@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Choice from '#lib/components/Choice.svelte';
 	import { enhance } from '$app/forms';
+	import { afterNavigate } from '$app/navigation';
 	import { page } from '$app/state';
 	import { formatIsoDate } from '#lib/i18n/de.ts';
 	import { HARVEST_UNITS } from '#lib/rules/diary.ts';
@@ -15,6 +16,10 @@
 	// svelte-ignore state_referenced_locally
 	let bedId = $state(String(data.plantings.find((p) => String(p.id) === plantingId)?.bedId ?? ''));
 	let speciesName = $state('');
+	// „Ernte eintragen“ in the phone's FAB menu
+	afterNavigate(({ to }) => {
+		if (to?.url.hash === '#ernte') type = 'HARVEST';
+	});
 	const bedRows = $derived(data.plantings.filter((p) => String(p.bedId) === bedId));
 	const speciesId = $derived(data.species.find((s) => s.nameDe.toLowerCase() === speciesName.trim().toLowerCase())?.id ?? '');
 	const act = (name: string) => `?/${name}&${page.url.searchParams.toString()}`;
@@ -35,7 +40,7 @@
 </svelte:head>
 
 <div class="head">
-	<h1>Tagebuch</h1>
+	<h1 class="desktop-only">Tagebuch</h1>
 	<form method="GET" class="filter">
 		<Choice name="jahr" label="Jahr" variant="chips" value={data.year} options={data.years.map((y): [number, string] => [y, String(y)])} onchange={(e) => e.currentTarget.form?.requestSubmit()} />
 		<Choice name="beet" label="Beet" variant="chips" value={data.bedId ?? ''} options={[['', 'alle'], ...data.beds.map((b): [number, string] => [b.id, b.name])]} onchange={(e) => e.currentTarget.form?.requestSubmit()} />
@@ -44,7 +49,7 @@
 </div>
 
 <div class="layout">
-	<section class="card" aria-labelledby="new-h">
+	<section class="card" id="ernte" aria-labelledby="new-h">
 		<h2 id="new-h">Neuer Eintrag</h2>
 		{#if form?.errors?.length}<ul class="err" role="alert">{#each form.errors as e, n (n)}<li>{e}</li>{/each}</ul>{/if}
 		{#if form?.saved}<p class="ok" role="status">✓ Gespeichert.</p>{/if}

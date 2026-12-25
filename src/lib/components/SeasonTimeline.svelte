@@ -1,5 +1,6 @@
 <script lang="ts">
-	// Season timeline (docs/Redesign.md, D3). Read only: a click on a bar opens the row form.
+	// Season timeline (docs/Redesign.md, D3). Read only: a click on a bar opens the row form (not on the phone).
+	import { phone } from '#lib/phone.ts';
 	import { markAt, type Segment, type TimelineBed } from '#lib/rules/season-timeline.ts';
 	import { MONTHS } from '#lib/i18n/de.ts';
 
@@ -46,7 +47,9 @@
 	const layer = (s: Segment) => ({ bed: 1, manure: 1, suggestion: 2, pre: 3, harvest: 4 })[s.kind];
 </script>
 
-<div class="scroll">
+<!-- Phone: wider than the screen, so the keyboard must reach it to scroll -->
+<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+<div class="scroll" role={phone.current ? 'region' : undefined} aria-label={phone.current ? 'Zeitachse, seitlich scrollbar' : undefined} tabindex={phone.current ? 0 : undefined}>
 	<div class="tl" class:compact role="table" aria-label="Saison {year}">
 		<div class="row head" role="row">
 			<div class="label" role="columnheader">{compact ? 'Beet' : 'Beet · Reihe'}</div>
@@ -88,17 +91,10 @@
 						<div class="track" role="cell">
 							{@render grid()}
 							{#each lane.segments.toSorted((a, b) => layer(a) - layer(b)) as s, i (i)}
-								<a
-									class="bar {s.kind}"
-									style:left="{s.left}%"
-									style:width="{s.width}%"
-									href={href(bed.id, s.plantingId ?? lane.plantingId)}
-									title={tip(s)}
-									aria-label={tip(s)}
-								></a>
+								{@render bar(s, href(bed.id, s.plantingId ?? lane.plantingId))}
 							{/each}
 							{#each bed.suggestions.filter((s) => lane.plantingIds.includes(s.plantingId ?? -1)) as s (s.plantingId)}
-								<a class="bar suggestion" style:left="{s.left}%" style:width="{s.width}%" href="/gartenplan/beet/{bed.id}?jahr={year}" title={tip(s)} aria-label={tip(s)}></a>
+								{@render bar(s, `/gartenplan/beet/${bed.id}?jahr=${year}`)}
 							{/each}
 						</div>
 					</div>
@@ -121,6 +117,14 @@
 	<li><i class="sw suggestion"></i>Gründüngung möglich</li>
 	<li><span class="frost">❄</span>Frost-Anker {lastFrost.slice(3)}.{lastFrost.slice(0, 2)}. / {firstFrost.slice(3)}.{firstFrost.slice(0, 2)}.</li>
 </ul>
+
+{#snippet bar(s: Segment, to: string)}
+	{#if phone.current}
+		<span class="bar {s.kind}" style:left="{s.left}%" style:width="{s.width}%" role="img" title={tip(s)} aria-label={tip(s)}></span>
+	{:else}
+		<a class="bar {s.kind}" style:left="{s.left}%" style:width="{s.width}%" href={to} title={tip(s)} aria-label={tip(s)}></a>
+	{/if}
+{/snippet}
 
 {#snippet grid()}
 	{#each months as m (m.name)}<i class="gl" style:left="{m.left}%" aria-hidden="true"></i>{/each}

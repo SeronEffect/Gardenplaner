@@ -14,16 +14,18 @@ export const load: PageServerLoad = async () => {
 	const today = todayIso();
 	const monday = mondayOf(today);
 	const sunday = addDaysIso(monday, 6);
-	const [week, overdue, beds, frostWarning] = await Promise.all([
+	const [tasks, overdue, beds, frostWarning] = await Promise.all([
 		tasksBetween(monday, sunday),
 		overdueTasks(addDaysIso(monday, -21), monday),
 		listBeds(),
 		getFrostWarning(today)
 	]);
+	const week = isoWeek(today).week;
 	return {
+		title: `Heute · KW ${week}`,
 		today,
-		week: isoWeek(today).week,
-		tasks: week,
+		week,
+		tasks,
 		overdue,
 		frostWarning,
 		beds: beds.map((b) => ({ id: b.id, name: b.name }))

@@ -28,9 +28,9 @@
 <div class="head">
 	<div>
 		<p class="muted mono">{formatIsoDate(data.today)}{data.season ? ` · Saison ${data.season.year} (${SEASON_STATUS[data.season.status]})` : ''}</p>
-		<h1>Übersicht <span class="mono">· KW {data.week.week}</span> <span class="range">{formatWeekRange(data.monday, data.sunday)}</span></h1>
+		<h1 class="desktop-only">Übersicht <span class="mono">· KW {data.week.week}</span> <span class="range">{formatWeekRange(data.monday, data.sunday)}</span></h1>
 	</div>
-	<a class="btn" href="/kalender">Kalender</a>
+	<a class="btn desktop-only" href="/kalender">Kalender</a>
 </div>
 
 <FrostBanner warning={data.frostWarning} />
