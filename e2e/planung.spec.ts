@@ -65,3 +65,10 @@ test('Übersicht zeigt Erntereifes aus dem Plan, ohne es als offene Aufgabe zu z
 	await expect(page.getByRole('heading', { level: 2, name: /^Aufgaben KW 19/ })).toHaveText(/· 0 offen/);
 	await expect(page.getByText('Diese Woche steht nichts an.')).toBeVisible();
 });
+
+test('Tagebuch: „Menge“ ragt nicht unter die Einheit', async ({ page }) => {
+	await page.goto('/tagebuch');
+	const menge = await page.getByLabel('Menge').boundingBox();
+	const einheit = await page.getByText('kg', { exact: true }).boundingBox();
+	expect(menge!.x + menge!.width).toBeLessThanOrEqual(einheit!.x);
+});

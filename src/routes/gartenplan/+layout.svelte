@@ -105,7 +105,7 @@
 			<span class="muted">{visibleRows.length} Reihe(n) belegt</span>
 		</div>
 		{#if !data.beds.length}
-			<p class="muted">Noch keine Beete – zeichne das erste Beet auf den Plan oder lege es über „+ Beet“ an.</p>
+			<p class="muted">Noch keine Beete – lege über „Beet zeichnen“ das erste an.</p>
 		{/if}
 		<GardenMap beds={data.beds} rows={visibleRows} {selectedId} hrefFor={(id) => `/gartenplan/beet/${id}${q}`}
 			{post}

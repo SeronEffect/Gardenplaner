@@ -125,7 +125,7 @@
 {/if}
 
 {#if season}
-	<p class="muted hint">Neue Reihen legst du auf der Karte an: Pflanze in der Palette anklicken und im Beet aufziehen oder direkt aufs Beet ziehen. Zum Ändern (Daten, Status, Satzfolge) eine Reihe anklicken.</p>
+	<p class="muted hint">Neue Reihen legst du auf der Karte an: Pflanze in der Palette anklicken und im Beet aufziehen oder direkt aufs Beet ziehen. Zum Ändern (Daten, Status, Satzfolge) bei der Reihe „Bearbeiten“ wählen.</p>
 {/if}
 
 <h3>Historie</h3>
@@ -147,7 +147,7 @@
 		{/each}
 	</ol>
 {:else}
-	<p class="muted">Noch keine Einträge. Trage hier ein, was 2026 im Beet stand – das ist die Grundlage für die Fruchtfolge.</p>
+	<p class="muted">Noch keine Einträge. Wechsle oben zum Vorjahr und setze auf der Karte, was im Beet stand – das ist die Grundlage für die Fruchtfolge.</p>
 {/if}
 
 <details open={form?.form === 'beet' || page.url.searchParams.has('neu')}>

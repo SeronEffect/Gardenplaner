@@ -27,6 +27,8 @@ Dann im Browser `http://<Adresse-des-Rechners>:3000` öffnen. Die **Einrichtung*
 > Wer die Seite zuerst öffnet, legt das Passwort fest. Die Einrichtung deshalb direkt nach dem Start abschließen,
 > bevor die Instanz aus dem Internet erreichbar ist.
 
+Wie es danach in der App weitergeht: [Erste-Schritte.md](Erste-Schritte.md).
+
 ## Updates
 
 ```bash

@@ -81,3 +81,21 @@ test('eigenes Pflanzenpaket importieren', async ({ page, consoleErrors }) => {
 	await page.goto('/pflanzen/test-melde');
 	await expect(page.getByRole('article', { name: 'Gartenmelde (Test)' })).toBeVisible();
 });
+
+test('Standort nachträglich ändern', async ({ page, consoleErrors }) => {
+	await page.goto('/');
+	await page.waitForLoadState('networkidle');
+	await page.getByText('Standort ändern').click();
+	await page.getByText('Oder Koordinaten eingeben').click();
+	await page.getByLabel('Breite').fill('95');
+	await page.getByLabel('Länge').fill('9,99');
+	await page.getByRole('button', { name: 'Standort speichern' }).click();
+	await expect(page.getByRole('alert').filter({ hasText: 'als Zahlen angeben' })).toBeVisible();
+	consoleErrors.splice(0); // the browser logs the 400
+
+	await page.getByLabel('Breite').fill('53,55');
+	await page.getByRole('button', { name: 'Standort speichern' }).click();
+	await expect(page.getByRole('status').filter({ hasText: 'Standort gespeichert' })).toBeVisible();
+	const [s] = await sql`select lat, lon from settings where id = 1`;
+	expect(s).toMatchObject({ lat: 53.55, lon: 9.99 });
+});

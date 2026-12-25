@@ -1,4 +1,5 @@
 <script lang="ts">
+	import PlaceFields from '#lib/components/PlaceFields.svelte';
 	import type { PageProps } from './$types';
 	let { data, form }: PageProps = $props();
 </script>
@@ -8,7 +9,7 @@
 <main class="setup">
 	<form method="POST" class="card">
 		<h1>Gardenplaner einrichten</h1>
-		<p class="muted">Einmalig: Passwort, Standort und Pflanzen. Alles lässt sich später ändern.</p>
+		<p class="muted">Einmalig: Passwort, Standort und Pflanzen. Passwort und Standort lassen sich später ändern.</p>
 
 		<fieldset>
 			<legend>Passwort</legend>
@@ -21,15 +22,7 @@
 		<fieldset>
 			<legend>Standort</legend>
 			<p class="muted">Für Wetter und Frostwarnung. Es wird nur die Lage abgefragt, keine Daten gesendet.</p>
-			<label for="ort">Ort oder Postleitzahl</label>
-			<input id="ort" name="ort" autocomplete="postal-code" value={form?.ort ?? ''} />
-			<details open={Boolean(form?.lat || form?.lon)}>
-				<summary>Oder Koordinaten eingeben</summary>
-				<div class="coords">
-					<label>Breite <input name="lat" inputmode="decimal" placeholder="52,27" value={form?.lat ?? ''} /></label>
-					<label>Länge <input name="lon" inputmode="decimal" placeholder="10,52" value={form?.lon ?? ''} /></label>
-				</div>
-			</details>
+			<PlaceFields values={form} />
 		</fieldset>
 
 		<fieldset>
@@ -88,12 +81,6 @@
 		padding: 8px 12px;
 		font: inherit;
 		width: 100%;
-	}
-	.coords {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: 8px;
-		margin-top: 8px;
 	}
 	.check {
 		display: flex;
