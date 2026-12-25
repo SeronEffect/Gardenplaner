@@ -119,6 +119,7 @@ describe('multi-row plantings (bug-fix-001)', () => {
 		// Kartoffel 60 × 30 in a 4 × 4 m bed: 6 rows × 13 plants
 		expect(plantsInPlanting(400, 400, 60, 30)).toBe(78);
 		expect(plantsInPlanting(400, 60, 60, 30)).toBe(13);
+		expect(plantsInPlanting(20, 60, 60, 30)).toBe(1); // smaller than one plant
 		expect(plantsInPlanting(400, 60, 60, null)).toBeNull();
 	});
 

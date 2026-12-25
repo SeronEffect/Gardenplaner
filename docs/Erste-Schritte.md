@@ -19,14 +19,14 @@ Unter **Gartenplan** liegen schon ein paar Beispielbeete. Passe sie an deinen Ga
 
 Vertan? **↶ Rückgängig** nimmt Verschieben, Größenänderungen und gesetzte Reihen zurück.
 
-## 2. Reihen pflanzen
+## 2. Beete bepflanzen
 
-![Gartenplan: Karotte ist ausgewählt, im Beet wird eine Reihe aufgezogen](bilder/gartenplan.webp)
+![Gartenplan: Kartoffeln belegen das halbe Beet 2, daneben wird eine Fläche für Karotten aufgezogen](bilder/gartenplan.webp)
 
 1. Über der Karte eine Pflanze anklicken, zum Beispiel **Karotte**. Das Suchfeld hilft beim Finden.
-2. Im Beet auf den Startpunkt klicken und ziehen. Die Länge rastet auf ganze Pflanzen ein,
-   quer ziehen ergibt mehrere Reihen nebeneinander.
-3. Loslassen. Die Reihe ist gespeichert, die Termine kommen von der Pflanzenkarte. `Esc` beendet das Pflanzen.
+2. Im Beet eine Fläche aufziehen. Belegt wird genau, was du markierst. Wie viele Pflanzen dort ungefähr Platz
+   haben, steht daneben. Eine gerade Linie ergibt eine einzelne Reihe.
+3. Loslassen. Die Fläche ist gespeichert, die Termine kommen von der Pflanzenkarte. `Esc` beendet das Pflanzen.
 
 Zum Ändern das Beet anklicken und rechts bei der Reihe **Bearbeiten** wählen (Termine, Menge, Status, Notiz).
 

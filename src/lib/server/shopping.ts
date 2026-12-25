@@ -1,6 +1,6 @@
 // Shopping list (phase 5, spec §4.7): generated from the season's plantings, kept in the DB so
 // "gekauft" ticks and manual lines survive.
-import { and, asc, desc, eq, inArray, isNotNull, lt, ne } from 'drizzle-orm';
+import { and, asc, desc, eq, inArray, isNotNull, lt, ne, sql } from 'drizzle-orm';
 import { db } from './db/index.ts';
 import * as t from './db/schema.ts';
 import { shoppingList, type ShoppingLine } from '../rules/shopping.ts';
@@ -15,8 +15,8 @@ export async function plannedLines(seasonId: number): Promise<ShoppingLine[]> {
 			quantityMode: t.plantings.quantityMode,
 			count: t.plantings.count,
 			widthCm: t.plantings.widthCm,
-			bedLengthCm: t.beds.lengthCm,
-			rowSpacingCm: t.species.rowSpacingCm,
+			lengthCm: sql<number>`coalesce(${t.plantings.lengthCm}, ${t.beds.lengthCm} - ${t.plantings.startCm})`,
+			rowSpacingCm: sql<number | null>`coalesce(${t.plantings.rowSpacingCm}, ${t.species.rowSpacingCm})`,
 			inRowSpacingCm: t.species.inRowSpacingCm,
 			setWeightG: t.species.setWeightG,
 			isGreenManure: t.species.isGreenManure

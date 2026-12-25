@@ -11,7 +11,8 @@ export interface ShoppingPlanting {
 	quantityMode: 'FULL_ROW' | 'COUNT';
 	count: number | null;
 	widthCm: number;
-	bedLengthCm: number;
+	/** Length of the planting along the bed */
+	lengthCm: number;
 	rowSpacingCm: number | null;
 	inRowSpacingCm: number | null;
 	setWeightG: number | null;
@@ -35,7 +36,7 @@ const metres = (cm: number) => `${(cm / 100).toLocaleString('de-DE', { maximumFr
 
 function plantsOf(p: ShoppingPlanting): number {
 	if (p.quantityMode === 'COUNT' && p.count) return p.count;
-	return plantsInPlanting(p.bedLengthCm, p.widthCm, p.rowSpacingCm, p.inRowSpacingCm) ?? 0;
+	return plantsInPlanting(p.lengthCm, p.widthCm, p.rowSpacingCm, p.inRowSpacingCm) ?? 0;
 }
 
 function kindOf(p: ShoppingPlanting): ShoppingKind | null {
@@ -73,8 +74,8 @@ export function shoppingList(plantings: readonly ShoppingPlanting[]): ShoppingLi
 		const rows = rowsInWidth(p.widthCm, p.rowSpacingCm);
 		a.plants += plants;
 		a.rows += rows;
-		a.rowCm += rows * p.bedLengthCm;
-		if (kind === 'GREEN_MANURE') a.quantity += (p.bedLengthCm * p.widthCm) / 10_000;
+		a.rowCm += rows * p.lengthCm;
+		if (kind === 'GREEN_MANURE') a.quantity += (p.lengthCm * p.widthCm) / 10_000;
 		else if (byWeight) a.quantity += (plants * p.setWeightG!) / 1000;
 		else a.quantity += plants;
 		acc.set(key, a);

@@ -17,7 +17,7 @@
 <script lang="ts">
 	import { plantColor } from '../data/colors.ts';
 	import { formatIsoDate } from '../i18n/de.ts';
-	import { rowsInWidth, rowsOverlap } from '../rules/space.ts';
+	import { plantsInPlanting, rowsOverlap } from '../rules/space.ts';
 	import {
 		MIN_BED_CM,
 		boxOf,
@@ -200,6 +200,10 @@
 
 	const m = (cm: number) => `${(cm / 100).toLocaleString('de-DE')} m`;
 
+	/** Plants that fit into a drawn area – information only, the area stays as drawn */
+	const plantsLabel = (row: RulerRow) =>
+		ruler?.inRowSpacingCm ? ` · ca. ${plantsInPlanting(row.lengthCm, row.widthCm, spacing, ruler.inRowSpacingCm)} Pflanzen` : '';
+
 	function plantRow(bed: Bed, row: RulerRow) {
 		if (!post || !ruler) return;
 		const fields = {
@@ -211,7 +215,7 @@
 			lengthCm: row.lengthCm,
 			rowSpacingCm: spacing === ruler.rowSpacingCm ? '' : spacing
 		};
-		const plants = ruler.inRowSpacingCm ? ` · ${row.rows * (row.lengthCm / inRow)} Pflanzen` : '';
+		const plants = plantsLabel(row);
 		let id = 0;
 		message = '';
 		record(
@@ -219,7 +223,7 @@
 				const r = await post('reiheNeu', fields);
 				if (r.error) return r.error;
 				id = Number(r.data?.id);
-				message = `${ruler.nameDe} gesetzt: ${m(row.lengthCm)}${plants}, ${ruler.startDate ? `im Beet ${formatIsoDate(ruler.startDate)} – ${formatIsoDate(ruler.endDate ?? '')}` : ''}.`;
+				message = `${ruler.nameDe} gesetzt: ${m(row.lengthCm)} × ${m(row.widthCm)}${plants}, ${ruler.startDate ? `im Beet ${formatIsoDate(ruler.startDate)} – ${formatIsoDate(ruler.endDate ?? '')}` : ''}.`;
 				return null;
 			},
 			async () => (await post('reiheEntfernen', { id })).error
@@ -401,26 +405,10 @@
 
 	/** Rectangle of a row in map coordinates */
 	function rowRect(b: Bed, r: Row) {
-		const rest = b.lengthCm - r.startCm;
-		const len =
-			r.lengthCm ??
-			(r.quantityMode === 'COUNT' && r.count && r.inRowSpacingCm
-				? Math.min(Math.ceil(r.count / rowsInWidth(r.widthCm, r.rowSpacingCm)) * r.inRowSpacingCm, rest)
-				: rest);
+		const len = r.lengthCm ?? b.lengthCm - r.startCm;
 		return b.rowDirection === 'HORIZONTAL'
 			? { x: b.xCm + r.startCm, y: b.yCm + r.offsetCm, w: len, h: r.widthCm, vertical: false }
 			: { x: b.xCm + r.offsetCm, y: b.yCm + r.startCm, w: r.widthCm, h: len, vertical: true };
-	}
-
-	/** Divider lines between the rows of a multi-row planting (bug-fix-001) */
-	function dividers(rr: { x: number; y: number; w: number; h: number; vertical: boolean }, r: Row) {
-		const n = rowsInWidth(r.widthCm, r.rowSpacingCm);
-		const step = (rr.vertical ? rr.w : rr.h) / n;
-		return Array.from({ length: n - 1 }, (_, k) =>
-			rr.vertical
-				? { x1: rr.x + step * (k + 1), y1: rr.y, x2: rr.x + step * (k + 1), y2: rr.y + rr.h }
-				: { x1: rr.x, y1: rr.y + step * (k + 1), x2: rr.x + rr.w, y2: rr.y + step * (k + 1) }
-		);
 	}
 
 	const rowsByBed = $derived(
@@ -443,9 +431,9 @@
 					>Reihenabstand
 					<input type="number" min="5" max="300" step="5" class="num" placeholder={String(ruler.rowSpacingCm ?? 30)} bind:value={ownSpacing} /> cm
 				</label>
-				<span class="muted">In der Reihe {inRow} cm · im Beet klicken und ziehen, Esc beendet</span>
+				<span class="muted">In der Reihe {inRow} cm · im Beet eine Fläche aufziehen, Esc beendet</span>
 			{:else}
-				<span class="muted">Pflanze anklicken und im Beet eine Reihe aufziehen – oder direkt auf ein Beet ziehen.</span>
+				<span class="muted">Pflanze anklicken und im Beet eine Fläche aufziehen – oder direkt auf ein Beet ziehen.</span>
 			{/if}
 		</div>
 		<div class="palette" role="group" aria-label="Pflanzen für neue Reihen">
@@ -544,9 +532,6 @@
 					>
 						<title>{r.speciesDe}: {formatIsoDate(r.startDate)} – {formatIsoDate(r.endDate)}</title>
 					</rect>
-					{#each dividers(rr, r) as l, k (k)}
-						<line {...l} style="stroke: var(--ink)" stroke-opacity="0.5" stroke-width="3" stroke-dasharray="12 8" />
-					{/each}
 					{#if (rr.vertical ? rr.w : rr.h) >= font * 1.3}
 						{#if rr.vertical}
 							<text
@@ -593,7 +578,7 @@
 	{/each}
 	{#if draft && draftRow && ruler}
 		{@const rr = rowRect(draft.bed, draftRow as unknown as Row)}
-		{@const label = `${m(draft.row.lengthCm)}${ruler.inRowSpacingCm ? ` · ${draft.row.rows * (draft.row.lengthCm / inRow)} Pflanzen` : ''}${draft.row.rows > 1 ? ` · ${draft.row.rows} Reihen` : ''}`}
+		{@const label = `${m(draft.row.lengthCm)} × ${m(draft.row.widthCm)}${plantsLabel(draft.row)}`}
 		<rect class="draft" class:bad={!!draftClash} x={rr.x} y={rr.y} width={rr.w} height={rr.h} />
 		<text class="ruler" x={rr.x + rr.w} y={rr.y - font * 0.4} font-size={font * 0.9} text-anchor="end">{label}</text>
 	{/if}

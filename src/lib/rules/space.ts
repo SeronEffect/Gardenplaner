@@ -42,7 +42,7 @@ export function rowsInWidth(widthCm: number, rowSpacingCm: number | null | undef
 	return Math.max(1, Math.floor(widthCm / rowSpacingCm));
 }
 
-/** Plants of a full-length planting over all its rows. */
+/** Plants of a full-length planting over all its rows; a planted area holds at least one. */
 export function plantsInPlanting(
 	bedLengthCm: number,
 	widthCm: number,
@@ -50,7 +50,7 @@ export function plantsInPlanting(
 	inRowSpacingCm: number | null | undefined
 ): number | null {
 	const perRow = plantsPerRow(bedLengthCm, inRowSpacingCm);
-	return perRow === null ? null : perRow * rowsInWidth(widthCm, rowSpacingCm);
+	return perRow === null ? null : Math.max(1, perRow) * rowsInWidth(widthCm, rowSpacingCm);
 }
 
 export interface Spacing {

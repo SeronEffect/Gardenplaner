@@ -93,7 +93,7 @@ Zweispaltig: links Karte, rechts Panel (Beetliste / Beet-Detail / Formulare).
 ### 6.3 Lageplan (GardenMap)
 Darstellung:
 - Raster, 1 Kästchen = 1 m. Beete als Rechtecke mit Name, Richtungspfeil der Reihen, Gewächshaus farblich abgesetzt, gewähltes Beet hervorgehoben.
-- Reihen als farbige Streifen je Pflanzenart, Name im Streifen (bei senkrechten Beeten gedreht), gestrichelte Trenner bei mehreren Reihen, Tooltip mit Zeitraum.
+- Pflanzungen als durchgehende Farbflächen je Pflanzenart, Name in der Fläche (bei senkrechten Beeten gedreht), Tooltip mit Zeitraum. Ohne eingetragene Länge reicht die Fläche bis zum Beetende, auch bei fester Pflanzenanzahl.
 
 Bedienung (nur Maus/Tastatur):
 
@@ -115,8 +115,8 @@ Regeln, die der Nutzer sieht:
 **Reihen-Lineal:**
 - **Pflanzen-Palette** über der Karte: Suchfeld + Chips je Art, nach Familie gruppiert, Farbpunkt = Reihenfarbe. Klick wählt die Art fürs Lineal (erneuter Klick oder `Esc` hebt auf), optional eigener **Reihenabstand** (5–300 cm, Standard aus Pflanze).
 - **Chip aufs Beet ziehen:** legt eine Reihe über die ganze Beetlänge an der Ablagestelle an (Vorschau und Überschneidungsprüfung während des Ziehens).
-- Im Beet Startpunkt klicken und ziehen: Reihe läuft nur entlang der Beetrichtung, Länge rastet auf ganze Pflanzen ein; quer ziehen = mehrere parallele Reihen. Live-Label: Länge · Pflanzen · Reihen.
-- Beim Loslassen wird die Reihe angelegt, Termine aus dem Standard-Anbauweg (kein Dialog). Meldung „Tomate gesetzt: 3 m (6 Pflanzen), im Beet … – …“.
+- Im Beet eine Fläche aufziehen: Belegt wird genau die markierte Fläche (Raster längs 10 cm, quer 5 cm, am Beetrand rastet sie ein), unabhängig von Reihenabstand und Pflanzenzahl. Gerade Linie = eine Reihe, Klick = eine Pflanze. Live-Label: Länge × Breite · ca. Pflanzen (aus den Abständen berechnet).
+- Beim Loslassen wird die Reihe angelegt, Termine aus dem Standard-Anbauweg (kein Dialog). Meldung „Tomate gesetzt: 3 m × 0,6 m · ca. 6 Pflanzen, im Beet … – …“.
 - Bestehende Reihen per Ziehen verschieben.
 - Überschneidung mit anderer Reihe im selben Zeitraum → „Nicht gesetzt / Geht nicht: überschneidet sich mit …“.
 - Anlegen und Verschieben sind rückgängig machbar. `Esc` beendet das Lineal.
