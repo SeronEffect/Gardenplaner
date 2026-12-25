@@ -3,9 +3,7 @@
 import { and, asc, eq, isNotNull, isNull } from 'drizzle-orm';
 import { db } from './db/index.ts';
 import * as t from './db/schema.ts';
-import { findPlantImage } from './wikimedia.ts';
-
-const PAUSE_MS = 300; // be polite to the API
+import { findPlantImages } from './wikimedia.ts';
 
 async function run(force: boolean): Promise<number> {
 	const rows = await db
@@ -13,17 +11,16 @@ async function run(force: boolean): Promise<number> {
 		.from(t.species)
 		.where(and(isNotNull(t.species.wikiTitle), force ? undefined : isNull(t.species.imageUrl)))
 		.orderBy(asc(t.species.id));
+	const images = await findPlantImages(rows.map((r) => r.wikiTitle!));
 	let found = 0;
 	for (const { id, wikiTitle } of rows) {
-		const img = await findPlantImage(wikiTitle!);
-		if (img) {
-			await db
-				.update(t.species)
-				.set({ imageUrl: img.url, imageCredit: img.credit, imageLicense: img.license, imagePageUrl: img.pageUrl })
-				.where(eq(t.species.id, id));
-			found++;
-		}
-		await new Promise((r) => setTimeout(r, PAUSE_MS));
+		const img = images.get(wikiTitle!);
+		if (!img) continue;
+		await db
+			.update(t.species)
+			.set({ imageUrl: img.url, imageCredit: img.credit, imageLicense: img.license, imagePageUrl: img.pageUrl })
+			.where(eq(t.species.id, id));
+		found++;
 	}
 	return found;
 }
@@ -32,7 +29,7 @@ let queue: Promise<unknown> = Promise.resolve();
 
 /**
  * Fills in missing pictures (`force`: all), one run after the other. Never rejects: without internet or
- * when Wikimedia refuses, the run stops and the next start or import continues with the rest.
+ * when Wikimedia refuses, the next start or import tries again.
  */
 export function fetchImages(force = false): Promise<void> {
 	const next = queue.then(async () => {

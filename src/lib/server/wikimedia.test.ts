@@ -1,63 +1,80 @@
-import { describe, expect, it } from 'vitest';
-import { findPlantImage, stripHtml } from './wikimedia.ts';
+import { afterEach, expect, it, vi } from 'vitest';
+import { findPlantImages, stripHtml } from './wikimedia.ts';
 
 // Shapes taken from the MediaWiki API (prop=pageimages, prop=imageinfo&iiprop=url|extmetadata)
-const pageImages = { query: { pages: { '123': { pageid: 123, title: 'Tomate', pageimage: 'Tomato_je.jpg' } } } };
-const imageInfo = {
+const articles = {
 	query: {
+		normalized: [{ from: 'tagetes', to: 'Tagetes' }],
+		redirects: [{ from: 'Tagetes', to: 'Studentenblumen' }],
 		pages: {
-			'-1': {
-				title: 'File:Tomato je.jpg',
-				imageinfo: [
-					{
-						thumburl: 'https://upload.wikimedia.org/thumb/Tomato_je.jpg/800px-Tomato_je.jpg',
-						url: 'https://upload.wikimedia.org/Tomato_je.jpg',
-						descriptionurl: 'https://commons.wikimedia.org/wiki/File:Tomato_je.jpg',
-						extmetadata: {
-							Artist: { value: '<a href="//commons.wikimedia.org/wiki/User:Jengod">Jengod</a> &amp; friends' },
-							LicenseShortName: { value: 'CC BY-SA 3.0' }
-						}
-					}
-				]
-			}
+			'1': { title: 'Tomate', pageimage: 'Tomato_je.jpg' },
+			'2': { title: 'Studentenblumen', pageimage: 'Tagetes.jpg' },
+			'-1': { title: 'Ohne Bild' }
 		}
 	}
 };
-
-const fakeFetch = (responses: Record<string, unknown>) => async (url: string) => {
-	const key = Object.keys(responses).find((k) => url.includes(k));
-	return { ok: !!key, status: key ? 200 : 404, json: async () => (key ? responses[key] : {}) };
+const info = (name: string, meta: object) => ({
+	thumburl: `https://upload.wikimedia.org/thumb/${name}/960px-${name}`,
+	descriptionurl: `https://commons.wikimedia.org/wiki/File:${name}`,
+	extmetadata: meta
+});
+const files = {
+	query: {
+		normalized: [{ from: 'File:Tomato_je.jpg', to: 'File:Tomato je.jpg' }],
+		pages: {
+			'-1': {
+				title: 'File:Tomato je.jpg',
+				imageinfo: [info('Tomato_je.jpg', { Artist: { value: '<a href="//x">Jengod</a> &amp; friends' }, LicenseShortName: { value: 'CC BY-SA 3.0' } })]
+			},
+			// No author: must not be used
+			'-2': { title: 'File:Tagetes.jpg', imageinfo: [info('Tagetes.jpg', { LicenseShortName: { value: 'CC BY 4.0' } })] }
+		}
+	}
 };
+const wiki = async (url: string) => Response.json(url.includes('de.wikipedia.org') ? articles : files);
 
-describe('wikimedia', () => {
-	it('strips HTML from credits', () => {
-		expect(stripHtml('<a href="x">Max</a>  &amp;   Co')).toBe('Max & Co');
-	});
+afterEach(() => vi.useRealTimers());
 
-	it('finds the page image with licence and author', async () => {
-		const img = await findPlantImage(
+it('strips HTML from credits', () => {
+	expect(stripHtml('<a href="x">Max</a>  &amp;   Co')).toBe('Max & Co');
+});
+
+it('finds pictures with licence and author, skips articles without a usable one', async () => {
+	const fetchFn = vi.fn(wiki);
+	const found = await findPlantImages(['Tomate', 'tagetes', 'Ohne Bild'], fetchFn);
+	expect([...found]).toEqual([
+		[
 			'Tomate',
-			fakeFetch({ 'de.wikipedia.org': pageImages, 'commons.wikimedia.org': imageInfo })
-		);
-		expect(img).toEqual({
-			url: 'https://upload.wikimedia.org/thumb/Tomato_je.jpg/800px-Tomato_je.jpg',
-			credit: 'Jengod & friends',
-			license: 'CC BY-SA 3.0',
-			pageUrl: 'https://commons.wikimedia.org/wiki/File:Tomato_je.jpg'
-		});
-	});
+			{
+				url: 'https://upload.wikimedia.org/thumb/Tomato_je.jpg/960px-Tomato_je.jpg',
+				credit: 'Jengod & friends',
+				license: 'CC BY-SA 3.0',
+				pageUrl: 'https://commons.wikimedia.org/wiki/File:Tomato_je.jpg'
+			}
+		]
+	]);
+	expect(fetchFn).toHaveBeenCalledTimes(2);
+	expect(fetchFn.mock.calls[1][0]).toContain('File%3ATagetes.jpg'); // normalized + redirect resolved
+});
 
-	it('skips pictures without author or licence', async () => {
-		const info = { thumburl: 'https://x/a.jpg', descriptionurl: 'https://x/a', extmetadata: { LicenseShortName: { value: 'CC BY 4.0' } } };
-		const img = await findPlantImage(
-			'Tomate',
-			fakeFetch({ 'de.wikipedia.org': pageImages, 'commons.wikimedia.org': { query: { pages: { '1': { imageinfo: [info] } } } } })
-		);
-		expect(img).toBeNull();
-	});
+it('public domain needs no author', async () => {
+	const page = { title: 'File:Tomato_je.jpg', imageinfo: [info('Tomato_je.jpg', { LicenseShortName: { value: 'Public domain' } })] };
+	const found = await findPlantImages(['Tomate'], async (url) =>
+		url.includes('de.wikipedia.org') ? wiki(url) : Response.json({ query: { pages: { '1': page } } })
+	);
+	expect(found.get('Tomate')).toMatchObject({ credit: 'unbekannt', license: 'Public domain' });
+});
 
-	it('returns null when the article has no picture', async () => {
-		const img = await findPlantImage('X', fakeFetch({ 'de.wikipedia.org': { query: { pages: { '1': {} } } } }));
-		expect(img).toBeNull();
-	});
+it('waits as long as Wikimedia asks (429 with Retry-After), then goes on', async () => {
+	vi.useFakeTimers();
+	const fetchFn = vi.fn(wiki).mockResolvedValueOnce(new Response('', { status: 429, headers: { 'retry-after': '16' } }));
+	const result = findPlantImages(['Tomate'], fetchFn);
+	await vi.advanceTimersByTimeAsync(15_000);
+	expect(fetchFn).toHaveBeenCalledTimes(1);
+	await vi.advanceTimersByTimeAsync(1_000);
+	expect((await result).size).toBe(1);
+});
+
+it('gives up on other errors', async () => {
+	await expect(findPlantImages(['Tomate'], async () => new Response('', { status: 503 }))).rejects.toThrow('HTTP 503');
 });

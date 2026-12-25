@@ -64,7 +64,7 @@
 		{:else}
 			<div class="noimg">
 				<span aria-hidden="true">{sp.nameDe.slice(0, 1)}</span>
-				<small>Noch kein Bild – Gardenplaner sucht es automatisch bei Wikimedia Commons.</small>
+				<small>Noch kein Bild bei Wikimedia Commons gefunden. Gardenplaner sucht bei jedem Start erneut.</small>
 			</div>
 		{/if}
 	</figure>

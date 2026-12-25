@@ -3,7 +3,7 @@
 Jeder betreibt seine eigene Instanz. Es gibt keinen zentralen Server und keinen Austausch zwischen Instanzen.
 Abgefragt werden nur das Wetter (Open-Meteo) für deinen Standort, bei der Einrichtung einmal die Ortssuche und die
 Pflanzenbilder: Der Server sucht sie bei Wikipedia und Wikimedia Commons, dein Browser lädt sie direkt von
-`upload.wikimedia.org` (Wikimedia sieht dabei deine IP-Adresse).
+`wikimedia.org` (Wikimedia sieht dabei deine IP-Adresse).
 
 ## Was du brauchst
 

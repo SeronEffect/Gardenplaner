@@ -228,7 +228,7 @@
         - /url: /pflanzen/phacelia
   - article "Tomate":
     - figure:
-      - text: Noch kein Bild – Gardenplaner sucht es automatisch bei Wikimedia Commons.
+      - text: Noch kein Bild bei Wikimedia Commons gefunden. Gardenplaner sucht bei jedem Start erneut.
     - heading "Tomate" [level=2]
     - paragraph: Solanum lycopersicum
     - text: Nachtschattengewächse einjährig Freiland Gewächshaus

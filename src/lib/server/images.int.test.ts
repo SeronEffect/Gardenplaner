@@ -10,9 +10,10 @@ let up = true;
 const wiki = await stubServer((req) => {
 	if (!up) return { status: 503 };
 	const q = new URL(req.url!, 'http://x').searchParams;
-	if (q.get('prop') === 'pageimages') return { status: 200, json: { query: { pages: { 1: { pageimage: `${q.get('titles')}.jpg` } } } } };
+	const titles = q.get('titles')!.split('|');
+	if (q.get('prop') === 'pageimages') return { status: 200, json: { query: { pages: titles.map((title) => ({ title, pageimage: `${title}.jpg` })) } } };
 	const info = { thumburl: 'https://img/x.jpg', descriptionurl: 'https://commons/x', extmetadata: { Artist: { value: 'Ada' }, LicenseShortName: { value: 'CC BY 4.0' } } };
-	return { status: 200, json: { query: { pages: { 1: { imageinfo: [info] } } } } };
+	return { status: 200, json: { query: { pages: titles.map((title) => ({ title, imageinfo: [info] })) } } };
 });
 
 const plant = async (slug: string) => (await db.select().from(t.species).where(eq(t.species.slug, slug)))[0];
@@ -21,7 +22,6 @@ beforeEach(async () => {
 	vi.stubEnv('WIKIMEDIA_API_URL', wiki.url);
 	up = true;
 	wiki.calls.length = 0;
-	// Only two plants without a picture, so the test does not walk through the whole pack
 	await db.update(t.species).set({ imageUrl: 'alt', imageCredit: null });
 	await db.update(t.species).set({ imageUrl: null }).where(sql`${t.species.slug} in ('tomate', 'salat')`);
 });
@@ -35,7 +35,7 @@ it('füllt fehlende Bilder mit Nachweis, vorhandene bleiben; parallele Aufrufe f
 	await Promise.all([fetchImages(), fetchImages()]);
 	expect(await plant('tomate')).toMatchObject({ imageUrl: 'https://img/x.jpg', imageCredit: 'Ada', imageLicense: 'CC BY 4.0', imagePageUrl: 'https://commons/x' });
 	expect((await plant('zwiebel')).imageUrl).toBe('alt');
-	expect(wiki.calls.length).toBe(4);
+	expect(wiki.calls.length).toBe(2); // both plants in one article and one file request
 });
 
 it('Wikimedia nicht erreichbar: bricht ohne Fehler ab, der nächste Lauf holt nach', async () => {
