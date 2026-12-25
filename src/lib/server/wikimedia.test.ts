@@ -41,7 +41,7 @@ it('strips HTML from credits', () => {
 
 it('finds pictures with licence and author, skips articles without a usable one', async () => {
 	const fetchFn = vi.fn(wiki);
-	const found = await findPlantImages(['Tomate', 'tagetes', 'Ohne Bild'], fetchFn);
+	const found = await findPlantImages(['Tomate', 'tagetes', 'Ohne Bild'], 'de', fetchFn);
 	expect([...found]).toEqual([
 		[
 			'Tomate',
@@ -59,7 +59,7 @@ it('finds pictures with licence and author, skips articles without a usable one'
 
 it('public domain needs no author', async () => {
 	const page = { title: 'File:Tomato_je.jpg', imageinfo: [info('Tomato_je.jpg', { LicenseShortName: { value: 'Public domain' } })] };
-	const found = await findPlantImages(['Tomate'], async (url) =>
+	const found = await findPlantImages(['Tomate'], 'de', async (url) =>
 		url.includes('de.wikipedia.org') ? wiki(url) : Response.json({ query: { pages: { '1': page } } })
 	);
 	expect(found.get('Tomate')).toMatchObject({ credit: 'unbekannt', license: 'Public domain' });
@@ -68,7 +68,7 @@ it('public domain needs no author', async () => {
 it('waits as long as Wikimedia asks (429 with Retry-After), then goes on', async () => {
 	vi.useFakeTimers();
 	const fetchFn = vi.fn(wiki).mockResolvedValueOnce(new Response('', { status: 429, headers: { 'retry-after': '16' } }));
-	const result = findPlantImages(['Tomate'], fetchFn);
+	const result = findPlantImages(['Tomate'], 'de', fetchFn);
 	await vi.advanceTimersByTimeAsync(15_000);
 	expect(fetchFn).toHaveBeenCalledTimes(1);
 	await vi.advanceTimersByTimeAsync(1_000);
@@ -76,5 +76,5 @@ it('waits as long as Wikimedia asks (429 with Retry-After), then goes on', async
 });
 
 it('gives up on other errors', async () => {
-	await expect(findPlantImages(['Tomate'], async () => new Response('', { status: 503 }))).rejects.toThrow('HTTP 503');
+	await expect(findPlantImages(['Tomate'], 'de', async () => new Response('', { status: 503 }))).rejects.toThrow('HTTP 503');
 });

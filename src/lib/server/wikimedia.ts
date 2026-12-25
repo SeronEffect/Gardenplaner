@@ -1,4 +1,4 @@
-// Looks up the page image of German Wikipedia articles plus author and licence from Wikimedia
+// Looks up the page image of Wikipedia articles plus author and licence from Wikimedia
 // Commons. Many titles per request, because Wikimedia limits the number of requests:
 // https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits
 
@@ -58,14 +58,14 @@ function toImage(info: any): PlantImage | null {
 	return { url: info.thumburl ?? info.url, credit, license, pageUrl: info.descriptionurl };
 }
 
-/** Pictures by article title; articles without a usable picture are left out. */
-export async function findPlantImages(wikiTitles: string[], fetchFn: Fetch = defaultFetch): Promise<Map<string, PlantImage>> {
+/** Pictures by article title on `wiki`; articles without a usable picture are left out. */
+export async function findPlantImages(wikiTitles: string[], wiki: 'de' | 'en' = 'de', fetchFn: Fetch = defaultFetch): Promise<Map<string, PlantImage>> {
 	const found = new Map<string, PlantImage>();
 	const titles = [...new Set(wikiTitles)];
 	for (let i = 0; i < titles.length; i += BATCH) {
 		const batch = titles.slice(i, i + BATCH);
 		const article = byTitle(
-			await query(fetchFn, 'de.wikipedia.org', { prop: 'pageimages', piprop: 'name', pilimit: '50', redirects: '1', titles: batch.join('|') })
+			await query(fetchFn, `${wiki}.wikipedia.org`, { prop: 'pageimages', piprop: 'name', pilimit: '50', redirects: '1', titles: batch.join('|') })
 		);
 		const files = batch.flatMap((title) => {
 			const name = article(title)?.pageimage;

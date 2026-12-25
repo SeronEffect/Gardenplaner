@@ -7,14 +7,19 @@ import { findPlantImages } from './wikimedia.ts';
 
 async function run(force: boolean): Promise<number> {
 	const rows = await db
-		.select({ id: t.species.id, wikiTitle: t.species.wikiTitle })
+		.select({ id: t.species.id, wikiTitle: t.species.wikiTitle, nameLat: t.species.nameLat })
 		.from(t.species)
 		.where(and(isNotNull(t.species.wikiTitle), force ? undefined : isNull(t.species.imageUrl)))
 		.orderBy(asc(t.species.id));
 	const images = await findPlantImages(rows.map((r) => r.wikiTitle!));
+	// Second try: the English article, found by the Latin name (redirects there); without the variety,
+	// which has no article of its own (e.g. bush and pole beans)
+	const species = (nameLat: string) => nameLat.replace(/ var\. .*/, '');
+	const rest = rows.filter((r) => r.nameLat && !images.has(r.wikiTitle!));
+	const english = rest.length ? await findPlantImages(rest.map((r) => species(r.nameLat)), 'en') : new Map();
 	let found = 0;
-	for (const { id, wikiTitle } of rows) {
-		const img = images.get(wikiTitle!);
+	for (const { id, wikiTitle, nameLat } of rows) {
+		const img = images.get(wikiTitle!) ?? english.get(species(nameLat));
 		if (!img) continue;
 		await db
 			.update(t.species)
