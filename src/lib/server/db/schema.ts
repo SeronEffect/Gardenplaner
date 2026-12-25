@@ -13,6 +13,7 @@ import {
 	serial,
 	smallint,
 	text,
+	timestamp,
 	uniqueIndex
 } from 'drizzle-orm/pg-core';
 
@@ -73,6 +74,15 @@ export const pushSubscriptions = pgTable('push_subscriptions', {
 	endpoint: text('endpoint').notNull().unique(),
 	p256dh: text('p256dh').notNull(),
 	auth: text('auth').notNull()
+});
+
+/** Paired phones (Android app): one app token each, valid until revoked. Only the token's hash is stored. */
+export const pairedDevices = pgTable('paired_devices', {
+	id: serial('id').primaryKey(),
+	name: text('name').notNull(),
+	tokenHash: text('token_hash').notNull().unique(),
+	createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+	lastUsedAt: timestamp('last_used_at', { withTimezone: true }).notNull().defaultNow()
 });
 
 export const families = pgTable('families', {

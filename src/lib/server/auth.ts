@@ -34,17 +34,27 @@ export async function verifyPassword(password: string, stored: string): Promise<
 	return key.length === expected.length && timingSafeEqual(key, expected);
 }
 
-const sign = (passwordHash: string, expires: number) =>
-	createHmac('sha256', passwordHash).update(String(expires)).digest('hex');
+const sign = (passwordHash: string, payload: string) => createHmac('sha256', passwordHash).update(payload).digest('hex');
 
-/** Cookie value `<expiresMs>.<signature>`; the password hash is the key, so a new password logs everyone out. */
-export function createSession(passwordHash: string, now = Date.now()): string {
+/**
+ * Cookie value `<expiresMs>.<signature>`, for a paired phone `<expiresMs>.<signature>.<deviceId>`; the password
+ * hash is the key, so a new password logs everyone out (a phone gets a new session with its app token).
+ */
+export function createSession(passwordHash: string, now = Date.now(), deviceId?: number): string {
 	const expires = now + SESSION_DAYS * 86_400_000;
-	return `${expires}.${sign(passwordHash, expires)}`;
+	return deviceId === undefined
+		? `${expires}.${sign(passwordHash, String(expires))}`
+		: `${expires}.${sign(passwordHash, `${expires}.${deviceId}`)}.${deviceId}`;
 }
 
-export function setSessionCookie(cookies: Cookies, passwordHash: string, url: URL): void {
-	cookies.set(SESSION_COOKIE, createSession(passwordHash), {
+/** Paired phone a (verified) session belongs to; such a session ends when the phone is revoked. */
+export function sessionDevice(token: string | undefined): number | null {
+	const id = token?.split('.')[2];
+	return id ? Number(id) : null;
+}
+
+export function setSessionCookie(cookies: Cookies, passwordHash: string, url: URL, deviceId?: number): void {
+	cookies.set(SESSION_COOKIE, createSession(passwordHash, Date.now(), deviceId), {
 		path: '/',
 		httpOnly: true,
 		sameSite: 'lax',
@@ -55,10 +65,10 @@ export function setSessionCookie(cookies: Cookies, passwordHash: string, url: UR
 
 export function verifySession(token: string | undefined, passwordHash: string, now = Date.now()): boolean {
 	if (!token) return false;
-	const [exp, sig] = token.split('.');
+	const [exp, sig, device] = token.split('.');
 	const expires = Number(exp);
 	if (!Number.isFinite(expires) || expires < now || !sig) return false;
-	const expected = Buffer.from(sign(passwordHash, expires), 'hex');
+	const expected = Buffer.from(sign(passwordHash, device === undefined ? exp : `${exp}.${device}`), 'hex');
 	const given = Buffer.from(sig, 'hex');
 	return given.length === expected.length && timingSafeEqual(given, expected);
 }
@@ -71,6 +81,8 @@ export function isPublicPath(path: string): boolean {
 		path === '/manifest.webmanifest' ||
 		path === '/service-worker.js' ||
 		path === '/robots.txt' ||
+		path === '/api/version' ||
+		path === '/api/koppeln' ||
 		path.startsWith('/favicon') ||
 		path.startsWith('/icons/') ||
 		path.startsWith('/_app/')

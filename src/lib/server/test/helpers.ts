@@ -13,7 +13,7 @@ import type { PlantingInput } from '../garden.ts';
 
 /** Remove everything the user creates; plant data, beds and seasons stay as seeded */
 export async function resetGarden() {
-	await client`truncate plantings, succession_series, tasks, shopping_items, log_entries, push_subscriptions restart identity cascade`;
+	await client`truncate plantings, succession_series, tasks, shopping_items, log_entries, push_subscriptions, paired_devices restart identity cascade`;
 	await client`update settings set push_tasks_sent = null, push_frost_sent = null where id = 1`;
 }
 

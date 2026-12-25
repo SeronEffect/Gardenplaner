@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The maskable web icon keeps its content in the inner 80 %, an adaptive icon shows the inner 72/108 dp: scale to fit -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/background" />
+    <foreground>
+        <inset android:drawable="@drawable/icon" android:inset="12%" />
+    </foreground>
+</adaptive-icon>

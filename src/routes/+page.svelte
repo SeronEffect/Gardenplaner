@@ -131,6 +131,8 @@
 				<button class="btn primary" type="submit">Standort speichern</button>
 			</form>
 		</details>
+
+		<p class="muted"><a href="/geraete">Android-App koppeln, gekoppelte Geräte</a></p>
 	</div>
 </div>
 

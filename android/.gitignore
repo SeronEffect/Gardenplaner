@@ -1,0 +1,7 @@
+.gradle/
+build/
+local.properties
+*.jks
+*.keystore
+# Public test key, see app/build.gradle.kts
+!app/debug.keystore

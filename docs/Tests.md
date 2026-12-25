@@ -7,6 +7,7 @@
 | Migrationen | `src/lib/server/db/migrations.int.test.ts` | `pnpm test:int` | wie oben | Tests, type check, build |
 | Schema-Drift | `pnpm db:generate` darf nichts erzeugen | – | – | Tests, type check, build |
 | E2E | `e2e/` (Playwright gegen Compose-Stack, axe, Aria-Snapshots) | `pnpm e2e` | laufender Stack, siehe `e2e/README.md` | Docker build + start |
+| Android | `android/app/src/test` (Adressregeln), `androidTest` (App im Emulator gegen den Compose-Stack) | siehe [Android-App.md](Android-App.md#für-entwickler) | JDK 21, Android-SDK | Android app |
 
 ## Integrationstests lokal
 

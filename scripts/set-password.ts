@@ -29,7 +29,10 @@ async function main() {
 	const sql = postgres(url, { max: 1, onnotice: () => {} });
 	try {
 		if (process.argv.includes('--entfernen')) {
-			await sql`update settings set password_hash = null where id = 1`;
+			await sql.begin(async (tx) => {
+				await tx`delete from paired_devices`;
+				await tx`update settings set password_hash = null where id = 1`;
+			});
 			console.log('Passwort entfernt – beim nächsten Aufruf startet die Einrichtung (neues Passwort wählen).');
 			return;
 		}
@@ -43,9 +46,13 @@ async function main() {
 		}
 		if (first.length < MIN_PASSWORD_LENGTH) throw new Error(`Mindestens ${MIN_PASSWORD_LENGTH} Zeichen.`);
 		if (first !== second) throw new Error('Die beiden Eingaben stimmen nicht überein.');
-		const res = await sql`update settings set password_hash = ${await hashPassword(first)} where id = 1`;
+		const hash = await hashPassword(first);
+		const res = await sql.begin(async (tx) => {
+			await tx`delete from paired_devices`;
+			return tx`update settings set password_hash = ${hash} where id = 1`;
+		});
 		if (res.count !== 1) throw new Error('Keine Einstellungen gefunden – die App einmal starten, dann erneut versuchen.');
-		console.log('Passwort gesetzt. Alle bisherigen Anmeldungen sind damit abgemeldet.');
+		console.log('Passwort gesetzt. Alle bisherigen Anmeldungen sind damit abgemeldet, gekoppelte Geräte müssen neu gekoppelt werden.');
 	} finally {
 		await sql.end();
 	}

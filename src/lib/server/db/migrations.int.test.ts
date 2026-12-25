@@ -41,6 +41,8 @@ async function counts() {
 	const out: Record<string, number> = {};
 	for (const tb of tables) {
 		const n = getTableName(tb);
+		// Tables of newer migrations do not exist yet before the upgrade
+		if (!(await client`select to_regclass(${`public.${n}`}) as t`)[0].t) continue;
 		out[n] = (await client.unsafe(`select count(*)::int as n from public."${n}"`))[0].n;
 	}
 	return out;

@@ -6,3 +6,6 @@ build
 backups
 *.dump
 .git
+
+# Built separately (.github/workflows), not part of the server image
+android
