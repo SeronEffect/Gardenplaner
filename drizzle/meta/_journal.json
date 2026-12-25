@@ -64,6 +64,13 @@
       "when": 1797454987934,
       "tag": "0008_selfhost_setup",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1798198684727,
+      "tag": "0009_plant_images",
+      "breakpoints": true
     }
   ]
 }

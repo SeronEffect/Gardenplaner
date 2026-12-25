@@ -118,7 +118,8 @@ export const species = pgTable('species', {
 	soilMoisture: level('soil_moisture'),
 	light: light('light'),
 	ghMaxTempC: smallint('gh_max_temp_c'),
-	// Picture (Wikimedia Commons)
+	// Picture (Wikimedia Commons), found through the German Wikipedia article (server/images.ts)
+	wikiTitle: text('wiki_title'),
 	imageUrl: text('image_url'),
 	imageCredit: text('image_credit'),
 	imageLicense: text('image_license'),

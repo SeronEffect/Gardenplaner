@@ -52,6 +52,7 @@ export async function seedPlants(db: Db, { families: FAMILIES, species: SPECIES,
 				germTempMaxC: s.germTempMaxC ?? null,
 				minSoilTempSowC: s.minSoilTempSowC ?? null,
 				minTempC: s.minTempC ?? null,
+				wikiTitle: s.wikiTitle,
 				sourceRef: s.sourceRef
 			} satisfies Partial<typeof t.species.$inferInsert>;
 			const [row] = await tx

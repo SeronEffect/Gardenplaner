@@ -41,10 +41,13 @@ export function parseImageInfo(json: any): PlantImage | null {
 		const info = p?.imageinfo?.[0];
 		if (!info) continue;
 		const meta = info.extmetadata ?? {};
+		const credit = stripHtml(meta.Artist?.value ?? '');
+		const license = stripHtml(meta.LicenseShortName?.value ?? '');
+		if (!credit || !license) continue; // must be credited, so no picture without author or licence
 		return {
 			url: info.thumburl ?? info.url,
-			credit: stripHtml(meta.Artist?.value ?? 'unbekannt'),
-			license: stripHtml(meta.LicenseShortName?.value ?? 'unbekannt'),
+			credit,
+			license,
 			pageUrl: info.descriptionurl
 		};
 	}
@@ -53,15 +56,19 @@ export function parseImageInfo(json: any): PlantImage | null {
 
 export async function findPlantImage(
 	wikiTitle: string,
-	fetchFn: Fetch = (url) => fetch(url, { headers: { 'User-Agent': USER_AGENT } })
+	fetchFn: Fetch = (url) => fetch(url, { headers: { 'User-Agent': USER_AGENT }, signal: AbortSignal.timeout(10_000) })
 ): Promise<PlantImage | null> {
+	// WIKIMEDIA_API_URL: stub server in tests (docker-compose.e2e.yml, *.int.test.ts)
+	const stub = process.env.WIKIMEDIA_API_URL;
 	const pageUrl =
-		'https://de.wikipedia.org/w/api.php?action=query&format=json&prop=pageimages&piprop=name&titles=' +
+		(stub || 'https://de.wikipedia.org') +
+		'/w/api.php?action=query&format=json&prop=pageimages&piprop=name&titles=' +
 		encodeURIComponent(wikiTitle);
 	const file = pageImageName(await get(fetchFn, pageUrl));
 	if (!file) return null;
 	const infoUrl =
-		'https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=800&titles=' +
+		(stub || 'https://commons.wikimedia.org') +
+		'/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=800&titles=' +
 		encodeURIComponent(`File:${file}`);
 	return parseImageInfo(await get(fetchFn, infoUrl));
 }

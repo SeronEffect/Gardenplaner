@@ -47,6 +47,15 @@ describe('wikimedia', () => {
 		});
 	});
 
+	it('skips pictures without author or licence', async () => {
+		const info = { thumburl: 'https://x/a.jpg', descriptionurl: 'https://x/a', extmetadata: { LicenseShortName: { value: 'CC BY 4.0' } } };
+		const img = await findPlantImage(
+			'Tomate',
+			fakeFetch({ 'de.wikipedia.org': pageImages, 'commons.wikimedia.org': { query: { pages: { '1': { imageinfo: [info] } } } } })
+		);
+		expect(img).toBeNull();
+	});
+
 	it('returns null when the article has no picture', async () => {
 		const img = await findPlantImage('X', fakeFetch({ 'de.wikipedia.org': { query: { pages: { '1': {} } } } }));
 		expect(img).toBeNull();
