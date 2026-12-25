@@ -9,6 +9,7 @@ UI language: German. Code: English. Spec: [docs/P0-Spezifikation.md](docs/P0-Spe
 
 **Self-hosting:** every user runs their own instance (Docker Compose, image `ghcr.io/seroneffect/gardenplaner`),
 nothing is shared between instances. Guide (German): [docs/Selbst-hosten.md](docs/Selbst-hosten.md).
+First steps in the app (German, with screenshots): [docs/Erste-Schritte.md](docs/Erste-Schritte.md).
 Own plants: open pack format, see [docs/Pflanzenformat.md](docs/Pflanzenformat.md).
 
 ## Status
