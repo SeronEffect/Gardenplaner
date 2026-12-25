@@ -6,6 +6,8 @@ services:
       GARDEN_TODAY: '2027-05-12'
       # Weather from the stub below instead of the real Open-Meteo (frost night on 14.05.)
       OPEN_METEO_URL: http://wetter:8080
+      # No picture lookup at the real Wikimedia; the stub knows no pictures, so cards stay the same
+      WIKIMEDIA_API_URL: http://wetter:8080
     depends_on:
       wetter:
         condition: service_started

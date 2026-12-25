@@ -8,6 +8,11 @@ const day = (i) => new Date(Date.parse(`${today}T00:00:00Z`) + i * 86_400_000).t
 
 createServer((req, res) => {
 	const url = new URL(req.url ?? '/', 'http://stub');
+	// Wikimedia picture lookup (WIKIMEDIA_API_URL): no article has a picture
+	if (url.pathname === '/w/api.php') {
+		res.writeHead(200, { 'content-type': 'application/json' }).end('{}');
+		return;
+	}
 	if (url.pathname !== '/v1/forecast') {
 		res.writeHead(404).end();
 		return;

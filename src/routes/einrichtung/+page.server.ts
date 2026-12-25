@@ -6,6 +6,7 @@ import { MIN_PASSWORD_LENGTH, hashPassword, setSessionCookie } from '#lib/server
 import { db } from '#lib/server/db/index.ts';
 import * as t from '#lib/server/db/schema.ts';
 import { removePackSpecies } from '#lib/server/db/seed.ts';
+import { fetchImages } from '#lib/server/images.ts';
 import { readPlace } from '#lib/server/geocode.ts';
 import type { Actions, PageServerLoad } from './$types';
 
@@ -37,6 +38,7 @@ export const actions: Actions = {
 			.returning({ id: t.settings.id });
 		if (!done.length) redirect(303, '/anmelden');
 		if (!values.kartenpaket) await removePackSpecies(db);
+		void fetchImages();
 		setSessionCookie(cookies, hash, url);
 		redirect(303, '/');
 	}

@@ -38,7 +38,6 @@ cp .env.example .env          # set POSTGRES_PASSWORD and the same password in D
 docker compose up -d db       # Postgres on localhost:5432
 pnpm install
 pnpm dev                      # http://localhost:5173 – applies migrations + plant data on start
-pnpm images:fetch             # optional: plant pictures from Wikimedia Commons (needs internet)
 ```
 
 Run everything in Docker instead: `docker compose up -d --build` → http://localhost:3000
@@ -68,7 +67,7 @@ it starts in the garden mode (`/garten`) and shows the last loaded pages offline
 | `pnpm build` / `pnpm start` | Production build / run it (`scripts/serve.ts`, origin per request) |
 | `pnpm db:generate` | Create a migration after changing `src/lib/server/db/schema.ts` |
 | `pnpm db:studio` | Browse the database |
-| `pnpm images:fetch [--force]` | Look up plant pictures (author + licence are stored for the credit line) |
+| `pnpm images:fetch [--force]` | Look up plant pictures by hand (the app does it after setup, start and import); `--force` replaces existing ones |
 | `.\scripts\backup.ps1` | Windows: dump the Docker database to `backups\garden-<date_time>.dump` |
 | `.\scripts\restore.ps1 <file>` | Windows: replace all data with a dump (asks first, makes a safety backup) |
 
@@ -85,7 +84,8 @@ src/routes/gartenplan/      garden map, beds, rows, history
 src/lib/rules/space.ts      space rules for rows (fit, overlap, next free position)
 src/lib/rules/tasks.ts      task generation from plantings (spec §4.4)
 src/routes/kalender/        weekly calendar · src/routes/+page.svelte overview
-scripts/                    picture lookup (Wikimedia)
+src/lib/server/images.ts    picture lookup in the background (Wikimedia)
+scripts/                    server entry, password, backup
 drizzle/                    SQL migrations
 ```
 

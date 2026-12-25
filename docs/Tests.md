@@ -17,7 +17,7 @@ TEST_DATABASE_URL=postgres://garden:<pw>@127.0.0.1:5432/garden_test pnpm test:in
 
 PowerShell: `$env:TEST_DATABASE_URL="postgres://garden:...@127.0.0.1:5432/garden_test"; pnpm test:int`
 
-- Externe Dienste sind gestubbt: Open-Meteo über `OPEN_METEO_URL`, der Push-Dienst über einen lokalen
+- Externe Dienste sind gestubbt: Open-Meteo über `OPEN_METEO_URL`, die Bildsuche über `WIKIMEDIA_API_URL`, der Push-Dienst über einen lokalen
   HTTPS-Server mit selbstsigniertem Zertifikat (braucht `openssl`).
 - **Migrations-Upgrade:** `test/fixtures/db-0007.sql` ist ein Garten mit Daten auf Stand Migration 0007.
   Jede neuere Migration wird darauf angewendet; danach müssen alle Daten noch da und alle Tabellen

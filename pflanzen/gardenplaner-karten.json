@@ -1237,7 +1237,7 @@
 			"germTempMaxC": 28,
 			"heightMinCm": 50,
 			"heightMaxCm": 100,
-			"wikiTitle": "Chili",
+			"wikiTitle": "Cayennepfeffer",
 			"sourceRef": "Plantura, Utopia, Praxis",
 			"routes": [
 				{
@@ -2161,7 +2161,7 @@
 			"outdoor": true,
 			"heightMinCm": 40,
 			"heightMaxCm": 60,
-			"wikiTitle": "Kopfkohl",
+			"wikiTitle": "Weißkohl",
 			"sourceRef": "BZfE, Praxis",
 			"routes": [
 				{

@@ -45,7 +45,7 @@ Ein Paket ist **in sich vollständig**: Jede Familie, auf die eine Pflanze verwe
 | `family` | ja | `slug` der Familie |
 | `feedingType` | ja | Nährstoffbedarf: `HEAVY`, `MEDIUM`, `LIGHT`, `NONE` |
 | `lifecycle` | ja | `ANNUAL` (einjährig) oder `PERENNIAL` (mehrjährig), dazu optional `lifespanYears` |
-| `wikiTitle` | ja | Artikel der deutschen Wikipedia, daraus kommt das Bild |
+| `wikiTitle` | ja | Artikel der deutschen Wikipedia, daraus kommt das Bild (sonst aus dem englischen Artikel zu `nameLat`) |
 | `sourceRef` | ja | Quelle(n), mehrere mit Komma |
 | `routes` | ja | Kulturwege, mindestens einer (siehe unten) |
 | `rowSpacingCm`, `inRowSpacingCm` | | Reihenabstand / Abstand in der Reihe |

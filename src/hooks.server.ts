@@ -7,6 +7,7 @@ import { client, db } from '#lib/server/db/index.ts';
 import * as t from '#lib/server/db/schema.ts';
 import { backupBeforeMigrate } from '#lib/server/db/backup.ts';
 import { closeOnShutdown } from '#lib/server/db/shutdown.ts';
+import { fetchImages } from '#lib/server/images.ts';
 import { seedPlants } from '#lib/server/db/seed.ts';
 import { startPushSchedule } from '#lib/server/push.ts';
 import { seedGardenStarter } from '#lib/server/db/starter.ts';
@@ -21,10 +22,11 @@ function prepare() {
 	ready ??= (async () => {
 		await backupBeforeMigrate(client, 'drizzle');
 		await migrate(db, { migrationsFolder: 'drizzle' });
-		const [s] = await db.select({ plantPack: t.settings.plantPack }).from(t.settings).where(eq(t.settings.id, 1));
+		const [s] = await db.select({ plantPack: t.settings.plantPack, passwordHash: t.settings.passwordHash }).from(t.settings).where(eq(t.settings.id, 1));
 		if (s?.plantPack ?? true) await seedPlants(db);
 		await seedGardenStarter(db);
 		await syncAllTasks();
+		if (s?.passwordHash) void fetchImages(); // before the setup nobody has chosen the card pack yet
 	})().catch((err) => {
 		ready = null;
 		throw err;

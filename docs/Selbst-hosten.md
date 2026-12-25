@@ -1,7 +1,9 @@
 # Gardenplaner selbst hosten
 
 Jeder betreibt seine eigene Instanz. Es gibt keinen zentralen Server und keinen Austausch zwischen Instanzen.
-Abgefragt wird nur das Wetter (Open-Meteo) für deinen Standort und bei der Einrichtung einmal die Ortssuche.
+Abgefragt werden nur das Wetter (Open-Meteo) für deinen Standort, bei der Einrichtung einmal die Ortssuche und die
+Pflanzenbilder: Der Server sucht sie bei Wikipedia und Wikimedia Commons, dein Browser lädt sie direkt von
+`wikimedia.org` (Wikimedia sieht dabei deine IP-Adresse).
 
 ## Was du brauchst
 
@@ -23,6 +25,8 @@ Dann im Browser `http://<Adresse-des-Rechners>:3000` öffnen. Die **Einrichtung*
 1. **Passwort** (mindestens 10 Zeichen). Es gibt genau ein Passwort pro Instanz.
 2. **Standort** (Ort oder Postleitzahl, alternativ Breite/Länge) für Wetter und Frostwarnung.
 3. **Kartenpaket**: unsere fertigen Pflanzenkarten installieren oder leer starten und eigene Pflanzen importieren.
+   Die Bilder lädt Gardenplaner danach im Hintergrund, das dauert etwa eine Minute. Ohne Internet versucht er es beim
+   nächsten Start erneut.
 
 > Wer die Seite zuerst öffnet, legt das Passwort fest. Die Einrichtung deshalb direkt nach dem Start abschließen,
 > bevor die Instanz aus dem Internet erreichbar ist.
