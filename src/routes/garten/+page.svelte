@@ -30,7 +30,7 @@
 </svelte:head>
 
 <header class="head">
-	<h1>Garten · KW {data.week}</h1>
+	<h1 class="desktop-only">Garten · KW {data.week}</h1>
 	<p class="muted">{formatIsoDate(data.today)} · {open.length + data.overdue.length} offen</p>
 </header>
 
@@ -70,7 +70,7 @@
 <section class="card" aria-labelledby="g-note">
 	<h2 id="g-note">Notiz</h2>
 	<form method="POST" action="?/notiz" use:enhance class="note">
-		<textarea name="text" rows="3" maxlength="1000" required placeholder="z. B. Schnecken an den Salaten"></textarea>
+		<textarea id="notiz" name="text" rows="3" maxlength="1000" required placeholder="z. B. Schnecken an den Salaten"></textarea>
 		<div class="row">
 			<Choice name="bedId" label="Beet" variant="chips" options={[['', 'keins'], ...data.beds.map((b): [number, string] => [b.id, b.name])]} />
 			<button class="btn primary" type="submit">Speichern</button>

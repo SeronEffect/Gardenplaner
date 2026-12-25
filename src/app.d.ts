@@ -11,7 +11,10 @@ declare global {
 			authEnabled: boolean;
 			loggedIn: boolean;
 		}
-		// interface PageData {}
+		interface PageData {
+			/** Title in the top app bar on the phone; without it the name of the section is shown */
+			title?: string;
+		}
 		// interface PageState {}
 		// interface Platform {}
 	}

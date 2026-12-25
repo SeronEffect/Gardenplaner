@@ -28,14 +28,14 @@
 	const selected = $derived(page.params.slug);
 </script>
 
-<div class="head">
-	<h1>Pflanzen</h1>
+<div class="head" class:desktop-only={selected}>
+	<h1 class="desktop-only">Pflanzen</h1>
 	<div class="filters">
 		<label class="visually-hidden" for="such">Suche</label>
 		<input id="such" type="search" placeholder="Name, lateinisch, Familie …" bind:value={query} />
 	</div>
 </div>
-<div class="chipbar">
+<div class="chipbar" class:desktop-only={selected}>
 	<Choice name="bedarf" label="Nährstoffbedarf" variant="chips" bind:value={feeding} options={[['', 'alle'], ...Object.entries(FEEDING)]} />
 	<Choice name="familie" label="Familie" variant="chips" bind:value={family} options={[['', 'alle'], ...families.map(([slug, name]): [string, string] => [slug, `${name} · ${count.get(slug)}`])]} />
 </div>

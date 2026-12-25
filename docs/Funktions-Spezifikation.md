@@ -21,6 +21,13 @@ Beschreibt nur, was der Nutzer sieht und tun kann. Keine Backend-Logik (DB, Serv
 - Aktiver Menüpunkt hervorgehoben. Noch nicht gebaute Phasen (Sensoren, P7) erscheinen ausgegraut mit Hinweis „Kommt in Phase 7“.
 - „Abmelden“-Button rechts (nur wenn Passwort aktiv).
 
+**Handy (bis 800 px Breite, Material 3)** – statt der Kopfzeile:
+- **Obere Leiste:** Seitentitel (z. B. „Heute · KW 19“, auf Unterseiten der Name von Beet, Reihe oder Pflanze mit Zurück-Pfeil) und **⋮-Menü** mit Übersicht · Saison · Saisonplanung · Einkaufsliste · Abmelden. Die Seite selbst zeigt keine zweite Überschrift.
+- **Untere Leiste:** Heute (Gartenmodus) · Kalender · Beete (Gartenplan) · Pflanzen · Tagebuch.
+- **Plus-Knopf:** Notiz (→ Heute) · Ernte eintragen (→ Tagebuch) · Eigene Aufgabe (→ Kalender); öffnet jeweils das vorhandene Formular.
+- Karte und Saison-Zeitachse nur zum Ansehen: Beet antippen öffnet das Beet, Balken öffnen nichts. Reihen und Beete lassen sich über ihre Formulare bearbeiten.
+- Feste Farben, immer dunkel. Der Ausdruck nutzt die Desktop-Ansicht.
+
 ### 1.2 Globale Hinweise (oben im Inhalt)
 - **Offline-Banner:** „Offline – du siehst den zuletzt geladenen Stand. Änderungen werden nicht gespeichert.“
 - **Kein Passwort gesetzt:** Warnung, dass jeder mit Zugriff die App nutzen kann (+ Hinweis auf `pnpm passwort`).
@@ -57,7 +64,7 @@ Beschreibt nur, was der Nutzer sieht und tun kann. Keine Backend-Logik (DB, Serv
 ## 4. Gartenmodus (`/garten`) – Handy im Beet
 Startseite der installierten App. Große, einfache Liste.
 
-- Kopf: „Garten · KW n“, Datum, Anzahl offen.
+- Kopf: „Garten · KW n“ (am Handy „Heute · KW n“ in der oberen Leiste), Datum, Anzahl offen.
 - Abschnitte (nur wenn befüllt): **Überfällig** · **Jetzt fällig** · **Später diese Woche** – jede Aufgabe mit Ort.
 - Bei Ernte-Aufgaben: aufklappbar **„Ernte eintragen“** – Menge + Einheit (kg / Stück / Bund) → „✓ Im Tagebuch gespeichert.“ (ohne Seitenwechsel).
 - **Notiz:** Textfeld (max. 1000 Zeichen), optional Beet → speichert ins Tagebuch.
@@ -69,7 +76,7 @@ Startseite der installierten App. Große, einfache Liste.
 
 ## 5. Saison (`/saison`) – Zeitachse
 - Kopf: „Saison JJJJ · Status“, Jahres-Reiter zum Umschalten, Button „Gartenplan“.
-- **Volle Saison-Zeitachse** (§12.1) je Beet und Reihe; Klick auf Balken → Reihe bearbeiten.
+- **Volle Saison-Zeitachse** (§12.1) je Beet und Reihe; Klick auf Balken → Reihe bearbeiten (nicht am Handy).
 - Seitenleiste:
   - **Überblick:** Anzahl Reihen, belegte Beete. Hinweis: Termine ändern sich im Reihenformular, nicht durch Ziehen.
   - **Lücken für Gründüngung** (nicht bei Historien-Saison): Beet, Vorkultur, frei ab, passende Gründüngung – oder „✓ Keine Lücken ≥ 6 Wochen“.
@@ -95,7 +102,7 @@ Darstellung:
 - Raster, 1 Kästchen = 1 m. Beete als Rechtecke mit Name, Richtungspfeil der Reihen, Gewächshaus farblich abgesetzt, gewähltes Beet hervorgehoben.
 - Pflanzungen als durchgehende Farbflächen je Pflanzenart, Name in der Fläche (bei senkrechten Beeten gedreht), Tooltip mit Zeitraum. Ohne eingetragene Länge reicht die Fläche bis zum Beetende, auch bei fester Pflanzenanzahl.
 
-Bedienung (nur Maus/Tastatur):
+Bedienung (nur Maus/Tastatur, nicht am Handy; dort größere Beschriftung und keine Werkzeuge):
 
 | Aktion | Maus | Tastatur |
 |---|---|---|
@@ -212,7 +219,7 @@ Regeln, die der Nutzer sieht:
 - Monatsachse, Linien für **heute** und **Frost-Anker ❄** (letzter/erster Frost).
 - Balken-Typen: Vorkultur · im Beet · Ernte · Gründüngung · Gründüngung möglich (Legende).
 - **Kompakt** (Übersicht): eine Zeile je Beet mit Status-Punkt, leer = „frei“.
-- **Voll** (Saison): Beet-Kopfzeile (verlinkt) + Zeile je Reihe (Art, ×Anzahl Sätze, cm-Lage); Balken klickbar → Reihe; nur lesend.
+- **Voll** (Saison): Beet-Kopfzeile (verlinkt) + Zeile je Reihe (Art, ×Anzahl Sätze, cm-Lage); Balken klickbar → Reihe (nicht am Handy); nur lesend.
 
 ### 12.2 YearStrip
 - 12 Monate in Halbmonats-Zellen, Zeilen je Kategorie: Fensterbank · Gewächshaus · Direktsaat · Auspflanzen · Ernte, farbig belegt.

@@ -50,6 +50,7 @@ export const load: PageServerLoad = async () => {
 	});
 
 	return {
+		title: `Übersicht · KW ${isoWeek(today).week}`,
 		today,
 		monday,
 		sunday,

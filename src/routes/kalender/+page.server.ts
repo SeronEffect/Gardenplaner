@@ -10,6 +10,7 @@ export const load: PageServerLoad = async ({ url }) => {
 	const sunday = addDaysIso(monday, 6);
 	const [tasks, beds] = await Promise.all([tasksBetween(monday, sunday), listBeds()]);
 	return {
+		title: `Kalender · KW ${isoWeek(monday).week}`,
 		today,
 		monday,
 		sunday,

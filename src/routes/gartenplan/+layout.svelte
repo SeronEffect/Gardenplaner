@@ -3,6 +3,7 @@
 	import { goto, invalidateAll } from '$app/navigation';
 	import { page } from '$app/state';
 	import GardenMap, { type RulerSpecies } from '#lib/components/GardenMap.svelte';
+	import { phone } from '#lib/phone.ts';
 	import { plantingWindow } from '#lib/rules/space.ts';
 	import SeasonSwitch from '#lib/components/SeasonSwitch.svelte';
 	import type { LayoutProps } from './$types';
@@ -89,8 +90,9 @@
 	<title>Gartenplan {year} – Gardenplaner</title>
 </svelte:head>
 
-<div class="head">
-	<h1>Gartenplan</h1>
+<!-- Phone: the row form alone, without season switch and map -->
+<div class="head" class:desktop-only={page.params.pid}>
+	<h1 class="desktop-only">Gartenplan</h1>
 	<SeasonSwitch seasons={data.seasons} {year} />
 	<form method="POST" action="/gartenplan?/neueSaison">
 		<button class="btn" type="submit">+ Saison {(data.seasons.at(-1)?.year ?? year) + 1}</button>
@@ -98,21 +100,22 @@
 </div>
 
 <div class="split">
-	<section class="mapcard" aria-label="Lageplan">
+	<section class="mapcard" class:desktop-only={page.params.pid} aria-label="Lageplan">
 		<div class="slider">
 			<label for="stand">Stand: <strong>{dateLabel}</strong></label>
 			<input id="stand" type="range" min="0" max={daysInYear - 1} bind:value={day} />
 			<span class="muted">{visibleRows.length} Reihe(n) belegt</span>
 		</div>
 		{#if !data.beds.length}
-			<p class="muted">Noch keine Beete – lege über „Beet zeichnen“ das erste an.</p>
+			<p class="muted">Noch keine Beete – lege am Rechner über „Beet zeichnen“ das erste an.</p>
 		{/if}
 		<GardenMap beds={data.beds} rows={visibleRows} {selectedId} hrefFor={(id) => `/gartenplan/beet/${id}${q}`}
-			{post}
+			post={phone.current ? undefined : post}
 			planned={data.plantings}
 			species={rulerSpecies}
 		/>
-		<p class="muted hint">Beet anklicken zum Bearbeiten, mit der Maus verschieben, an der grünen Ecke die Größe ändern. „Beet zeichnen“ (B) und ein Rechteck aufziehen legt ein neues Beet an. Für eine Reihe oben eine Pflanze wählen, im Beet auf den Startpunkt klicken und ziehen; Reihen lassen sich danach verschieben. Reihen zeigen, was am gewählten Tag im Beet steht.</p>
+		<p class="muted hint phone-only">1 Kästchen = 1 m. Beet antippen, um es zu öffnen. Zeichnen und Verschieben geht am Rechner.</p>
+		<p class="muted hint desktop-only">Beet anklicken zum Bearbeiten, mit der Maus verschieben, an der grünen Ecke die Größe ändern. „Beet zeichnen“ (B) und ein Rechteck aufziehen legt ein neues Beet an. Für eine Reihe oben eine Pflanze wählen, im Beet auf den Startpunkt klicken und ziehen; Reihen lassen sich danach verschieben. Reihen zeigen, was am gewählten Tag im Beet steht.</p>
 	</section>
 	<section class="panel">
 		{@render children()}
@@ -165,7 +168,7 @@
 	}
 	@media (max-width: 1000px) {
 		.split {
-			grid-template-columns: 1fr;
+			grid-template-columns: minmax(0, 1fr);
 		}
 	}
 </style>

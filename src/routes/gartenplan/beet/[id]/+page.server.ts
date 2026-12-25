@@ -33,7 +33,7 @@ export const load: PageServerLoad = async ({ params, parent }) => {
 		season && season.status !== 'HISTORY' && bed.type !== 'GREENHOUSE'
 			? greenManureSuggestions(bed, season.year, rows, options, frost)
 			: [];
-	return { bed, history, greenManure };
+	return { title: bed.name, bed, history, greenManure };
 };
 
 const back = (url: URL, id: number) => {
