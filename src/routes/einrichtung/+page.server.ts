@@ -6,7 +6,7 @@ import { MIN_PASSWORD_LENGTH, hashPassword, setSessionCookie } from '#lib/server
 import { db } from '#lib/server/db/index.ts';
 import * as t from '#lib/server/db/schema.ts';
 import { removePackSpecies } from '#lib/server/db/seed.ts';
-import { geocode, parseCoord, type Place } from '#lib/server/geocode.ts';
+import { readPlace } from '#lib/server/geocode.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ locals }) => {
@@ -25,19 +25,8 @@ export const actions: Actions = {
 		if (password.length < MIN_PASSWORD_LENGTH) return error(`Das Passwort braucht mindestens ${MIN_PASSWORD_LENGTH} Zeichen.`);
 		if (password !== get('password2')) return error('Die beiden Passwörter stimmen nicht überein.');
 
-		let place: Place | null;
-		const lat = parseCoord(values.lat, 90);
-		const lon = parseCoord(values.lon, 180);
-		if (lat !== null && lon !== null) place = { name: '', lat, lon };
-		else if (values.lat.trim() || values.lon.trim()) return error('Breite (−90 … 90) und Länge (−180 … 180) als Zahlen angeben.');
-		else if (values.ort.trim()) {
-			try {
-				place = await geocode(values.ort.trim());
-			} catch {
-				return error('Die Ortssuche ist gerade nicht erreichbar. Bitte Breite und Länge eintragen.');
-			}
-			if (!place) return error(`„${values.ort}“ nicht gefunden. Anders schreiben oder Breite und Länge eintragen.`);
-		} else return error('Bitte Ort oder Postleitzahl angeben (für Wetter und Frostwarnung).');
+		const place = await readPlace(values);
+		if ('error' in place) return error(place.error);
 
 		const hash = await hashPassword(password);
 		// Only while still unset: a second browser cannot overwrite a password chosen in the meantime

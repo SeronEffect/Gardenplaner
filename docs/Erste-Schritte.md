@@ -75,4 +75,5 @@ Benachrichtigungen brauchen HTTPS, siehe
 - **Saison** zeigt das ganze Jahr als Zeitachse, auch Lücken für Gründüngung.
 - **+ Saison** im Gartenplan legt das nächste Jahr an.
 - Eigene Pflanzen importieren: [Pflanzenformat.md](Pflanzenformat.md).
+- Umgezogen oder vertippt? Den Standort änderst du unten auf der **Übersicht** unter **Standort ändern**.
 - Passwort vergessen, Sicherung, Updates: [Selbst-hosten.md](Selbst-hosten.md).

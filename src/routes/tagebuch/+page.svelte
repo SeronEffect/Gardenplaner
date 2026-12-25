@@ -136,6 +136,7 @@
 	input,
 	textarea {
 		min-height: 40px;
+		min-width: 0;
 		border: 1px solid var(--line);
 		border-radius: 8px;
 		padding: 6px 10px;

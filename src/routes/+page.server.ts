@@ -1,4 +1,9 @@
+import { fail } from '@sveltejs/kit';
+import { eq } from 'drizzle-orm';
+import { db } from '#lib/server/db/index.ts';
+import * as t from '#lib/server/db/schema.ts';
 import { listBeds, pickSeason, plantingsInYear } from '#lib/server/garden.ts';
+import { readPlace } from '#lib/server/geocode.ts';
 import { getFrost } from '#lib/server/plants.ts';
 import { seasonTimeline } from '#lib/server/season-timeline.ts';
 import { taskActions } from '#lib/server/task-actions.ts';
@@ -63,4 +68,16 @@ export const load: PageServerLoad = async () => {
 	};
 };
 
-export const actions: Actions = taskActions;
+export const actions = {
+	...taskActions,
+	/** Location for weather and frost warning (first set in /einrichtung) */
+	standort: async ({ request }) => {
+		const f = await request.formData();
+		const get = (k: string) => String(f.get(k) ?? '');
+		const values = { ort: get('ort'), lat: get('lat'), lon: get('lon') };
+		const place = await readPlace(values);
+		if ('error' in place) return fail(400, { form: 'standort' as const, ...values, error: place.error });
+		await db.update(t.settings).set({ lat: place.lat, lon: place.lon }).where(eq(t.settings.id, 1));
+		return { form: 'standort' as const, saved: place.name || `${place.lat}, ${place.lon}` };
+	}
+} satisfies Actions;

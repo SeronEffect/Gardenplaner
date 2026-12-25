@@ -1,6 +1,8 @@
 <script lang="ts">
+	import { enhance } from '$app/forms';
 	import FrostBanner from '#lib/components/FrostBanner.svelte';
 	import ManualTaskForm from '#lib/components/ManualTaskForm.svelte';
+	import PlaceFields from '#lib/components/PlaceFields.svelte';
 	import SeasonTimeline from '#lib/components/SeasonTimeline.svelte';
 	import TaskItem from '#lib/components/TaskItem.svelte';
 	import { BED_TYPE, SEASON_STATUS, formatIsoDate, formatMetres, formatWeekRange, taskPlace } from '#lib/i18n/de.ts';
@@ -117,6 +119,17 @@
 		<details class="card" open={form?.form === 'neu'}>
 			<summary>+ Eigene Aufgabe</summary>
 			<ManualTaskForm beds={data.beds} defaultDate={data.today} errors={form?.form === 'neu' ? form.errors : []} />
+		</details>
+
+		<details class="card" open={form?.form === 'standort'}>
+			<summary>Standort ändern</summary>
+			<form method="POST" action="?/standort" use:enhance class="place">
+				<p class="muted">Für Wetter und Frostwarnung.</p>
+				<PlaceFields values={form?.form === 'standort' && 'error' in form ? form : null} />
+				{#if form?.form === 'standort' && 'error' in form}<p class="err" role="alert">{form.error}</p>{/if}
+				{#if form?.form === 'standort' && 'saved' in form}<p class="ok" role="status">✓ Standort gespeichert: {form.saved}</p>{/if}
+				<button class="btn primary" type="submit">Standort speichern</button>
+			</form>
 		</details>
 	</div>
 </div>
@@ -278,6 +291,17 @@
 	}
 	p {
 		margin: 4px 0;
+	}
+	.place {
+		display: grid;
+		gap: 8px;
+		margin-top: 8px;
+	}
+	.err {
+		color: var(--bad-ink);
+	}
+	.ok {
+		color: var(--good-ink);
 	}
 	summary {
 		cursor: pointer;

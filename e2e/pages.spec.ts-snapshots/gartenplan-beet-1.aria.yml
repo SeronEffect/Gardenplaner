@@ -119,7 +119,7 @@
   - paragraph: Position bitte prüfen.
   - heading /Reihen \d+/ [level=3]
   - paragraph: /In \d+ ist hier noch nichts geplant\./
-  - paragraph: "Neue Reihen legst du auf der Karte an: Pflanze in der Palette anklicken und im Beet aufziehen oder direkt aufs Beet ziehen. Zum Ändern (Daten, Status, Satzfolge) eine Reihe anklicken."
+  - paragraph: "Neue Reihen legst du auf der Karte an: Pflanze in der Palette anklicken und im Beet aufziehen oder direkt aufs Beet ziehen. Zum Ändern (Daten, Status, Satzfolge) bei der Reihe „Bearbeiten“ wählen."
   - heading "Historie" [level=3]
-  - paragraph: /Noch keine Einträge\. Trage hier ein, was \d+ im Beet stand – das ist die Grundlage für die Fruchtfolge\./
+  - paragraph: Noch keine Einträge. Wechsle oben zum Vorjahr und setze auf der Karte, was im Beet stand – das ist die Grundlage für die Fruchtfolge.
   - group: Beet bearbeiten

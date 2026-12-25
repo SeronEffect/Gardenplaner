@@ -22,3 +22,18 @@ export function parseCoord(raw: string, max: number): number | null {
 	const n = Number(raw.trim().replace(',', '.'));
 	return raw.trim() && Number.isFinite(n) && Math.abs(n) <= max ? n : null;
 }
+
+/** Reads the fields of PlaceFields.svelte; coordinates win over the place name. */
+export async function readPlace(v: { ort: string; lat: string; lon: string }): Promise<Place | { error: string }> {
+	const lat = parseCoord(v.lat, 90);
+	const lon = parseCoord(v.lon, 180);
+	if (lat !== null && lon !== null) return { name: '', lat, lon };
+	if (v.lat.trim() || v.lon.trim()) return { error: 'Breite (−90 … 90) und Länge (−180 … 180) als Zahlen angeben.' };
+	const ort = v.ort.trim();
+	if (!ort) return { error: 'Bitte Ort oder Postleitzahl angeben (für Wetter und Frostwarnung).' };
+	try {
+		return (await geocode(ort)) ?? { error: `„${ort}“ nicht gefunden. Anders schreiben oder Breite und Länge eintragen.` };
+	} catch {
+		return { error: 'Die Ortssuche ist gerade nicht erreichbar. Bitte Breite und Länge eintragen.' };
+	}
+}

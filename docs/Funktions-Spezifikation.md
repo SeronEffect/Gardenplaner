@@ -50,6 +50,7 @@ Beschreibt nur, was der Nutzer sieht und tun kann. Keine Backend-Logik (DB, Serv
 | Erntereif | Ernte-Aufgaben, die bereits fällig sind, mit Ort |
 | Nächste Woche | Bis zu 8 Aufgabentitel der Folgewoche |
 | + Eigene Aufgabe | Aufklappbares Formular (§12.5) |
+| Standort ändern | Aufklappbar: Ort/PLZ oder Koordinaten für Wetter und Frostwarnung |
 
 ---
 
