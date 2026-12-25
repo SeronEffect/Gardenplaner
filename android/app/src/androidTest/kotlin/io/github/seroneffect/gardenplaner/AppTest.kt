@@ -1,6 +1,7 @@
 package io.github.seroneffect.gardenplaner
 
 import android.content.Intent
+import android.net.ConnectivityManager
 import android.webkit.CookieManager
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -31,7 +32,8 @@ class AppTest {
         val found = device.wait(Until.findObject(what), 30_000)
         if (found == null) {
             val out = java.io.ByteArrayOutputStream().also(device::dumpWindowHierarchy)
-            throw AssertionError("nicht gefunden: $what\n$out")
+            val texts = Regex("(?:text|content-desc)=\"([^\"]+)\"").findAll(out.toString()).map { it.groupValues[1] }.distinct()
+            throw AssertionError("nicht gefunden: $what, auf dem Bildschirm: ${texts.joinToString(" | ")}")
         }
         return found
     }
@@ -40,10 +42,15 @@ class AppTest {
         Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK),
     )
 
+    /** Airplane mode, and wait until it has taken effect */
     private fun network(on: Boolean) {
-        val word = if (on) "enable" else "disable"
-        device.executeShellCommand("svc wifi $word")
-        device.executeShellCommand("svc data $word")
+        device.executeShellCommand("cmd connectivity airplane-mode ${if (on) "disable" else "enable"}")
+        val manager = context.getSystemService(ConnectivityManager::class.java)
+        val end = System.currentTimeMillis() + 60_000
+        while ((manager.activeNetwork != null) != on) {
+            check(System.currentTimeMillis() < end) { "Netz ist nicht ${if (on) "an" else "aus"}" }
+            Thread.sleep(200)
+        }
     }
 
     @Before fun fresh() {
