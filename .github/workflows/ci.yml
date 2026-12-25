@@ -175,7 +175,12 @@ jobs:
           done
           printf '%s\n%s\n' "$E2E_PASSWORD" "$E2E_PASSWORD" | docker compose exec -T app reset-password
       - name: Start emulator
+        timeout-minutes: 8
         run: |
+          # avdmanager and emulator look in different folders on the GitHub runner
+          echo "ANDROID_AVD_HOME=$RUNNER_TEMP/avd" >> "$GITHUB_ENV"
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
           sudo chmod 666 /dev/kvm
           sdk="$ANDROID_HOME/cmdline-tools/latest/bin"
           image='system-images;android-35;google_apis;x86_64'
@@ -185,11 +190,12 @@ jobs:
           timeout 300 "$ANDROID_HOME/platform-tools/adb" wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 1; done' || { cat emulator.log; exit 1; }
       - name: App test in the emulator
         working-directory: android
+        timeout-minutes: 10
         run: ./gradlew --console=plain connectedDebugAndroidTest
       - name: Test report and logs
         if: failure()
         run: |
-          "$ANDROID_HOME/platform-tools/adb" logcat -d | grep -iE 'gardenplaner|chromium|AndroidRuntime|TestRunner' | tail -200 || true
+          timeout 30 "$ANDROID_HOME/platform-tools/adb" logcat -d | grep -iE 'gardenplaner|chromium|AndroidRuntime|TestRunner' | tail -200 || true
           docker compose logs app || true
       - uses: actions/upload-artifact@v7
         if: failure()

@@ -22,7 +22,7 @@
 
 <svelte:head><title>Gekoppelte Geräte – Gardenplaner</title></svelte:head>
 
-<h1>Gekoppelte Geräte</h1>
+<h1 class="desktop-only">Gekoppelte Geräte</h1>
 
 <section class="card" aria-labelledby="d-new">
 	<h2 id="d-new">Handy koppeln</h2>

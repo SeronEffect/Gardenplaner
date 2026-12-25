@@ -88,6 +88,7 @@ class AppTest {
         // Back online by itself
         network(true)
         device.wait(Until.gone(By.textStartsWith("Server nicht erreichbar")), 60_000)
+        find(By.text("Weitere Seiten").clazz("android.widget.Button")).click()
         find(By.text("Abmelden")).click()
         find(By.text("Dieses Gerät ist nicht mehr gekoppelt."))
         assertNull(store.token)
