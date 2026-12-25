@@ -195,7 +195,7 @@ jobs:
       - name: Test report and logs
         if: failure()
         run: |
-          timeout 30 "$ANDROID_HOME/platform-tools/adb" logcat -d | grep -iE 'gardenplaner|chromium|AndroidRuntime|TestRunner' | tail -200 || true
+          timeout 30 "$ANDROID_HOME/platform-tools/adb" logcat -d | grep -E 'TestRunner|AndroidRuntime|CONSOLE|cr_AwContents' | tail -200 || true
           docker compose logs app || true
       - uses: actions/upload-artifact@v7
         if: failure()

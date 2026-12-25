@@ -3,19 +3,26 @@ package io.github.seroneffect.gardenplaner
 import android.content.Intent
 import android.net.ConnectivityManager
 import android.webkit.CookieManager
+import android.webkit.WebView
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry
+import androidx.test.runner.lifecycle.Stage
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.BySelector
 import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.UiObject2
 import androidx.test.uiautomator.Until
+import org.json.JSONObject
 import org.junit.After
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 
 /**
  * The app against a real server on the computer that runs the emulator (10.0.2.2:3000, plain http like in a
@@ -60,16 +67,51 @@ class AppTest {
 
     @After fun online() = network(true)
 
+    /** Runs [script] in the web interface; "null" if the app does not show it right now */
+    private fun js(script: String): String {
+        var result = "null"
+        val done = CountDownLatch(1)
+        instrumentation.runOnMainSync {
+            val app = ActivityLifecycleMonitorRegistry.getInstance().getActivitiesInStage(Stage.RESUMED).filterIsInstance<MainActivity>().firstOrNull()
+            app?.findViewById<WebView>(R.id.web)?.evaluateJavascript(script) { result = it; done.countDown() } ?: done.countDown()
+        }
+        done.await(5, TimeUnit.SECONDS)
+        return result
+    }
+
+    private fun waitForWeb(what: String, script: String) {
+        val end = System.currentTimeMillis() + 30_000
+        while (js(script) != "true") {
+            if (System.currentTimeMillis() > end) {
+                throw AssertionError("nicht gefunden: $what, Seite: " + js("location.href + ' ' + document.readyState + ' ' + document.body.innerText.slice(0, 500)"))
+            }
+            Thread.sleep(200)
+        }
+    }
+
+    private fun findWeb(text: String) = waitForWeb(text, "document.body.innerText.includes(${JSONObject.quote(text)})")
+
+    private fun clickWeb(label: String) = waitForWeb(
+        label,
+        """(() => {
+            const el = [...document.querySelectorAll('a, button')].find((e) =>
+                e.checkVisibility() && (e.innerText.trim() === ${JSONObject.quote(label)} || e.ariaLabel === ${JSONObject.quote(label)}));
+            el?.click();
+            return !!el;
+        })()""",
+    )
+
     @Test fun pairReadOfflineAndLogOut() {
         launch()
         find(By.clazz("android.widget.EditText")).text = "10.0.2.2:3000"
         find(By.text("Verbinden")).click()
 
         // Web login once, then the app has its own token
-        find(By.text("Passwort"))
-        find(By.clazz("android.widget.EditText")).text = InstrumentationRegistry.getArguments().getString("password", "e2e-passwort-123")
-        find(By.text("Anmelden").clazz("android.widget.Button")).click()
-        find(By.textContains("KW 19"))
+        findWeb("Passwort")
+        val password = InstrumentationRegistry.getArguments().getString("password", "e2e-passwort-123")
+        js("document.querySelector('#pw').value = ${JSONObject.quote(password)}")
+        clickWeb("Anmelden")
+        findWeb("KW 19")
         val end = System.currentTimeMillis() + 20_000
         while (store.token == null && System.currentTimeMillis() < end) Thread.sleep(200)
         assertNotNull("App-Token gespeichert", store.token)
@@ -77,26 +119,27 @@ class AppTest {
         // Without the session cookie: the token logs in again
         instrumentation.runOnMainSync { CookieManager.getInstance().removeAllCookies(null) }
         launch()
-        find(By.textContains("KW 19"))
+        findWeb("KW 19")
 
         // Opened by the web interface's own navigation, then readable without a connection
-        find(By.text("Kalender")).click()
-        find(By.textContains("Eigene Aufgabe"))
+        Thread.sleep(2_000) // its scripts are running
+        clickWeb("Kalender")
+        findWeb("Eigene Aufgabe")
         Thread.sleep(2_000) // stored in the background
         network(false)
         launch()
         find(By.textStartsWith("Server nicht erreichbar"))
-        find(By.textContains("KW 19"))
-        find(By.text("Kalender")).click()
-        find(By.textContains("Eigene Aufgabe"))
-        find(By.text("Tagebuch")).click()
-        find(By.textStartsWith("Diese Seite war noch nicht gespeichert"))
+        findWeb("KW 19")
+        clickWeb("Kalender")
+        findWeb("Eigene Aufgabe")
+        clickWeb("Tagebuch")
+        findWeb("Diese Seite war noch nicht gespeichert")
 
         // Back online by itself
         network(true)
-        device.wait(Until.gone(By.textStartsWith("Server nicht erreichbar")), 60_000)
-        find(By.text("Weitere Seiten").clazz("android.widget.Button")).click()
-        find(By.text("Abmelden")).click()
+        assertTrue("wieder online", device.wait(Until.gone(By.textStartsWith("Server nicht erreichbar")), 60_000))
+        clickWeb("Weitere Seiten")
+        clickWeb("Abmelden")
         find(By.text("Dieses Gerät ist nicht mehr gekoppelt."))
         assertNull(store.token)
     }
