@@ -138,6 +138,7 @@ class AppTest {
         // Back online by itself
         network(true)
         assertTrue("wieder online", device.wait(Until.gone(By.textStartsWith("Server nicht erreichbar")), 60_000))
+        findWeb("Noch keine Ernte eingetragen") // the page that was missing before
         clickWeb("Weitere Seiten")
         clickWeb("Abmelden")
         find(By.text("Dieses Gerät ist nicht mehr gekoppelt."))

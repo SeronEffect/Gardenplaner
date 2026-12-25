@@ -56,6 +56,8 @@ class MainActivity : ComponentActivity() {
     private var renewedAt = 0L
     /** Last page loaded as a whole (not by the web interface's own navigation) */
     private var loadedPage: String? = null
+    /** Page to open again after an interruption; web.url is a data: address while "not stored" is shown */
+    private lateinit var page: String
     private var fileCallback: ValueCallback<Array<Uri>>? = null
 
     private val filePicker = registerForActivityResult(StartActivityForResult()) {
@@ -87,7 +89,8 @@ class MainActivity : ComponentActivity() {
         web.webViewClient = Client()
         web.webChromeClient = Chrome()
         onBackPressedDispatcher.addCallback(this) { if (web.canGoBack()) web.goBack() else finish() }
-        connect(origin + START)
+        page = origin + START
+        connect()
     }
 
     override fun onStart() {
@@ -107,7 +110,7 @@ class MainActivity : ComponentActivity() {
     }
 
     /** Checks the server, renews the session and opens [url] (default: the page on screen) */
-    private fun connect(url: String = web.url ?: (origin + START)) {
+    private fun connect(url: String = page) {
         if (connecting) return
         connecting = true
         thread {
@@ -228,6 +231,7 @@ class MainActivity : ComponentActivity() {
         }
 
         override fun doUpdateVisitedHistory(view: WebView, url: String, isReload: Boolean) {
+            if (isOwn(url)) page = url
             // Opened by the web interface's own navigation, so only its data was loaded: store the page itself for
             // offline too (with https the service worker stores the data)
             if (offline || url == loadedPage || !isOwn(url)) return
@@ -241,6 +245,7 @@ class MainActivity : ComponentActivity() {
             if (error.errorCode !in CONNECTION_ERRORS) return
             // Not stored either
             if (offline && request.isForMainFrame) {
+                page = url
                 view.loadDataWithBaseURL(url, getString(R.string.not_stored_html), "text/html", "utf-8", url)
             } else {
                 goOffline(pageUrl(url))
