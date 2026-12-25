@@ -41,7 +41,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginVertical="12dp"
-            android:text="@string/scan" />
+            android:text="@string/scan"
+            android:textAllCaps="false" />
 
         <TextView
             android:layout_width="match_parent"
@@ -64,6 +65,7 @@
             android:id="@+id/connect"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/connect" />
+            android:text="@string/connect"
+            android:textAllCaps="false" />
     </LinearLayout>
 </ScrollView>
