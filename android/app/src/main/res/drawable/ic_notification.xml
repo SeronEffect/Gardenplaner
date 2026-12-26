@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Seedling; Android uses only the shape -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M11,21V13C6.5,13 3,10 3,5C8,5 11,7.5 12,11C12.8,8 15.5,6 21,6C21,11 17.5,14.5 13,14.5V21Z" />
+</vector>

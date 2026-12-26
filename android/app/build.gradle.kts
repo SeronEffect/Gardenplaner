@@ -1,4 +1,7 @@
-plugins { id("com.android.application") }
+plugins {
+    id("com.android.application")
+    id("org.jetbrains.kotlin.plugin.compose")
+}
 
 // Release: tag v1.2.3 or v1.2.3-rc4 (.github/workflows/release.yml). Android only installs updates with a higher versionCode;
 // a final version counts as "rc 99", so it is newer than its release candidates.
@@ -46,8 +49,11 @@ android {
 dependencies {
     implementation("androidx.activity:activity-ktx:1.13.1")
     implementation("androidx.core:core-ktx:1.20.0")
+    implementation("androidx.glance:glance-appwidget:1.2.0")
+    implementation("androidx.work:work-runtime:2.12.0")
     implementation("com.journeyapps:zxing-android-embedded:4.3.0")
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20250517") // Android's own is only a stub in unit tests
     androidTestImplementation("androidx.test.ext:junit:1.3.0")
     androidTestImplementation("androidx.test:runner:1.7.0")
     androidTestImplementation("androidx.test.uiautomator:uiautomator:2.4.1")

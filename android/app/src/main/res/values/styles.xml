@@ -5,6 +5,9 @@
     <color name="notice">#142030</color>
     <color name="ink">#E6EDE7</color>
     <color name="accent">#B5E853</color>
+    <color name="muted">#9AA79E</color>
+    <color name="frost">#9AC8F5</color>
+    <color name="overdue">#F5C89A</color>
 
     <style name="App" parent="android:Theme.Material.NoActionBar">
         <item name="android:colorAccent">@color/accent</item>

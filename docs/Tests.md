@@ -3,11 +3,11 @@
 | Stufe | Wo | Befehl | Braucht | In CI |
 |---|---|---|---|---|
 | Unit | `src/**/*.test.ts` (Regeln, reine Funktionen) | `pnpm test` | nichts | Tests, type check, build |
-| Integration | `src/**/*.int.test.ts` (Server-Code gegen echtes Postgres: Reihen/Aufgaben, Fruchtfolge, Einkaufsliste, Frostwarnung, Push) | `pnpm test:int` | `TEST_DATABASE_URL` (wird geleert!) | Tests, type check, build |
+| Integration | `src/**/*.int.test.ts` (Server-Code gegen echtes Postgres: Reihen/Aufgaben, Fruchtfolge, Einkaufsliste, Frostwarnung, Push, Daten für die Android-App) | `pnpm test:int` | `TEST_DATABASE_URL` (wird geleert!) | Tests, type check, build |
 | Migrationen | `src/lib/server/db/migrations.int.test.ts` | `pnpm test:int` | wie oben | Tests, type check, build |
 | Schema-Drift | `pnpm db:generate` darf nichts erzeugen | – | – | Tests, type check, build |
 | E2E | `e2e/` (Playwright gegen Compose-Stack, axe, Aria-Snapshots) | `pnpm e2e` | laufender Stack, siehe `e2e/README.md` | Docker build + start |
-| Android | `android/app/src/test` (Adressregeln), `androidTest` (App im Emulator gegen den Compose-Stack) | siehe [Android-App.md](Android-App.md#für-entwickler) | JDK 21, Android-SDK | Android app |
+| Android | `android/app/src/test` (Adressregeln, „Heute fällig“), `androidTest` (App im Emulator gegen den Compose-Stack) | siehe [Android-App.md](Android-App.md#für-entwickler) | JDK 21, Android-SDK | Android app |
 
 ## Integrationstests lokal
 

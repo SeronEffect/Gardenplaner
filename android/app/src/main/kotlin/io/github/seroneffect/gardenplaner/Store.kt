@@ -7,12 +7,16 @@ import android.util.Base64
 import androidx.core.content.edit
 import java.security.GeneralSecurityException
 import java.security.KeyStore
+import java.time.LocalDateTime
 import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
-/** Server address and app token; the token is encrypted with a key that never leaves the Android keystore. */
+/** Why "Heute fällig" is no longer fetched; the next good answer ends it */
+enum class Problem { REVOKED, APP_TOO_OLD }
+
+/** Server address, app token and the last "Heute fällig"; the token is encrypted with a key that never leaves the Android keystore. */
 class Store(context: Context) {
     private val prefs = context.getSharedPreferences("server", Context.MODE_PRIVATE)
 
@@ -31,7 +35,25 @@ class Store(context: Context) {
             }
         }
 
+    val today: Today? get() = prefs.getString("today", null)?.let(::Today)
+
+    val problem: Problem? get() = prefs.getString("problem", null)?.let(Problem::valueOf)
+
+    fun save(today: Today) = prefs.edit { putString("today", today.json).remove("problem") }
+
+    fun save(problem: Problem) = prefs.edit { putString("problem", problem.name) }
+
+    /** True once per day and [kind] */
+    fun firstToday(kind: String, now: LocalDateTime): Boolean {
+        val day = now.toLocalDate().toString()
+        if (prefs.getString("notified-$kind", null) == day) return false
+        prefs.edit { putString("notified-$kind", day) }
+        return true
+    }
+
+    /** Pairing; whatever was stored about another garden goes */
     fun save(origin: String, token: String?) = prefs.edit {
+        remove("today").remove("problem")
         putString("origin", origin)
         if (token == null) remove("token") else putString("token", encrypt(token))
     }
