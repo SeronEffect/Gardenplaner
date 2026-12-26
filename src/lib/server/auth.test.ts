@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { LoginThrottle, createSession, hashPassword, isPublicPath, verifyPassword, verifySession } from './auth.ts';
+import { LoginThrottle, createSession, hashPassword, isPublicPath, sessionDevice, verifyPassword, verifySession } from './auth.ts';
 
 describe('password hashing', () => {
 	it('verifies the right password and rejects others', async () => {
@@ -34,6 +34,15 @@ describe('session cookie', () => {
 		expect(verifySession('', 'hash-1', now)).toBe(false);
 		expect(verifySession(undefined, 'hash-1', now)).toBe(false);
 	});
+
+	it('of a paired phone names the phone and cannot be moved to another one', () => {
+		const token = createSession('hash-1', now, 7);
+		expect(verifySession(token, 'hash-1', now)).toBe(true);
+		expect(sessionDevice(token)).toBe(7);
+		expect(verifySession(token.replace(/7$/, '8'), 'hash-1', now)).toBe(false);
+		expect(verifySession(token.replace(/\.7$/, ''), 'hash-1', now)).toBe(false);
+		expect(sessionDevice(createSession('hash-1', now))).toBeNull();
+	});
 });
 
 describe('LoginThrottle', () => {
@@ -52,9 +61,9 @@ describe('LoginThrottle', () => {
 
 describe('isPublicPath', () => {
 	it('lets the login page and app shell files through', () => {
-		for (const p of ['/anmelden', '/einrichtung', '/manifest.webmanifest', '/service-worker.js', '/favicon.png', '/icons/icon-192.png', '/_app/immutable/x.js', '/robots.txt']) {
+		for (const p of ['/anmelden', '/einrichtung', '/manifest.webmanifest', '/service-worker.js', '/favicon.png', '/icons/icon-192.png', '/_app/immutable/x.js', '/robots.txt', '/api/version', '/api/koppeln']) {
 			expect(isPublicPath(p), p).toBe(true);
 		}
-		for (const p of ['/', '/garten', '/tagebuch', '/anmelden-x', '/gartenplan/beet/1']) expect(isPublicPath(p), p).toBe(false);
+		for (const p of ['/', '/garten', '/tagebuch', '/anmelden-x', '/api/push', '/api/sitzung', '/geraete', '/gartenplan/beet/1']) expect(isPublicPath(p), p).toBe(false);
 	});
 });

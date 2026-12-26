@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark only, colours of the web interface (src/app.css) -->
+    <color name="background">#0F1411</color>
+    <color name="notice">#142030</color>
+    <color name="ink">#E6EDE7</color>
+    <color name="accent">#B5E853</color>
+
+    <style name="App" parent="android:Theme.Material.NoActionBar">
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:windowBackground">@color/background</item>
+    </style>
+</resources>

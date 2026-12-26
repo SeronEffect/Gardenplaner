@@ -10,6 +10,8 @@ declare global {
 			/** A password is set (spec §4.10) */
 			authEnabled: boolean;
 			loggedIn: boolean;
+			/** Paired phone behind this request (app token or its session), else null */
+			deviceId: number | null;
 		}
 		interface PageData {
 			/** Title in the top app bar on the phone; without it the name of the section is shown */

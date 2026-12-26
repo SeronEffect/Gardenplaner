@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Gardenplaner</string>
+    <string name="setup_title">Mit deinem Gardenplaner verbinden</string>
+    <string name="setup_scan">Öffne Gardenplaner am Rechner und wähle auf der Übersicht „Android-App koppeln“. Dann hier den QR-Code scannen.</string>
+    <string name="scan">QR-Code scannen</string>
+    <string name="scan_hint">QR-Code am Rechner anvisieren</string>
+    <string name="setup_manual">Oder die Adresse eingeben und mit dem Passwort anmelden:</string>
+    <string name="address_label">Adresse, z. B. 192.168.178.20:3000</string>
+    <string name="connect">Verbinden</string>
+    <string name="connecting">Verbinde …</string>
+    <string name="not_our_code">Das ist kein QR-Code von Gardenplaner.</string>
+    <string name="address_invalid">Das ist keine gültige Adresse. Beispiel: 192.168.178.20:3000</string>
+    <string name="address_needs_https">Über das Internet nur mit https://. Ohne Verschlüsselung geht es nur im Heimnetz oder über Tailscale.</string>
+    <string name="code_expired">Der QR-Code ist abgelaufen oder schon benutzt. Bitte am Rechner einen neuen anzeigen.</string>
+    <string name="server_not_set_up">Der Server ist noch nicht eingerichtet. Bitte zuerst im Browser einrichten.</string>
+    <string name="no_gardenplaner">Unter %1$s antwortet kein Gardenplaner. Bitte Adresse und Version des Servers prüfen.</string>
+    <string name="unreachable">%1$s ist nicht erreichbar. Ist das Handy im selben Netz wie der Server?</string>
+    <string name="unpaired">Dieses Gerät ist nicht mehr gekoppelt.</string>
+    <string name="offline">Server nicht erreichbar. Du siehst den zuletzt geladenen Stand. Antippen: erneut versuchen</string>
+    <string name="update_app">Der Server ist neuer als diese App. Antippen: App aktualisieren</string>
+    <string name="update_server">Diese App ist neuer als der Server. Bitte den Server aktualisieren.</string>
+    <string name="app_too_old">Diese App ist zu alt für deinen Server. Bitte aktualisieren.</string>
+    <string name="open_releases">Zum Download</string>
+    <string name="not_stored_html"><![CDATA[<!doctype html><html lang=de><meta name=viewport content=width=device-width,initial-scale=1><title>Offline</title><body style=font-family:sans-serif;padding:24px;background:#0f1411;color:#e6ede7><h1>Offline</h1><p>Diese Seite war noch nicht gespeichert. Öffne sie einmal mit Verbindung, dann ist sie auch offline lesbar.</p><p><a href=/garten style=color:#b5e853>Zu den Aufgaben</a></p>]]></string>
+</resources>

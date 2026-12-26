@@ -60,7 +60,8 @@ docker compose start app
 docker compose exec app reset-password
 ```
 
-Fragt zweimal nach dem neuen Passwort. Alle angemeldeten Geräte werden abgemeldet.
+Fragt zweimal nach dem neuen Passwort. Alle angemeldeten Geräte werden abgemeldet, Handys mit der Android-App müssen neu
+gekoppelt werden ([Android-App.md](Android-App.md)).
 
 ## Zugriff von unterwegs und HTTPS
 
