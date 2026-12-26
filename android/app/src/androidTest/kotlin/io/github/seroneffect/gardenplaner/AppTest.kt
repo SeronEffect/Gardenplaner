@@ -134,18 +134,20 @@ class AppTest {
         while (store.token == null && System.currentTimeMillis() < end) Thread.sleep(200)
         assertNotNull("App-Token gespeichert", store.token)
 
-        // Without the session cookie: the token logs in again
-        instrumentation.runOnMainSync { CookieManager.getInstance().removeAllCookies(null) }
-        launch()
-        findWeb("KW 19")
-
-        // Widget and notifications: one task that is open today and ends tomorrow
+        // For widget and notifications: one task that is open today and ends tomorrow
         js(
             """fetch('/kalender?/neu', { method: 'POST', headers: { 'x-sveltekit-action': 'true' }, body:
                 new URLSearchParams({ title: 'Schnecken absammeln', dueStart: '2027-05-12', dueEnd: '2027-05-13' }) })
                 .then(() => { window.taskSaved = true })""",
         )
         waitForWeb("Aufgabe gespeichert", "window.taskSaved === true")
+
+        // Without the session cookie: the token logs in again
+        instrumentation.runOnMainSync { CookieManager.getInstance().removeAllCookies(null) }
+        launch()
+        findWeb("KW 19")
+
+        // Widget
         runBlocking { Reminders.refresh(context, LocalDateTime.now()) }
         assertEquals(1, store.today?.due(LocalDateTime.now())?.size)
         runBlocking { GlanceAppWidgetManager(context).requestPinGlanceAppWidget(TodayWidget.Receiver::class.java) }
