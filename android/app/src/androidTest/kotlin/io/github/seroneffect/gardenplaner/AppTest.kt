@@ -178,13 +178,14 @@ class AppTest {
         val manager = context.getSystemService(NotificationManager::class.java)
         manager.cancelAll()
         runBlocking { Reminders.refresh(context, tomorrow) }
-        assertEquals(listOf("1 Aufgabe heute (1 letzter Tag)"), notifications())
         device.openNotification()
         find(By.text("1 Aufgabe heute (1 letzter Tag)"))
+        assertEquals(listOf("1 Aufgabe heute (1 letzter Tag)"), notifications())
         screenshot("meldung")
         device.pressBack()
         manager.cancelAll()
         runBlocking { Reminders.refresh(context, tomorrow.plusHours(1)) }
+        Thread.sleep(1_000) // Android posts in the background
         assertEquals(emptyList<String>(), notifications())
 
         // Back online by itself
