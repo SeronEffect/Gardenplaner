@@ -7,7 +7,7 @@ import java.net.HttpURLConnection
 import java.net.URL
 
 /** Interface version this app was built for, see src/lib/api-level.ts */
-const val API_LEVEL = 1
+const val API_LEVEL = 2
 
 class HttpStatusException(val status: Int) : IOException("HTTP $status")
 
@@ -35,6 +35,9 @@ class Server(private val origin: String) {
     /** Session cookies for the app token; [HttpStatusException] 401 = revoked */
     fun session(token: String): List<String> =
         request("POST", "/api/sitzung", "{}", mapOf("Authorization" to "Bearer $token")).cookies
+
+    /** "Heute fällig" for [Today.received]; [HttpStatusException] 401 = revoked */
+    fun today(token: String): String = request("GET", "/api/heute", headers = mapOf("Authorization" to "Bearer $token")).body
 
     private class Answer(val body: String, val cookies: List<String>)
 

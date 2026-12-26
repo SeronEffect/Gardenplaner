@@ -34,10 +34,13 @@ test('Handy per QR-Code koppeln, benutzen und widerrufen', async ({ page, baseUR
 	const later = await anon(baseURL, { authorization: `Bearer ${token}` });
 	expect((await later.post('/api/sitzung', { data: {} })).status()).toBe(204);
 	expect(await garten(later)).toBe(200);
+	// Data for widget and notifications
+	expect(await (await later.get('/api/heute')).json()).toMatchObject({ apiLevel: 2, today: '2027-05-12', tasks: [], frost: [] });
 
 	await page.getByRole('button', { name: 'Pixel widerrufen' }).click();
 	await expect(page.getByText('Noch kein Gerät gekoppelt.')).toBeVisible();
 	expect((await later.post('/api/sitzung', { data: {} })).status()).toBe(401);
+	expect((await later.get('/api/heute')).status()).toBe(401);
 	expect(await garten(phone)).toBe(303); // its running session ends too
 });
 
@@ -52,7 +55,7 @@ test('Koppeln nach normaler Anmeldung; Abmelden entkoppelt', async ({ request, b
 
 test('ohne Anmeldung: Version ja, Koppeln und Geräte nein', async ({ baseURL }) => {
 	const c = await anon(baseURL);
-	expect(await (await c.get('/api/version')).json()).toEqual({ app: 'gardenplaner', apiLevel: 1, minAppLevel: 1 });
+	expect(await (await c.get('/api/version')).json()).toEqual({ app: 'gardenplaner', apiLevel: 2, minAppLevel: 1 });
 	expect((await c.post('/api/koppeln', { data: { name: 'Fremd' } })).status()).toBe(403);
 	expect((await c.get('/geraete', { maxRedirects: 0 })).status()).toBe(303);
 	// App tokens only open /api, pages need the session

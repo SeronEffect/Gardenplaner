@@ -1,7 +1,7 @@
 # Android-App
 
-Die App ist eine schlanke Hülle um die Weboberfläche deiner eigenen Instanz (Android 8 oder neuer). Neu ist nur der
-Bildschirm zum Verbinden.
+Die App ist eine schlanke Hülle um die Weboberfläche deiner eigenen Instanz (Android 8 oder neuer). Dazu kommen
+der Bildschirm zum Verbinden, ein Widget und Benachrichtigungen.
 
 ## Verbinden
 
@@ -27,6 +27,27 @@ Dieselbe Seite listet alle gekoppelten Handys. **Widerrufen** sperrt ein Gerät 
 Seiten, die du schon geöffnet hast, bleiben ohne Verbindung lesbar. Oben steht dann ein Hinweis. Änderungen werden
 offline nicht gespeichert.
 
+## Widget „Heute fällig“
+
+Lange auf den Startbildschirm drücken, **Widgets** wählen und **Gardenplaner** suchen. Das Widget zeigt, wie viele
+Aufgaben überfällig oder gerade offen sind, die Aufgaben selbst und bei Gefahr eine Frostwarnung. Klein gezogen bleiben
+Anzahl und Frostwarnung. Antippen öffnet **Heute**, abhaken kannst du dort.
+
+## Benachrichtigungen
+
+- **Aufgaben des Tages**, ab 7 Uhr: was heute beginnt oder endet
+- **Frostwarnung**, ab 17 Uhr: wenn in den nächsten Nächten Frost droht und Empfindliches draußen steht
+
+Jede kommt höchstens einmal am Tag. Einzeln abschalten kannst du sie in den Android-Einstellungen der App unter
+**Benachrichtigungen**.
+
+Die App fragt den Server etwa stündlich und merkt sich die nächsten 7 Tage. Deshalb klappt beides auch, wenn der Server
+gerade nicht erreichbar ist. Sind die Daten älter als einen Tag, steht „Stand: …“ dabei. Android bestimmt den genauen
+Zeitpunkt selbst, eine Meldung kann also später kommen. Bleibt sie ganz aus, hilft es meist, in den
+Android-Einstellungen den Akkuverbrauch der App auf **Nicht eingeschränkt** zu stellen.
+
+**Neu koppeln** im Widget heißt: Das Gerät wurde widerrufen oder abgemeldet.
+
 ---
 
 ## Für Entwickler
@@ -46,6 +67,9 @@ neben der richtigen App installieren. Alle Test-APKs haben denselben öffentlich
 - Offline-Lesen: Mit HTTPS antwortet der Service-Worker der Weboberfläche. Über `http://` gibt es in Browsern keinen
   Service-Worker, dort nutzt die App den HTTP-Speicher der WebView. Der Server erlaubt das nur für die App
   (`src/hooks.server.ts`).
+
+- Widget und Benachrichtigungen: `Reminders.kt` holt `GET /api/heute` (`src/lib/server/today.ts`), `Today.kt` rechnet
+  daraus den jeweiligen Tag. Der Emulator-Test legt Bilder von Widget und Meldung als Artefakt `android-screenshots` ab.
 
 ## Signierschlüssel anlegen (einmalig)
 

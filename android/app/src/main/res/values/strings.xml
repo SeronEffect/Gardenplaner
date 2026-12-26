@@ -21,6 +21,15 @@
     <string name="update_app">Der Server ist neuer als diese App. Antippen: App aktualisieren</string>
     <string name="update_server">Diese App ist neuer als der Server. Bitte den Server aktualisieren.</string>
     <string name="app_too_old">Diese App ist zu alt für deinen Server. Bitte aktualisieren.</string>
+    <string name="channel_tasks">Aufgaben des Tages</string>
+    <string name="channel_frost">Frostwarnung</string>
+    <string name="widget_name">Heute fällig</string>
+    <string name="widget_description">Fällige Aufgaben und Frostwarnung aus deinem Garten</string>
+    <string name="widget_due">%1$d heute fällig</string>
+    <string name="widget_overdue">Überfällig · %1$s</string>
+    <string name="widget_pair">Neu koppeln</string>
+    <string name="widget_app_too_old">App aktualisieren</string>
+    <string name="widget_no_data">Noch keine Daten</string>
     <string name="open_releases">Zum Download</string>
     <string name="not_stored_html"><![CDATA[<!doctype html><html lang=de><meta name=viewport content=width=device-width,initial-scale=1><title>Offline</title><body style=font-family:sans-serif;padding:24px;background:#0f1411;color:#e6ede7><h1>Offline</h1><p>Diese Seite war noch nicht gespeichert. Öffne sie einmal mit Verbindung, dann ist sie auch offline lesbar.</p><p><a href=/garten style=color:#b5e853>Zu den Aufgaben</a></p>]]></string>
 </resources>

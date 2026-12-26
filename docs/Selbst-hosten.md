@@ -65,12 +65,41 @@ gekoppelt werden ([Android-App.md](Android-App.md)).
 
 ## Zugriff von unterwegs und HTTPS
 
-Gardenplaner spricht selbst nur HTTP auf Port 3000. Wie du ihn erreichst, entscheidest du. Zwei Beispiele:
+Gardenplaner spricht selbst nur HTTP auf Port 3000. Zu Hause reicht das. Wie du ihn von unterwegs erreichst,
+entscheidest du. Zwei Beispiele:
 
-- **Tailscale** (empfohlen, keine offenen Ports): Tailscale auf Server und Handy installieren, dann
-  `tailscale serve --bg 3000` auf dem Server. Die App ist unter `https://<rechner>.<tailnet>.ts.net` erreichbar.
-- **Eigene Domain mit Reverse Proxy** (z. B. Caddy, nginx, Traefik): Proxy mit HTTPS vor Port 3000 setzen und
-  Port 3000 nicht mehr nach außen freigeben. Caddy-Beispiel: `garten.example.de { reverse_proxy localhost:3000 }`.
+### Beispiel 1: Tailscale (empfohlen, keine offenen Ports)
+
+[Tailscale](https://tailscale.com) verbindet nur deine eigenen Geräte miteinander.
+
+1. Tailscale auf dem Server und auf dem Handy installieren und beide mit demselben Konto anmelden.
+2. Auf dem Server `tailscale serve --bg 3000` ausführen. Beim ersten Mal nennt der Befehl einen Link, über den du
+   HTTPS für dein Netz einschaltest.
+3. `tailscale serve status` zeigt die Adresse: `https://<rechner>.<tailnet>.ts.net`.
+
+### Beispiel 2: eigene Domain mit Caddy
+
+Damit ist die Anmeldeseite im Internet erreichbar. Schließe vorher die Einrichtung ab und nimm ein langes Passwort.
+
+1. Die Domain (z. B. `garten.example.de`) per DNS auf deinen Server zeigen lassen. Ports 80 und 443 müssen aus dem
+   Internet erreichbar sein (zu Hause: Portfreigabe im Router).
+2. [Caddy](https://caddyserver.com/docs/install) auf dem Server installieren und in `/etc/caddy/Caddyfile` eintragen:
+
+   ```
+   garten.example.de {
+       reverse_proxy localhost:3000
+   }
+   ```
+
+   Nach `sudo systemctl reload caddy` holt Caddy das Zertifikat selbst.
+3. Port 3000 nach außen schließen: in `.env` `PORT=127.0.0.1:3000` setzen und `docker compose up -d` ausführen.
+
+Andere Proxys (nginx, Traefik) gehen genauso.
+
+### Danach
+
+Handys sind an die Adresse gebunden, mit der sie gekoppelt wurden. Damit die Android-App auch unterwegs aktuelle Daten
+bekommt, in der App abmelden und mit der neuen Adresse [neu koppeln](Android-App.md#verbinden).
 
 Die Adresse erkennt Gardenplaner selbst (auch hinter Proxys, die `X-Forwarded-Proto` senden). Nur wenn Anmelden
 oder Speichern mit „Cross-site POST form submissions are forbidden“ scheitert, `ORIGIN=https://deine-adresse`

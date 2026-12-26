@@ -1,9 +1,13 @@
 package io.github.seroneffect.gardenplaner
 
+import android.Manifest
+import android.app.NotificationManager
 import android.content.Intent
 import android.net.ConnectivityManager
+import android.os.Build
 import android.webkit.CookieManager
 import android.webkit.WebView
+import androidx.glance.appwidget.GlanceAppWidgetManager
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry
@@ -13,16 +17,21 @@ import androidx.test.uiautomator.BySelector
 import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.UiObject2
 import androidx.test.uiautomator.Until
+import kotlinx.coroutines.runBlocking
 import org.json.JSONObject
 import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import java.time.LocalDate
+import java.time.LocalDateTime
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
+import java.util.regex.Pattern
 
 /**
  * The app against a real server on the computer that runs the emulator (10.0.2.2:3000, plain http like in a
@@ -62,6 +71,10 @@ class AppTest {
 
     @Before fun fresh() {
         store.clear()
+        // Otherwise Android's question covers the app
+        if (Build.VERSION.SDK_INT >= 33) {
+            instrumentation.uiAutomation.grantRuntimePermission(context.packageName, Manifest.permission.POST_NOTIFICATIONS)
+        }
         network(true)
     }
 
@@ -101,6 +114,11 @@ class AppTest {
         })()""",
     )
 
+    private fun screenshot(name: String) = device.executeShellCommand("screencap -p /data/local/tmp/$name.png")
+
+    private fun notifications() = context.getSystemService(NotificationManager::class.java).activeNotifications
+        .map { it.notification.extras.getCharSequence("android.title").toString() }
+
     @Test fun pairReadOfflineAndLogOut() {
         launch()
         find(By.clazz("android.widget.EditText")).text = "10.0.2.2:3000"
@@ -116,10 +134,30 @@ class AppTest {
         while (store.token == null && System.currentTimeMillis() < end) Thread.sleep(200)
         assertNotNull("App-Token gespeichert", store.token)
 
+        // For widget and notifications: one task that is open today and ends tomorrow
+        js(
+            """fetch('/kalender?/neu', { method: 'POST', headers: { 'x-sveltekit-action': 'true' }, body:
+                new URLSearchParams({ title: 'Schnecken absammeln', dueStart: '2027-05-12', dueEnd: '2027-05-13' }) })
+                .then(() => { window.taskSaved = true })""",
+        )
+        waitForWeb("Aufgabe gespeichert", "window.taskSaved === true")
+
         // Without the session cookie: the token logs in again
         instrumentation.runOnMainSync { CookieManager.getInstance().removeAllCookies(null) }
         launch()
         findWeb("KW 19")
+
+        // Widget
+        runBlocking { Reminders.refresh(context, LocalDateTime.now()) }
+        assertEquals(1, store.today?.due(LocalDateTime.now())?.size)
+        runBlocking { GlanceAppWidgetManager(context).requestPinGlanceAppWidget(TodayWidget.Receiver::class.java) }
+        find(By.text(Pattern.compile("Add to home screen", Pattern.CASE_INSENSITIVE))).click()
+        device.pressHome()
+        find(By.text("1 heute fällig"))
+        find(By.text("Schnecken absammeln"))
+        screenshot("widget")
+        find(By.text("1 heute fällig")).click()
+        findWeb("Schnecken absammeln")
 
         // Opened by the web interface's own navigation, then readable without a connection
         Thread.sleep(2_000) // its scripts are running
@@ -135,6 +173,21 @@ class AppTest {
         clickWeb("Tagebuch")
         findWeb("Diese Seite war noch nicht gespeichert")
 
+        // Reminder of the next morning without a connection, once
+        val tomorrow = LocalDate.now().plusDays(1).atTime(8, 0)
+        val manager = context.getSystemService(NotificationManager::class.java)
+        manager.cancelAll()
+        runBlocking { Reminders.refresh(context, tomorrow) }
+        device.openNotification()
+        find(By.text("1 Aufgabe heute (1 letzter Tag)"))
+        assertEquals(listOf("1 Aufgabe heute (1 letzter Tag)"), notifications())
+        screenshot("meldung")
+        device.pressBack()
+        manager.cancelAll()
+        runBlocking { Reminders.refresh(context, tomorrow.plusHours(1)) }
+        Thread.sleep(1_000) // Android posts in the background
+        assertEquals(emptyList<String>(), notifications())
+
         // Back online by itself
         network(true)
         assertTrue("wieder online", device.wait(Until.gone(By.textStartsWith("Server nicht erreichbar")), 60_000))
@@ -143,5 +196,7 @@ class AppTest {
         clickWeb("Abmelden")
         find(By.text("Dieses Gerät ist nicht mehr gekoppelt."))
         assertNull(store.token)
+        device.pressHome()
+        find(By.text("Neu koppeln"))
     }
 }

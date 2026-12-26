@@ -1,5 +1,6 @@
 package io.github.seroneffect.gardenplaner
 
+import android.Manifest
 import android.annotation.SuppressLint
 import android.app.AlertDialog
 import android.content.ActivityNotFoundException
@@ -8,6 +9,7 @@ import android.graphics.Bitmap
 import android.net.ConnectivityManager
 import android.net.Network
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.os.SystemClock
 import android.view.View
@@ -24,6 +26,7 @@ import android.widget.TextView
 import androidx.activity.ComponentActivity
 import androidx.activity.addCallback
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts.RequestPermission
 import androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult
 import androidx.core.net.toUri
 import androidx.core.view.ViewCompat
@@ -65,6 +68,8 @@ class MainActivity : ComponentActivity() {
         fileCallback = null
     }
 
+    private val notificationPermission = registerForActivityResult(RequestPermission()) {}
+
     private val network = object : ConnectivityManager.NetworkCallback() {
         override fun onAvailable(network: Network) = runOnUiThread { if (offline) connect() }
     }
@@ -74,6 +79,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         store = Store(this)
         origin = store.origin ?: return leave(null)
+        Reminders.start(this)
         server = Server(origin)
         enableEdgeToEdge()
         setContentView(R.layout.main)
@@ -99,8 +105,17 @@ class MainActivity : ComponentActivity() {
         if (::web.isInitialized && offline) connect()
     }
 
+    /** Tap on the widget or a notification while the app is open */
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        if (intent.action != OPEN_TODAY || !::web.isInitialized) return
+        page = origin + START
+        connect()
+    }
+
     override fun onStop() {
         super.onStop()
+        if (store.token != null) Reminders.refreshSoon(this)
         getSystemService(ConnectivityManager::class.java).unregisterNetworkCallback(network)
     }
 
@@ -110,7 +125,7 @@ class MainActivity : ComponentActivity() {
     }
 
     /** Checks the server, renews the session and opens [url] (default: the page on screen) */
-    private fun connect(url: String = page) {
+    private fun connect(url: String? = null) {
         if (connecting) return
         connecting = true
         thread {
@@ -130,10 +145,11 @@ class MainActivity : ComponentActivity() {
                         offline = false
                         web.settings.cacheMode = WebSettings.LOAD_DEFAULT
                         showVersion(version)
-                        web.loadUrl(url)
+                        web.loadUrl(url ?: page)
+                        if (token != null) askForNotifications()
                     }
                     error is HttpStatusException && error.status == 401 -> leave(getString(R.string.unpaired))
-                    error is IOException || error is JSONException -> goOffline(url)
+                    error is IOException || error is JSONException -> goOffline(url ?: page)
                     else -> throw error
                 }
             }
@@ -173,9 +189,17 @@ class MainActivity : ComponentActivity() {
             if (paired != null) store.save(origin, paired.token)
             runOnUiThread {
                 pairing = false
-                if (paired != null) setCookies(paired.cookies)
+                if (paired != null) {
+                    setCookies(paired.cookies)
+                    askForNotifications()
+                }
             }
         }
+    }
+
+    /** Android itself stops showing the question once it was declined twice */
+    private fun askForNotifications() {
+        if (Build.VERSION.SDK_INT >= 33 && !isDestroyed) notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
     }
 
     private fun setCookies(cookies: List<String>) {
@@ -195,6 +219,7 @@ class MainActivity : ComponentActivity() {
                 .putExtra(SetupActivity.ADDRESS, store.origin),
         )
         store.clear()
+        Reminders.stop(this)
         finish()
     }
 
@@ -269,8 +294,9 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private companion object {
-        val CONNECTION_ERRORS = setOf(
+    companion object {
+        const val OPEN_TODAY = "io.github.seroneffect.gardenplaner.OPEN_TODAY"
+        private val CONNECTION_ERRORS = setOf(
             WebViewClient.ERROR_CONNECT, WebViewClient.ERROR_HOST_LOOKUP, WebViewClient.ERROR_TIMEOUT,
             WebViewClient.ERROR_IO, WebViewClient.ERROR_UNKNOWN,
         )
