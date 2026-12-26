@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
@@ -45,7 +46,7 @@ class TodayWidget : GlanceAppWidget() {
     override suspend fun provideGlance(context: Context, id: GlanceId) = provideContent {
         // Read again after every change: Glance keeps this running for a while and only redraws what changed
         val version by changes.collectAsState()
-        Content(version)
+        Content(remember(version) { Shown(Store(context), LocalDateTime.now()) })
     }
 
     class Receiver : GlanceAppWidgetReceiver() {
@@ -58,22 +59,26 @@ class TodayWidget : GlanceAppWidget() {
     }
 }
 
-@Composable
-private fun Content(@Suppress("unused") version: Int) {
-    val context = LocalContext.current
-    val store = Store(context)
-    val now = LocalDateTime.now()
+/** What the widget shows, read at one moment */
+private class Shown(store: Store, val now: LocalDateTime) {
+    val paired = store.token != null && store.problem != Problem.REVOKED
+    val appTooOld = store.problem == Problem.APP_TOO_OLD
     val today = store.today
+}
+
+@Composable
+private fun Content(shown: Shown) {
+    val context = LocalContext.current
     val large = LocalSize.current.height >= LARGE.height
     Column(
         GlanceModifier.fillMaxSize().appWidgetBackground().background(color(R.color.background)).cornerRadius(16.dp)
             .padding(12.dp).clickable(actionStartActivity(Reminders.openToday(context))),
     ) {
         when {
-            store.token == null || store.problem == Problem.REVOKED -> Line(context.getString(R.string.widget_pair), bold = true)
-            store.problem == Problem.APP_TOO_OLD -> Line(context.getString(R.string.widget_app_too_old), bold = true)
-            today == null -> Line(context.getString(R.string.widget_no_data))
-            else -> Due(today, now, large)
+            !shown.paired -> Line(context.getString(R.string.widget_pair), bold = true)
+            shown.appTooOld -> Line(context.getString(R.string.widget_app_too_old), bold = true)
+            shown.today == null -> Line(context.getString(R.string.widget_no_data))
+            else -> Due(shown.today, shown.now, large)
         }
     }
 }
